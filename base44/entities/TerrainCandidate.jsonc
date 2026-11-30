@@ -1,0 +1,103 @@
+// The owner's terrain worklist for the surveyor's office: what Polyfork has offered and what was decided.
+// Admin only. Players never read it: approved terrain reaches the game through the code
+// (src/lib/approved-terrain.js), so the world never depends on this table.
+{
+  "name": "TerrainCandidate",
+  "type": "object",
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "description": "Polyfork asset id of the terrain"
+    },
+    "title": {
+      "type": "string"
+    },
+    "kit": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "held"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "pink",
+        "blue"
+      ],
+      "default": "pending",
+      "description": "Only an approved terrain joins the world, and only the app's owner can approve one"
+    },
+    "screen_verdict": {
+      "type": "string",
+      "enum": [
+        "likely_fit",
+        "needs_a_look",
+        "likely_misfit"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "pink"
+      ],
+      "description": "The automatic first look. Advice only"
+    },
+    "screen_reasons": {
+      "type": "string"
+    },
+    "province_name": {
+      "type": "string",
+      "description": "What the province is called on the map. Defaults to the terrain's title"
+    },
+    "slot_index": {
+      "type": "number",
+      "description": "Its place in the order the frontier opens, set once at approval and never changed"
+    },
+    "decided_at": {
+      "type": "string"
+    },
+    "kit_theme": {
+      "type": "string",
+      "description": "The province kit's theme, chosen at approval (src/lib/province-kit.js)"
+    },
+    "kit_round": {
+      "type": "number",
+      "description": "Which deal of the kit the owner kept: 0 for the first, one more for each Deal again"
+    },
+    "releases": {
+      "type": "string",
+      "description": "The month the province arrives, YYYY-MM, set at approval"
+    }
+  },
+  "required": [
+    "asset_id",
+    "title",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

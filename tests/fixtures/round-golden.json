@@ -1,0 +1,2623 @@
+{
+ "daily ace fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 3,
+   "world": null,
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":1,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"gzepnh\"]},\"holes\":1,\"aces\":1,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":200}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-ace\",\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-06\":{\"best\":1,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"DAILY-2026-11-06\",\"mode\":\"daily\",\"day\":\"2026-11-06\",\"par\":3,\"at\":1793988000000,\"title\":\"Lagoon Causeway\",\"province\":\"windmill-canton\"}],\"ace_provinces\":[\"windmill-canton\"],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "daily ace seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 3,
+   "world": null,
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"gzepnh\"]},\"holes\":6,\"aces\":1,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":500}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-ace\",\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"},\"DAILY-2026-11-06\":{\"best\":1,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"DAILY-2026-11-06\",\"mode\":\"daily\",\"day\":\"2026-11-06\",\"par\":3,\"at\":1793988000000,\"title\":\"Lagoon Causeway\",\"province\":\"windmill-canton\"}],\"ace_provinces\":[\"windmill-canton\"],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "daily par fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 3,
+   "par": 3,
+   "world": null,
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"gzepnh\"]},\"holes\":1,\"aces\":0,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":120}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-06\":{\"best\":3,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "daily par seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 3,
+   "par": 3,
+   "world": null,
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"gzepnh\"]},\"holes\":6,\"aces\":0,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":420}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"},\"DAILY-2026-11-06\":{\"best\":3,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "daily over fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 5,
+   "par": 3,
+   "world": null,
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-over-par",
+     "title": "Scenic Route Enthusiast",
+     "ironicSubtitle": "Took five strokes on one hole, purely to admire the flamingos.",
+     "icon": "route",
+     "lockedHint": "Take 5 strokes on one hole",
+     "stampColor": "#ec4899",
+     "unlock": {
+      "maxStrokes": 5
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "trail-confetti"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":5,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"gzepnh\"]},\"holes\":1,\"aces\":0,\"under_par\":0,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":50}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\",\"ach-over-par\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-06\":{\"best\":5,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "daily over seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 5,
+   "par": 3,
+   "world": null,
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-over-par",
+     "title": "Scenic Route Enthusiast",
+     "ironicSubtitle": "Took five strokes on one hole, purely to admire the flamingos.",
+     "icon": "route",
+     "lockedHint": "Take 5 strokes on one hole",
+     "stampColor": "#ec4899",
+     "unlock": {
+      "maxStrokes": 5
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "trail-confetti"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":5,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"gzepnh\"]},\"holes\":6,\"aces\":0,\"under_par\":5,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":350}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-over-par\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"},\"DAILY-2026-11-06\":{\"best\":5,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "weekly ace fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 2,
+   "world": null,
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    },
+    {
+     "id": "ach-weekly-gazette",
+     "title": "Informed Citizen of the Realm",
+     "ironicSubtitle": "Completed a Weekly Gazette hole despite the dubious headline.",
+     "icon": "newspaper",
+     "lockedHint": "Finish a weekly hole",
+     "stampColor": "#eab308",
+     "unlock": {
+      "weekly": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "cel-emerald-crown"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":1,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"rjkae7\"]},\"holes\":1,\"aces\":1,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":1,\"coins\":200}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-ace\",\"ach-first-putt\",\"ach-weekly-gazette\"],\"weekly_seeds\":[\"WEEKLY-2026-W45-HOLE-1\"],\"remix\":{},\"results\":{\"WEEKLY-2026-W45-HOLE-1\":{\"best\":1,\"par\":2,\"day\":\"2026-11-06\",\"mode\":\"weekly\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"WEEKLY-2026-W45-HOLE-1\",\"mode\":\"weekly\",\"day\":\"2026-11-06\",\"par\":2,\"at\":1793988000000,\"title\":\"Act I: Off the Cushion\",\"province\":\"windmill-canton\"}],\"ace_provinces\":[\"windmill-canton\"],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "weekly ace seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 2,
+   "world": null,
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    },
+    {
+     "id": "ach-weekly-gazette",
+     "title": "Informed Citizen of the Realm",
+     "ironicSubtitle": "Completed a Weekly Gazette hole despite the dubious headline.",
+     "icon": "newspaper",
+     "lockedHint": "Finish a weekly hole",
+     "stampColor": "#eab308",
+     "unlock": {
+      "weekly": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "cel-emerald-crown"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"rjkae7\"]},\"holes\":6,\"aces\":1,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":1,\"coins\":500}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-ace\",\"ach-first-putt\",\"ach-streak-keeper\",\"ach-weekly-gazette\"],\"weekly_seeds\":[\"WEEKLY-2026-W45-HOLE-1\"],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"},\"WEEKLY-2026-W45-HOLE-1\":{\"best\":1,\"par\":2,\"day\":\"2026-11-06\",\"mode\":\"weekly\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"WEEKLY-2026-W45-HOLE-1\",\"mode\":\"weekly\",\"day\":\"2026-11-06\",\"par\":2,\"at\":1793988000000,\"title\":\"Act I: Off the Cushion\",\"province\":\"windmill-canton\"}],\"ace_provinces\":[\"windmill-canton\"],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "weekly par fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 2,
+   "par": 2,
+   "world": null,
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-weekly-gazette",
+     "title": "Informed Citizen of the Realm",
+     "ironicSubtitle": "Completed a Weekly Gazette hole despite the dubious headline.",
+     "icon": "newspaper",
+     "lockedHint": "Finish a weekly hole",
+     "stampColor": "#eab308",
+     "unlock": {
+      "weekly": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "cel-emerald-crown"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":2,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"rjkae7\"]},\"holes\":1,\"aces\":0,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":1,\"coins\":120}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\",\"ach-weekly-gazette\"],\"weekly_seeds\":[\"WEEKLY-2026-W45-HOLE-1\"],\"remix\":{},\"results\":{\"WEEKLY-2026-W45-HOLE-1\":{\"best\":2,\"par\":2,\"day\":\"2026-11-06\",\"mode\":\"weekly\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "weekly par seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 2,
+   "par": 2,
+   "world": null,
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-weekly-gazette",
+     "title": "Informed Citizen of the Realm",
+     "ironicSubtitle": "Completed a Weekly Gazette hole despite the dubious headline.",
+     "icon": "newspaper",
+     "lockedHint": "Finish a weekly hole",
+     "stampColor": "#eab308",
+     "unlock": {
+      "weekly": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "cel-emerald-crown"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"rjkae7\"]},\"holes\":6,\"aces\":0,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":1,\"coins\":420}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-streak-keeper\",\"ach-weekly-gazette\"],\"weekly_seeds\":[\"WEEKLY-2026-W45-HOLE-1\"],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"},\"WEEKLY-2026-W45-HOLE-1\":{\"best\":2,\"par\":2,\"day\":\"2026-11-06\",\"mode\":\"weekly\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "weekly over fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 4,
+   "par": 2,
+   "world": null,
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-weekly-gazette",
+     "title": "Informed Citizen of the Realm",
+     "ironicSubtitle": "Completed a Weekly Gazette hole despite the dubious headline.",
+     "icon": "newspaper",
+     "lockedHint": "Finish a weekly hole",
+     "stampColor": "#eab308",
+     "unlock": {
+      "weekly": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "cel-emerald-crown"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":4,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"rjkae7\"]},\"holes\":1,\"aces\":0,\"under_par\":0,\"obstacles\":2,\"builder\":0,\"weekly\":1,\"coins\":50}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\",\"ach-weekly-gazette\"],\"weekly_seeds\":[\"WEEKLY-2026-W45-HOLE-1\"],\"remix\":{},\"results\":{\"WEEKLY-2026-W45-HOLE-1\":{\"best\":4,\"par\":2,\"day\":\"2026-11-06\",\"mode\":\"weekly\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "weekly over seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 4,
+   "par": 2,
+   "world": null,
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-weekly-gazette",
+     "title": "Informed Citizen of the Realm",
+     "ironicSubtitle": "Completed a Weekly Gazette hole despite the dubious headline.",
+     "icon": "newspaper",
+     "lockedHint": "Finish a weekly hole",
+     "stampColor": "#eab308",
+     "unlock": {
+      "weekly": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "cel-emerald-crown"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":4,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"rjkae7\"]},\"holes\":6,\"aces\":0,\"under_par\":5,\"obstacles\":2,\"builder\":0,\"weekly\":1,\"coins\":350}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-streak-keeper\",\"ach-weekly-gazette\"],\"weekly_seeds\":[\"WEEKLY-2026-W45-HOLE-1\"],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"},\"WEEKLY-2026-W45-HOLE-1\":{\"best\":4,\"par\":2,\"day\":\"2026-11-06\",\"mode\":\"weekly\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "remix ace fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 3,
+   "world": null,
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":1,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"vw0vt9\"]},\"holes\":1,\"aces\":1,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":200}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-ace\",\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{\"gnome-gauntlet\":1},\"results\":{\"DAILY-2026-11-06-REMIX-gnome-gauntlet\":{\"best\":1,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"remix\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"DAILY-2026-11-06-REMIX-gnome-gauntlet\",\"mode\":\"remix\",\"day\":\"2026-11-06\",\"par\":3,\"at\":1793988000000,\"title\":\"Lagoon Causeway\",\"province\":\"windmill-canton\"}],\"ace_provinces\":[\"windmill-canton\"],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "remix ace seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 3,
+   "world": null,
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"vw0vt9\"]},\"holes\":6,\"aces\":1,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":500}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-ace\",\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{\"gnome-gauntlet\":1},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"},\"DAILY-2026-11-06-REMIX-gnome-gauntlet\":{\"best\":1,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"remix\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"DAILY-2026-11-06-REMIX-gnome-gauntlet\",\"mode\":\"remix\",\"day\":\"2026-11-06\",\"par\":3,\"at\":1793988000000,\"title\":\"Lagoon Causeway\",\"province\":\"windmill-canton\"}],\"ace_provinces\":[\"windmill-canton\"],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "remix par fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 3,
+   "par": 3,
+   "world": null,
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"vw0vt9\"]},\"holes\":1,\"aces\":0,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":120}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{\"gnome-gauntlet\":3},\"results\":{\"DAILY-2026-11-06-REMIX-gnome-gauntlet\":{\"best\":3,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"remix\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "remix par seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 3,
+   "par": 3,
+   "world": null,
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"vw0vt9\"]},\"holes\":6,\"aces\":0,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":420}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{\"gnome-gauntlet\":3},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"},\"DAILY-2026-11-06-REMIX-gnome-gauntlet\":{\"best\":3,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"remix\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "remix over fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 5,
+   "par": 3,
+   "world": null,
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-over-par",
+     "title": "Scenic Route Enthusiast",
+     "ironicSubtitle": "Took five strokes on one hole, purely to admire the flamingos.",
+     "icon": "route",
+     "lockedHint": "Take 5 strokes on one hole",
+     "stampColor": "#ec4899",
+     "unlock": {
+      "maxStrokes": 5
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "trail-confetti"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":5,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"vw0vt9\"]},\"holes\":1,\"aces\":0,\"under_par\":0,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":50}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\",\"ach-over-par\"],\"weekly_seeds\":[],\"remix\":{\"gnome-gauntlet\":5},\"results\":{\"DAILY-2026-11-06-REMIX-gnome-gauntlet\":{\"best\":5,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"remix\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "remix over seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 5,
+   "par": 3,
+   "world": null,
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-over-par",
+     "title": "Scenic Route Enthusiast",
+     "ironicSubtitle": "Took five strokes on one hole, purely to admire the flamingos.",
+     "icon": "route",
+     "lockedHint": "Take 5 strokes on one hole",
+     "stampColor": "#ec4899",
+     "unlock": {
+      "maxStrokes": 5
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "trail-confetti"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":5,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"vw0vt9\"]},\"holes\":6,\"aces\":0,\"under_par\":5,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":350}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-over-par\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{\"gnome-gauntlet\":5},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"},\"DAILY-2026-11-06-REMIX-gnome-gauntlet\":{\"best\":5,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"remix\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "duel ace fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 3,
+   "world": null,
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":1,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"1agijir\"]},\"holes\":1,\"aces\":1,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":200}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-ace\",\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DUEL-GOLDEN\":{\"best\":1,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"duel\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"DUEL-GOLDEN\",\"mode\":\"duel\",\"day\":\"2026-11-06\",\"par\":3,\"at\":1793988000000,\"title\":\"Papers Ready, Please\"}],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "duel ace seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 3,
+   "world": null,
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"1agijir\"]},\"holes\":6,\"aces\":1,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":500}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-ace\",\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"},\"DUEL-GOLDEN\":{\"best\":1,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"duel\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"DUEL-GOLDEN\",\"mode\":\"duel\",\"day\":\"2026-11-06\",\"par\":3,\"at\":1793988000000,\"title\":\"Papers Ready, Please\"}],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "duel par fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 3,
+   "par": 3,
+   "world": null,
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"1agijir\"]},\"holes\":1,\"aces\":0,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":120}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DUEL-GOLDEN\":{\"best\":3,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"duel\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "duel par seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 3,
+   "par": 3,
+   "world": null,
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"1agijir\"]},\"holes\":6,\"aces\":0,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":420}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"},\"DUEL-GOLDEN\":{\"best\":3,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"duel\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "duel over fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 5,
+   "par": 3,
+   "world": null,
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-over-par",
+     "title": "Scenic Route Enthusiast",
+     "ironicSubtitle": "Took five strokes on one hole, purely to admire the flamingos.",
+     "icon": "route",
+     "lockedHint": "Take 5 strokes on one hole",
+     "stampColor": "#ec4899",
+     "unlock": {
+      "maxStrokes": 5
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "trail-confetti"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":5,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"1agijir\"]},\"holes\":1,\"aces\":0,\"under_par\":0,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":50}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\",\"ach-over-par\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DUEL-GOLDEN\":{\"best\":5,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"duel\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "duel over seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 5,
+   "par": 3,
+   "world": null,
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-over-par",
+     "title": "Scenic Route Enthusiast",
+     "ironicSubtitle": "Took five strokes on one hole, purely to admire the flamingos.",
+     "icon": "route",
+     "lockedHint": "Take 5 strokes on one hole",
+     "stampColor": "#ec4899",
+     "unlock": {
+      "maxStrokes": 5
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "trail-confetti"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":5,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"1agijir\"]},\"holes\":6,\"aces\":0,\"under_par\":5,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":350}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-over-par\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"},\"DUEL-GOLDEN\":{\"best\":5,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"duel\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "custom ace fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 3,
+   "world": null,
+   "kind": "Ace",
+   "coins": 25,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":1,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"1ehtthx\"]},\"holes\":1,\"aces\":1,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":25}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-ace\",\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"BUILT-P3MS7G\":{\"best\":1,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"custom\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"BUILT-P3MS7G\",\"mode\":\"custom\",\"day\":\"2026-11-06\",\"par\":3,\"at\":1793988000000,\"title\":\"Golden\"}],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "custom ace seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 3,
+   "world": null,
+   "kind": "Ace",
+   "coins": 25,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"1ehtthx\"]},\"holes\":6,\"aces\":1,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":325}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-ace\",\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"},\"BUILT-P3MS7G\":{\"best\":1,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"custom\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"BUILT-P3MS7G\",\"mode\":\"custom\",\"day\":\"2026-11-06\",\"par\":3,\"at\":1793988000000,\"title\":\"Golden\"}],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "custom par fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 3,
+   "par": 3,
+   "world": null,
+   "kind": "Par",
+   "coins": 25,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"1ehtthx\"]},\"holes\":1,\"aces\":0,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":25}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"BUILT-P3MS7G\":{\"best\":3,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"custom\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "custom par seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 3,
+   "par": 3,
+   "world": null,
+   "kind": "Par",
+   "coins": 25,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"1ehtthx\"]},\"holes\":6,\"aces\":0,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":325}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"},\"BUILT-P3MS7G\":{\"best\":3,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"custom\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "custom over fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 5,
+   "par": 3,
+   "world": null,
+   "kind": "Double",
+   "coins": 25,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-over-par",
+     "title": "Scenic Route Enthusiast",
+     "ironicSubtitle": "Took five strokes on one hole, purely to admire the flamingos.",
+     "icon": "route",
+     "lockedHint": "Take 5 strokes on one hole",
+     "stampColor": "#ec4899",
+     "unlock": {
+      "maxStrokes": 5
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "trail-confetti"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":5,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"1ehtthx\"]},\"holes\":1,\"aces\":0,\"under_par\":0,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":25}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\",\"ach-over-par\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"BUILT-P3MS7G\":{\"best\":5,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"custom\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "custom over seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 5,
+   "par": 3,
+   "world": null,
+   "kind": "Double",
+   "coins": 25,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-over-par",
+     "title": "Scenic Route Enthusiast",
+     "ironicSubtitle": "Took five strokes on one hole, purely to admire the flamingos.",
+     "icon": "route",
+     "lockedHint": "Take 5 strokes on one hole",
+     "stampColor": "#ec4899",
+     "unlock": {
+      "maxStrokes": 5
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "trail-confetti"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":5,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"1ehtthx\"]},\"holes\":6,\"aces\":0,\"under_par\":5,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":325}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-over-par\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"},\"BUILT-P3MS7G\":{\"best\":5,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"custom\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "draft ace fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 3,
+   "world": null,
+   "kind": "Ace",
+   "coins": 0,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 0,
+   "stamps": [],
+   "draft": true,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{},\"days\":[],\"best_streak\":0,\"stamps\":[],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "draft ace seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 3,
+   "world": null,
+   "kind": "Ace",
+   "coins": 0,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 5,
+   "stamps": [],
+   "draft": true,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":5,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-05\",\"keys\":[\"g5fwkk\"]},\"holes\":5,\"aces\":0,\"under_par\":5,\"obstacles\":0,\"builder\":0,\"weekly\":0,\"coins\":300}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\"],\"best_streak\":5,\"stamps\":[\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "draft par fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 3,
+   "par": 3,
+   "world": null,
+   "kind": "Par",
+   "coins": 0,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 0,
+   "stamps": [],
+   "draft": true,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{},\"days\":[],\"best_streak\":0,\"stamps\":[],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "draft par seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 3,
+   "par": 3,
+   "world": null,
+   "kind": "Par",
+   "coins": 0,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 5,
+   "stamps": [],
+   "draft": true,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":5,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-05\",\"keys\":[\"g5fwkk\"]},\"holes\":5,\"aces\":0,\"under_par\":5,\"obstacles\":0,\"builder\":0,\"weekly\":0,\"coins\":300}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\"],\"best_streak\":5,\"stamps\":[\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "draft over fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 5,
+   "par": 3,
+   "world": null,
+   "kind": "Double",
+   "coins": 0,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 0,
+   "stamps": [],
+   "draft": true,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{},\"days\":[],\"best_streak\":0,\"stamps\":[],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "draft over seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 5,
+   "par": 3,
+   "world": null,
+   "kind": "Double",
+   "coins": 0,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 5,
+   "stamps": [],
+   "draft": true,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":5,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-05\",\"keys\":[\"g5fwkk\"]},\"holes\":5,\"aces\":0,\"under_par\":5,\"obstacles\":0,\"builder\":0,\"weekly\":0,\"coins\":300}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\"],\"best_streak\":5,\"stamps\":[\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "world ace fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 2,
+   "world": {
+    "stars": 3,
+    "aced": true,
+    "total": 3,
+    "news": {
+     "tierOpened": 2,
+     "holeOpened": true,
+     "provincesOpened": [],
+     "bossOpened": null,
+     "bossFinish": null
+    }
+   },
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":1,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"160v6jt\"]},\"holes\":1,\"aces\":1,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":200}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-ace\",\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"WORLD-fondant-hills:0-T1\",\"mode\":\"world\",\"day\":\"2026-11-06\",\"par\":2,\"at\":1793988000000,\"title\":\"Choose Wisely\",\"province\":\"fondant-hills\",\"poi\":\"fondant-hills:0\",\"tier\":1}],\"ace_provinces\":[\"fondant-hills\"],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"welcomed\":[],\"pois\":{\"fondant-hills:0\":{\"1\":{\"stars\":3,\"best\":1,\"aced\":true,\"plays\":1}}}}"
+ },
+ "world ace seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 2,
+   "world": {
+    "stars": 3,
+    "aced": true,
+    "total": 3,
+    "news": {
+     "tierOpened": 2,
+     "holeOpened": true,
+     "provincesOpened": [],
+     "bossOpened": null,
+     "bossFinish": null
+    }
+   },
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"160v6jt\"]},\"holes\":6,\"aces\":1,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":500}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-ace\",\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"WORLD-fondant-hills:0-T1\",\"mode\":\"world\",\"day\":\"2026-11-06\",\"par\":2,\"at\":1793988000000,\"title\":\"Choose Wisely\",\"province\":\"fondant-hills\",\"poi\":\"fondant-hills:0\",\"tier\":1}],\"ace_provinces\":[\"fondant-hills\"],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"welcomed\":[],\"pois\":{\"fondant-hills:0\":{\"1\":{\"stars\":3,\"best\":1,\"aced\":true,\"plays\":1}}}}"
+ },
+ "world par fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 2,
+   "par": 2,
+   "world": {
+    "stars": 2,
+    "aced": false,
+    "total": 2,
+    "news": {
+     "tierOpened": 2,
+     "holeOpened": true,
+     "provincesOpened": [],
+     "bossOpened": null,
+     "bossFinish": null
+    }
+   },
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":2,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"160v6jt\"]},\"holes\":1,\"aces\":0,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":120}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"welcomed\":[],\"pois\":{\"fondant-hills:0\":{\"1\":{\"stars\":2,\"best\":2,\"aced\":false,\"plays\":1}}}}"
+ },
+ "world par seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 2,
+   "par": 2,
+   "world": {
+    "stars": 2,
+    "aced": false,
+    "total": 2,
+    "news": {
+     "tierOpened": 2,
+     "holeOpened": true,
+     "provincesOpened": [],
+     "bossOpened": null,
+     "bossFinish": null
+    }
+   },
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"160v6jt\"]},\"holes\":6,\"aces\":0,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":420}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"welcomed\":[],\"pois\":{\"fondant-hills:0\":{\"1\":{\"stars\":2,\"best\":2,\"aced\":false,\"plays\":1}}}}"
+ },
+ "world over fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 4,
+   "par": 2,
+   "world": {
+    "stars": 1,
+    "aced": false,
+    "total": 1,
+    "news": {
+     "tierOpened": null,
+     "holeOpened": true,
+     "provincesOpened": [],
+     "bossOpened": null,
+     "bossFinish": null
+    }
+   },
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":4,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"160v6jt\"]},\"holes\":1,\"aces\":0,\"under_par\":0,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":50}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"welcomed\":[],\"pois\":{\"fondant-hills:0\":{\"1\":{\"stars\":1,\"best\":4,\"aced\":false,\"plays\":1}}}}"
+ },
+ "world over seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 4,
+   "par": 2,
+   "world": {
+    "stars": 1,
+    "aced": false,
+    "total": 1,
+    "news": {
+     "tierOpened": null,
+     "holeOpened": true,
+     "provincesOpened": [],
+     "bossOpened": null,
+     "bossFinish": null
+    }
+   },
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":4,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"160v6jt\"]},\"holes\":6,\"aces\":0,\"under_par\":5,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":350}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"welcomed\":[],\"pois\":{\"fondant-hills:0\":{\"1\":{\"stars\":1,\"best\":4,\"aced\":false,\"plays\":1}}}}"
+ },
+ "boss ace fresh": {
+  "championFinish": "holo",
+  "championRef": true,
+  "result": {
+   "strokes": 1,
+   "par": 5,
+   "world": {
+    "stars": 3,
+    "aced": true,
+    "total": 3,
+    "news": {
+     "tierOpened": null,
+     "holeOpened": false,
+     "provincesOpened": [],
+     "bossOpened": null,
+     "bossFinish": {
+      "finish": "holo",
+      "first": true
+     }
+    },
+    "boss": {
+     "best": 1,
+     "sections": [
+      1,
+      2,
+      1
+     ]
+    }
+   },
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": {
+   "poiId": "fondant-hills:boss",
+   "championship": "The Sugar Tax Audit",
+   "province": "Fondant Hills",
+   "finish": "holo",
+   "ball": "The Bonbon Laureate",
+   "strokes": 1,
+   "par": 5
+  },
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":1,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"9z3fqg\"]},\"holes\":1,\"aces\":1,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":200}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-ace\",\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"WORLD-fondant-hills:boss\",\"mode\":\"world\",\"day\":\"2026-11-06\",\"par\":5,\"at\":1793988000000,\"title\":\"The Sugar Tax Audit\",\"province\":\"fondant-hills\"}],\"ace_provinces\":[\"fondant-hills\"],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"welcomed\":[],\"pois\":{\"fondant-hills:boss\":{\"1\":{\"stars\":3,\"best\":1,\"aced\":true,\"plays\":1}}}}"
+ },
+ "boss ace seasoned": {
+  "championFinish": "holo",
+  "championRef": true,
+  "result": {
+   "strokes": 1,
+   "par": 5,
+   "world": {
+    "stars": 3,
+    "aced": true,
+    "total": 3,
+    "news": {
+     "tierOpened": null,
+     "holeOpened": false,
+     "provincesOpened": [],
+     "bossOpened": null,
+     "bossFinish": {
+      "finish": "holo",
+      "first": true
+     }
+    },
+    "boss": {
+     "best": 1,
+     "sections": [
+      1,
+      2,
+      1
+     ]
+    }
+   },
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": {
+   "poiId": "fondant-hills:boss",
+   "championship": "The Sugar Tax Audit",
+   "province": "Fondant Hills",
+   "finish": "holo",
+   "ball": "The Bonbon Laureate",
+   "strokes": 1,
+   "par": 5
+  },
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"9z3fqg\"]},\"holes\":6,\"aces\":1,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":500}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-ace\",\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"WORLD-fondant-hills:boss\",\"mode\":\"world\",\"day\":\"2026-11-06\",\"par\":5,\"at\":1793988000000,\"title\":\"The Sugar Tax Audit\",\"province\":\"fondant-hills\"}],\"ace_provinces\":[\"fondant-hills\"],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"welcomed\":[],\"pois\":{\"fondant-hills:boss\":{\"1\":{\"stars\":3,\"best\":1,\"aced\":true,\"plays\":1}}}}"
+ },
+ "boss par fresh": {
+  "championFinish": "silver",
+  "championRef": true,
+  "result": {
+   "strokes": 5,
+   "par": 5,
+   "world": {
+    "stars": 2,
+    "aced": false,
+    "total": 2,
+    "news": {
+     "tierOpened": null,
+     "holeOpened": false,
+     "provincesOpened": [],
+     "bossOpened": null,
+     "bossFinish": {
+      "finish": "silver",
+      "first": true
+     }
+    },
+    "boss": {
+     "best": 5,
+     "sections": [
+      1,
+      2,
+      1
+     ]
+    }
+   },
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-over-par",
+     "title": "Scenic Route Enthusiast",
+     "ironicSubtitle": "Took five strokes on one hole, purely to admire the flamingos.",
+     "icon": "route",
+     "lockedHint": "Take 5 strokes on one hole",
+     "stampColor": "#ec4899",
+     "unlock": {
+      "maxStrokes": 5
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "trail-confetti"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": {
+   "poiId": "fondant-hills:boss",
+   "championship": "The Sugar Tax Audit",
+   "province": "Fondant Hills",
+   "finish": "silver",
+   "ball": "The Bonbon Laureate",
+   "strokes": 5,
+   "par": 5
+  },
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":5,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"9z3fqg\"]},\"holes\":1,\"aces\":0,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":120}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\",\"ach-over-par\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"welcomed\":[],\"pois\":{\"fondant-hills:boss\":{\"1\":{\"stars\":2,\"best\":5,\"aced\":false,\"plays\":1}}}}"
+ },
+ "boss par seasoned": {
+  "championFinish": "silver",
+  "championRef": true,
+  "result": {
+   "strokes": 5,
+   "par": 5,
+   "world": {
+    "stars": 2,
+    "aced": false,
+    "total": 2,
+    "news": {
+     "tierOpened": null,
+     "holeOpened": false,
+     "provincesOpened": [],
+     "bossOpened": null,
+     "bossFinish": {
+      "finish": "silver",
+      "first": true
+     }
+    },
+    "boss": {
+     "best": 5,
+     "sections": [
+      1,
+      2,
+      1
+     ]
+    }
+   },
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-over-par",
+     "title": "Scenic Route Enthusiast",
+     "ironicSubtitle": "Took five strokes on one hole, purely to admire the flamingos.",
+     "icon": "route",
+     "lockedHint": "Take 5 strokes on one hole",
+     "stampColor": "#ec4899",
+     "unlock": {
+      "maxStrokes": 5
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "trail-confetti"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": {
+   "poiId": "fondant-hills:boss",
+   "championship": "The Sugar Tax Audit",
+   "province": "Fondant Hills",
+   "finish": "silver",
+   "ball": "The Bonbon Laureate",
+   "strokes": 5,
+   "par": 5
+  },
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":5,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"9z3fqg\"]},\"holes\":6,\"aces\":0,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":420}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-over-par\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"welcomed\":[],\"pois\":{\"fondant-hills:boss\":{\"1\":{\"stars\":2,\"best\":5,\"aced\":false,\"plays\":1}}}}"
+ },
+ "boss over fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 7,
+   "par": 5,
+   "world": {
+    "stars": 1,
+    "aced": false,
+    "total": 1,
+    "news": {
+     "tierOpened": null,
+     "holeOpened": false,
+     "provincesOpened": [],
+     "bossOpened": null,
+     "bossFinish": null
+    },
+    "boss": {
+     "best": 7,
+     "sections": [
+      1,
+      2,
+      1
+     ]
+    }
+   },
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-over-par",
+     "title": "Scenic Route Enthusiast",
+     "ironicSubtitle": "Took five strokes on one hole, purely to admire the flamingos.",
+     "icon": "route",
+     "lockedHint": "Take 5 strokes on one hole",
+     "stampColor": "#ec4899",
+     "unlock": {
+      "maxStrokes": 5
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "trail-confetti"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":7,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"9z3fqg\"]},\"holes\":1,\"aces\":0,\"under_par\":0,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":50}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\",\"ach-over-par\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"welcomed\":[],\"pois\":{\"fondant-hills:boss\":{\"1\":{\"stars\":1,\"best\":7,\"aced\":false,\"plays\":1}}}}"
+ },
+ "boss over seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 7,
+   "par": 5,
+   "world": {
+    "stars": 1,
+    "aced": false,
+    "total": 1,
+    "news": {
+     "tierOpened": null,
+     "holeOpened": false,
+     "provincesOpened": [],
+     "bossOpened": null,
+     "bossFinish": null
+    },
+    "boss": {
+     "best": 7,
+     "sections": [
+      1,
+      2,
+      1
+     ]
+    }
+   },
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-over-par",
+     "title": "Scenic Route Enthusiast",
+     "ironicSubtitle": "Took five strokes on one hole, purely to admire the flamingos.",
+     "icon": "route",
+     "lockedHint": "Take 5 strokes on one hole",
+     "stampColor": "#ec4899",
+     "unlock": {
+      "maxStrokes": 5
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "trail-confetti"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":7,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"9z3fqg\"]},\"holes\":6,\"aces\":0,\"under_par\":5,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":350}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-over-par\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"welcomed\":[],\"pois\":{\"fondant-hills:boss\":{\"1\":{\"stars\":1,\"best\":7,\"aced\":false,\"plays\":1}}}}"
+ },
+ "entry ace fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 2,
+   "world": null,
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":1,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"13tod4x\"]},\"holes\":1,\"aces\":1,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":200}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-ace\",\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"ENTRY-GRAND-OLD-HOLE\",\"mode\":\"entry\",\"day\":\"2026-11-06\",\"par\":2,\"at\":1793988000000}],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "entry ace seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 2,
+   "world": null,
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"13tod4x\"]},\"holes\":6,\"aces\":1,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":500}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-ace\",\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"ENTRY-GRAND-OLD-HOLE\",\"mode\":\"entry\",\"day\":\"2026-11-06\",\"par\":2,\"at\":1793988000000}],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "entry par fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 2,
+   "par": 2,
+   "world": null,
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":2,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"13tod4x\"]},\"holes\":1,\"aces\":0,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":120}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "entry par seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 2,
+   "par": 2,
+   "world": null,
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"13tod4x\"]},\"holes\":6,\"aces\":0,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":420}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "entry over fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 4,
+   "par": 2,
+   "world": null,
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":4,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"13tod4x\"]},\"holes\":1,\"aces\":0,\"under_par\":0,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":50}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "entry over seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 4,
+   "par": 2,
+   "world": null,
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":4,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"13tod4x\"]},\"holes\":6,\"aces\":0,\"under_par\":5,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":350}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "quick ace fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 2,
+   "world": null,
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":1,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"q0qky8\"]},\"holes\":1,\"aces\":1,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":200}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-ace\",\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"QUICK-golden-1\",\"mode\":\"quick\",\"day\":\"2026-11-06\",\"par\":2,\"at\":1793988000000,\"title\":\"Splash Zone Regulations\"}],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "quick ace seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 2,
+   "world": null,
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"q0qky8\"]},\"holes\":6,\"aces\":1,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":500}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-ace\",\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"QUICK-golden-1\",\"mode\":\"quick\",\"day\":\"2026-11-06\",\"par\":2,\"at\":1793988000000,\"title\":\"Splash Zone Regulations\"}],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "quick par fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 2,
+   "par": 2,
+   "world": null,
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":2,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"q0qky8\"]},\"holes\":1,\"aces\":0,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":120}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "quick par seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 2,
+   "par": 2,
+   "world": null,
+   "kind": "Par",
+   "coins": 120,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"q0qky8\"]},\"holes\":6,\"aces\":0,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":420}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "quick over fresh": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 4,
+   "par": 2,
+   "world": null,
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":4,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"q0qky8\"]},\"holes\":1,\"aces\":0,\"under_par\":0,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":50}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "quick over seasoned": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 4,
+   "par": 2,
+   "world": null,
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":4,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"q0qky8\"]},\"holes\":6,\"aces\":0,\"under_par\":5,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":350}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "world ace fresh practice": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 2,
+   "world": null,
+   "kind": "Ace",
+   "coins": 0,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 0,
+   "stamps": [],
+   "draft": false,
+   "practice": true
+  },
+  "sheetDelay": 7000,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{},\"days\":[],\"best_streak\":0,\"stamps\":[],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "boss par fresh practice": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 5,
+   "par": 5,
+   "world": null,
+   "kind": "Par",
+   "coins": 0,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 0,
+   "stamps": [],
+   "draft": false,
+   "practice": true
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{},\"days\":[],\"best_streak\":0,\"stamps\":[],\"weekly_seeds\":[],\"remix\":{},\"results\":{},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ },
+ "boss ace seasoned won-before": {
+  "championFinish": "holo",
+  "championRef": true,
+  "result": {
+   "strokes": 1,
+   "par": 5,
+   "world": {
+    "stars": 3,
+    "aced": true,
+    "total": 3,
+    "news": {
+     "tierOpened": null,
+     "holeOpened": false,
+     "provincesOpened": [],
+     "bossOpened": null,
+     "bossFinish": {
+      "finish": "holo",
+      "first": true
+     }
+    },
+    "boss": {
+     "best": 1,
+     "sections": [
+      1,
+      2,
+      1
+     ]
+    }
+   },
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 7000,
+  "news": {
+   "poiId": "fondant-hills:boss",
+   "championship": "The Sugar Tax Audit",
+   "province": "Fondant Hills",
+   "finish": "holo",
+   "ball": "The Bonbon Laureate",
+   "strokes": 1,
+   "par": 5
+  },
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":3,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"9z3fqg\"]},\"holes\":6,\"aces\":1,\"under_par\":6,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":500}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-ace\",\"ach-first-putt\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"WORLD-fondant-hills:boss\",\"mode\":\"world\",\"day\":\"2026-11-06\",\"par\":5,\"at\":1793988000000,\"title\":\"The Sugar Tax Audit\",\"province\":\"fondant-hills\"}],\"ace_provinces\":[\"fondant-hills\"],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"welcomed\":[],\"pois\":{\"fondant-hills:boss\":{\"1\":{\"stars\":3,\"best\":1,\"aced\":true,\"plays\":2}}}}"
+ },
+ "boss over seasoned won-before": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 7,
+   "par": 5,
+   "world": {
+    "stars": 1,
+    "aced": false,
+    "total": 1,
+    "news": {
+     "tierOpened": null,
+     "holeOpened": false,
+     "provincesOpened": [],
+     "bossOpened": null,
+     "bossFinish": null
+    },
+    "boss": {
+     "best": 6,
+     "sections": [
+      1,
+      2,
+      1
+     ]
+    }
+   },
+   "kind": "Double",
+   "coins": 50,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 6,
+   "stamps": [
+    {
+     "id": "ach-over-par",
+     "title": "Scenic Route Enthusiast",
+     "ironicSubtitle": "Took five strokes on one hole, purely to admire the flamingos.",
+     "icon": "route",
+     "lockedHint": "Take 5 strokes on one hole",
+     "stampColor": "#ec4899",
+     "unlock": {
+      "maxStrokes": 5
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "trail-confetti"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 1500,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-seasoned\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-seasoned\":{\"seq\":6,\"max_strokes\":7,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"9z3fqg\"]},\"holes\":6,\"aces\":0,\"under_par\":5,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":350}},\"days\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\",\"2026-11-04\",\"2026-11-05\",\"2026-11-06\"],\"best_streak\":6,\"stamps\":[\"ach-first-putt\",\"ach-over-par\",\"ach-streak-keeper\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-01\":{\"best\":3,\"par\":3,\"day\":\"2026-11-01\",\"mode\":\"daily\"},\"DAILY-2026-11-02\":{\"best\":3,\"par\":3,\"day\":\"2026-11-02\",\"mode\":\"daily\"},\"DAILY-2026-11-03\":{\"best\":3,\"par\":3,\"day\":\"2026-11-03\",\"mode\":\"daily\"},\"DAILY-2026-11-04\":{\"best\":3,\"par\":3,\"day\":\"2026-11-04\",\"mode\":\"daily\"},\"DAILY-2026-11-05\":{\"best\":3,\"par\":3,\"day\":\"2026-11-05\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[],\"ace_provinces\":[],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"welcomed\":[],\"pois\":{\"fondant-hills:boss\":{\"1\":{\"stars\":1,\"best\":6,\"aced\":false,\"plays\":2}}}}"
+ },
+ "daily ace fresh calm": {
+  "championFinish": null,
+  "championRef": false,
+  "result": {
+   "strokes": 1,
+   "par": 3,
+   "world": null,
+   "kind": "Ace",
+   "coins": 200,
+   "bonus": 0,
+   "repeat": false,
+   "dayFull": false,
+   "streak": 1,
+   "stamps": [
+    {
+     "id": "ach-first-putt",
+     "title": "Certified Grass Toucher",
+     "ironicSubtitle": "You finished a hole. Historians have been notified.",
+     "icon": "flag",
+     "lockedHint": "Finish a hole",
+     "stampColor": "#10b981",
+     "unlock": {
+      "holes": 1
+     },
+     "rewardFreeze": 0,
+     "rewardCosmeticId": "skin-melon"
+    },
+    {
+     "id": "ach-ace",
+     "title": "Pure Unadulterated Geometry",
+     "ironicSubtitle": "You call it skill. The Ministry of Luck calls it Exhibit A.",
+     "icon": "crown",
+     "lockedHint": "Sink a hole in one",
+     "stampColor": "#f59e0b",
+     "unlock": {
+      "aces": 1
+     },
+     "rewardFreeze": 1,
+     "rewardCosmeticId": "skin-gold"
+    }
+   ],
+   "draft": false,
+   "practice": false
+  },
+  "sheetDelay": 350,
+  "news": null,
+  "save": "{\"v\":1,\"format\":17,\"device\":\"device-fresh\",\"owner\":\"\",\"name\":null,\"name_at\":0,\"equip\":{\"ball_skin\":\"skin-classic\",\"trail\":\"trail-mint\",\"celebration\":\"cel-fanfare\",\"ace_party\":\"\"},\"equip_at\":0,\"citizen\":\"\",\"citizen_at\":0,\"devices\":{\"device-fresh\":{\"seq\":1,\"max_strokes\":1,\"telemetry\":{},\"feedback\":{},\"spent\":0,\"gained\":{},\"used\":{},\"charges\":{},\"bought\":{},\"played\":{\"day\":\"2026-11-06\",\"keys\":[\"gzepnh\"]},\"holes\":1,\"aces\":1,\"under_par\":1,\"obstacles\":2,\"builder\":0,\"weekly\":0,\"coins\":200}},\"days\":[\"2026-11-06\"],\"best_streak\":1,\"stamps\":[\"ach-ace\",\"ach-first-putt\"],\"weekly_seeds\":[],\"remix\":{},\"results\":{\"DAILY-2026-11-06\":{\"best\":1,\"par\":3,\"day\":\"2026-11-06\",\"mode\":\"daily\"}},\"marks\":{},\"ghosts\":{},\"challenges\":{},\"aces\":[{\"key\":\"DAILY-2026-11-06\",\"mode\":\"daily\",\"day\":\"2026-11-06\",\"par\":3,\"at\":1793988000000,\"title\":\"Lagoon Causeway\",\"province\":\"windmill-canton\"}],\"ace_provinces\":[\"windmill-canton\"],\"gazette_read\":\"\",\"letters\":[],\"purchases\":[],\"refunds\":[],\"forgiven\":[],\"first_ace\":null,\"claimed\":{},\"claim_days\":{}}",
+  "world": "{\"v\":1,\"pois\":{},\"welcomed\":[]}"
+ }
+}

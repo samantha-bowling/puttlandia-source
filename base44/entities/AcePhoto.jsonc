@@ -1,0 +1,62 @@
+// One per signed-in player at most: a small copy of the picture taken at their newest hole in one, so the Gazette's front
+// page shows it on every device they sign in on (owner, 2026-11-20; src/lib/ace-photo.js, docs/player-data.md).
+// Its own table, not a field of PlayerProfile, so the passport stays a few kilobytes and the owner's desk, which lists
+// every profile, never downloads pictures. A picture of the game's own scene: nothing about the player but their citizen.
+// Private: read only by its owner and admins, written only by its owner.
+{
+  "name": "AcePhoto",
+  "type": "object",
+  "properties": {
+    "ace_key": {
+      "type": "string",
+      "maxLength": 100,
+      "description": "The seed of the hole the picture was taken on: the Hall of Aces plaque's key (src/lib/save.js, aces)."
+    },
+    "image": {
+      "type": "string",
+      "maxLength": 90000,
+      "description": "The picture as a data URL: a JPEG, 16:9, typically 7 to 20 KB. Never trusted without readAcePhotoRow."
+    },
+    "taken_at": {
+      "type": "number",
+      "default": 0,
+      "description": "When the hole was aced (the plaque's `at`), in ms."
+    }
+  },
+  "required": [
+    "ace_key",
+    "image"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

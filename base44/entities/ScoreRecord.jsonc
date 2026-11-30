@@ -1,0 +1,81 @@
+// RETIRED. Nothing in the game reads or writes this any more (docs/player-data.md). Kept, closed to
+// everyone but admins, so old rows can be looked at in the dashboard. Do not bring it back.
+{
+  "name": "ScoreRecord",
+  "type": "object",
+  "properties": {
+    "seed": {
+      "type": "string",
+      "description": "Deterministic hole seed e.g. DAILY-2026-11-05"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "remix",
+        "friend",
+        "custom",
+        "world"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "pink",
+        "purple",
+        "blue",
+        "orange"
+      ]
+    },
+    "player_name": {
+      "type": "string"
+    },
+    "player_code": {
+      "type": "string"
+    },
+    "strokes": {
+      "type": "number"
+    },
+    "par": {
+      "type": "number"
+    },
+    "obstacles_hit": {
+      "type": "number",
+      "default": 0
+    },
+    "archived": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "seed",
+    "mode",
+    "player_name",
+    "player_code",
+    "strokes",
+    "par"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

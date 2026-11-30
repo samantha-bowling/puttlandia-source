@@ -1,0 +1,114 @@
+// RETIRED. Nothing in the game reads or writes this any more (docs/player-data.md). Kept, closed to
+// everyone but admins, so old rows can be looked at in the dashboard. Do not bring it back.
+{
+  "name": "HoleTelemetry",
+  "type": "object",
+  "properties": {
+    "seed": {
+      "type": "string",
+      "description": "The hole's seed, e.g. DAILY-2026-11-06 or WORLD-pink-beak-atoll:0-T1"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "remix",
+        "friend",
+        "world"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "pink",
+        "purple",
+        "blue"
+      ]
+    },
+    "layout": {
+      "type": "string",
+      "description": "The generator blueprint the hole was built from"
+    },
+    "generator_version": {
+      "type": "number"
+    },
+    "par": {
+      "type": "number"
+    },
+    "strokes": {
+      "type": "number",
+      "description": "Strokes taken, or strokes so far if the player left"
+    },
+    "stars": {
+      "type": "number",
+      "default": 0
+    },
+    "finished": {
+      "type": "boolean",
+      "default": true,
+      "description": "False when the player left before sinking the ball"
+    },
+    "duration_ms": {
+      "type": "number",
+      "description": "From the hole appearing to the ball dropping (or the player leaving)"
+    },
+    "resets": {
+      "type": "number",
+      "default": 0,
+      "description": "Times the player restarted the hole"
+    },
+    "water_balls": {
+      "type": "number",
+      "default": 0
+    },
+    "obstacles_hit": {
+      "type": "number",
+      "default": 0
+    },
+    "robot_average": {
+      "type": "number",
+      "description": "The caddie's club-player average for this hole"
+    },
+    "robot_pro": {
+      "type": "number",
+      "description": "The caddie's perfect-round score for this hole"
+    },
+    "poi_id": {
+      "type": "string"
+    },
+    "tier": {
+      "type": "number"
+    },
+    "player_code": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "seed",
+    "mode",
+    "par",
+    "strokes"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

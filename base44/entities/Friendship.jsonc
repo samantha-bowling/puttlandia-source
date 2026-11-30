@@ -1,0 +1,68 @@
+// RETIRED. Nothing in the game reads or writes this any more (docs/player-data.md). Kept, closed to
+// everyone but admins, so old rows can be looked at in the dashboard. Do not bring it back.
+{
+  "name": "Friendship",
+  "type": "object",
+  "properties": {
+    "requester_code": {
+      "type": "string"
+    },
+    "requester_name": {
+      "type": "string"
+    },
+    "recipient_code": {
+      "type": "string"
+    },
+    "recipient_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "accepted"
+      ],
+      "enumColors": [
+        "yellow",
+        "green"
+      ],
+      "default": "accepted"
+    },
+    "challenge_seed": {
+      "type": "string",
+      "description": "Latest shared hole challenge seed between friends"
+    },
+    "challenge_target_strokes": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "requester_code",
+    "requester_name",
+    "recipient_code",
+    "recipient_name",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "note": "Measured by qa/courses.qa.js (npm run qa:courses). Do not edit by hand: rebuild it whenever a beat's version changes.",
+  "measured": true,
+  "seeds": 16,
+  "versions": {
+    "beat:open": 1,
+    "beat:gate": 1,
+    "beat:millgate": 1,
+    "beat:causeway": 1,
+    "beat:carry": 1,
+    "beat:chicane": 1,
+    "beat:patrol": 1,
+    "beat:sticky": 1,
+    "green:plain": 1,
+    "green:ring": 1,
+    "green:guarded": 1,
+    "green:island": 1,
+    "green:shelf": 1,
+    "green:funnel": 1,
+    "sig:milk-geyser": 1,
+    "sig:taffy-pull": 1,
+    "sig:wave-machine": 1,
+    "sig:forge-bellows": 1,
+    "sig:marshmallow-banks": 1,
+    "sig:squelch": 1,
+    "sig:tide-flats": 2,
+    "sig:phantom-walls": 1,
+    "sig:raked-garden": 1,
+    "sig:log-flume": 1,
+    "sig:updraft": 1,
+    "sig:mexican-wave": 1,
+    "sig:maglev-magnet": 1,
+    "sig:gear-turnstile": 1,
+    "sig:tumbleweed": 1,
+    "sig:maypole": 1,
+    "sig:leaf-pile": 1,
+    "sig:ice-rink": 1,
+    "sig:sprinkler-run": 1
+  },
+  "base": {
+    "2": 2.63,
+    "3": 3.68,
+    "4": 4.68
+  },
+  "features": {
+    "climb": -0.43,
+    "sidehill": -0.29,
+    "pipe": -0.94,
+    "fork": 0.36
+  },
+  "costs": {
+    "beat:open": [
+      0,
+      0.05,
+      0.33
+    ],
+    "beat:gate": [
+      0.33,
+      1.04,
+      1.19
+    ],
+    "beat:millgate": [
+      0.28,
+      0.28,
+      0.28
+    ],
+    "beat:causeway": [
+      0.41,
+      1.1
+    ],
+    "beat:patrol": [
+      0.18,
+      0.31
+    ],
+    "beat:sticky": [
+      0.09,
+      0.19
+    ],
+    "sig:taffy-pull": [
+      0.3,
+      1.01
+    ],
+    "sig:wave-machine": [
+      0.02,
+      0.1
+    ],
+    "sig:forge-bellows": [
+      0.3,
+      0.63
+    ],
+    "sig:squelch": [
+      0.19,
+      0.19
+    ],
+    "sig:tide-flats": [
+      0.38,
+      0.54
+    ],
+    "sig:phantom-walls": [
+      0.28,
+      0.42
+    ],
+    "sig:raked-garden": [
+      -0.04,
+      0.13
+    ],
+    "sig:mexican-wave": [
+      1.15,
+      1.15
+    ],
+    "sig:maglev-magnet": [
+      0.16,
+      0.3
+    ],
+    "sig:leaf-pile": [
+      0.08,
+      0.2
+    ],
+    "sig:ice-rink": [
+      -0.14,
+      -0.02
+    ],
+    "sig:sprinkler-run": [
+      0.02,
+      0.06
+    ],
+    "green:plain": [
+      0,
+      0.1,
+      0.18
+    ],
+    "green:ring": [
+      0.81,
+      0.94
+    ],
+    "green:guarded": [
+      0.36,
+      0.4
+    ],
+    "green:island": [
+      0.12,
+      0.21
+    ],
+    "green:shelf": [
+      0.53,
+      0.85
+    ],
+    "green:funnel": [
+      0.09,
+      0.75
+    ],
+    "beat:chicane": [
+      0.86,
+      1.56,
+      1.56
+    ],
+    "sig:milk-geyser": [
+      0.34,
+      0.34
+    ],
+    "sig:marshmallow-banks": [
+      0.87,
+      1.45
+    ],
+    "sig:log-flume": [
+      -0.06,
+      0.09
+    ],
+    "beat:carry": [
+      0.37,
+      0.37
+    ],
+    "sig:updraft": [
+      0.33,
+      0.33
+    ],
+    "sig:gear-turnstile": [
+      0.33,
+      0.43
+    ],
+    "sig:tumbleweed": [
+      0.15,
+      0.22
+    ],
+    "sig:maypole": [
+      0.13,
+      0.25
+    ]
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "note": "Every filled course block, pinned by version (src/lib/province-courses.js). A course that differs from its pin must bump its version and be re-pinned here on purpose: that rebuilds the pre-made hole files.",
+  "courses": {
+    "lunar-dairy": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "milk-geyser",
+          "mechanism": "launcher"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "fondant-hills": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "taffy-pull",
+          "mechanism": "springy cushion"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "windmill-canton": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "gear-turnstile",
+          "mechanism": "spinner"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "pink-beak-atoll": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "wave-machine",
+          "mechanism": "current"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "cinder-parish": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "forge-bellows",
+          "mechanism": "wind"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "marshmallow-lakes": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "marshmallow-banks",
+          "mechanism": "soft cushion"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "soggy-bottom": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "squelch",
+          "mechanism": "sticky surface"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "tumbleweed-territory": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "tumbleweed",
+          "mechanism": "rover"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "far-shore": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "tide-flats",
+          "mechanism": "timed water"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "midnight-shire": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "phantom-walls",
+          "mechanism": "timed wall"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "blossom-prefecture": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "raked-garden",
+          "mechanism": "grain surface"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "tall-timbers": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "log-flume",
+          "mechanism": "conveyor"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "upper-air": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "updraft",
+          "mechanism": "wind"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "grand-bleachers": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "mexican-wave",
+          "mechanism": "timed walls"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "chrome-commons": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "maglev-magnet",
+          "mechanism": "attractor"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "harvest-fair": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "leaf-pile",
+          "mechanism": "sticky surface"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "frost-fair": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "ice-rink",
+          "mechanism": "slick surface"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "blossom-fair": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "maypole",
+          "mechanism": "spinner"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    },
+    "summer-fair": {
+      "version": 1,
+      "course": {
+        "version": 1,
+        "signature": {
+          "beat": "sprinkler-run",
+          "mechanism": "wind"
+        },
+        "leanings": {},
+        "ground": null,
+        "rail": null,
+        "dressing": [],
+        "setPieces": []
+      }
+    }
+  }
+}

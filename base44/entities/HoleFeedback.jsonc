@@ -1,0 +1,90 @@
+// RETIRED. Nothing in the game reads or writes this any more (docs/player-data.md). Kept, closed to
+// everyone but admins, so old rows can be looked at in the dashboard. Do not bring it back.
+{
+  "name": "HoleFeedback",
+  "type": "object",
+  "properties": {
+    "seed": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "remix",
+        "friend",
+        "world"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "pink",
+        "purple",
+        "blue"
+      ]
+    },
+    "layout": {
+      "type": "string"
+    },
+    "par": {
+      "type": "number"
+    },
+    "strokes": {
+      "type": "number"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "too_easy",
+        "about_right",
+        "too_hard"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "pink"
+      ],
+      "description": "The player's answer to: how hard was that hole?"
+    },
+    "replay": {
+      "type": "boolean",
+      "description": "The player's answer to: would you play it again?"
+    },
+    "poi_id": {
+      "type": "string"
+    },
+    "tier": {
+      "type": "number"
+    },
+    "player_code": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "seed",
+    "mode"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

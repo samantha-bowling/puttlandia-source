@@ -1,0 +1,1139 @@
+{
+  "golf:entry:desktop": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 44,
+      "HemisphereLight": 1,
+      "Mesh": 96,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 51,
+    "materials": 43,
+    "textures": 3,
+    "draws": 66,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "151m2oq"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "golf:daily:phone": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 31,
+      "HemisphereLight": 1,
+      "Mesh": 97,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 52,
+    "materials": 51,
+    "textures": 3,
+    "draws": 67,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "151m2oq"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "town:phone": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 343,
+      "HemisphereLight": 1,
+      "Mesh": 466,
+      "Object3D": 1,
+      "Points": 1,
+      "Scene": 1
+    },
+    "geometries": 457,
+    "materials": 116,
+    "textures": 3,
+    "draws": 466,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "1rqipjs"
+      },
+      "labels": {
+        "count": 437,
+        "last": "1b9cpi5"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "town:desktop": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 540,
+      "HemisphereLight": 1,
+      "Mesh": 625,
+      "Object3D": 1,
+      "Points": 1,
+      "Scene": 1
+    },
+    "geometries": 616,
+    "materials": 129,
+    "textures": 3,
+    "draws": 625,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "16ul3mf"
+      },
+      "labels": {
+        "count": 437,
+        "last": "110iwtk"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "world:phone": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 369,
+      "HemisphereLight": 1,
+      "Mesh": 427,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 392,
+    "materials": 112,
+    "textures": 0,
+    "draws": 395,
+    "renders": 299,
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "g84qeo"
+      },
+      "labels": {
+        "count": 299,
+        "last": "n396yo"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "world:desktop": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 369,
+      "HemisphereLight": 1,
+      "Mesh": 427,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 392,
+    "materials": 112,
+    "textures": 0,
+    "draws": 394,
+    "renders": 299,
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "g84qeo"
+      },
+      "labels": {
+        "count": 299,
+        "last": "1tq5ayc"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "keyart:phone": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 152,
+      "HemisphereLight": 1,
+      "Mesh": 105,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 105,
+    "materials": 33,
+    "textures": 0,
+    "draws": 104,
+    "renders": 437,
+    "events": {
+      "ready": {
+        "count": 1,
+        "last": "w7k42t"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "keyart:desktop": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 168,
+      "HemisphereLight": 1,
+      "Mesh": 121,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 121,
+    "materials": 33,
+    "textures": 0,
+    "draws": 120,
+    "renders": 437,
+    "events": {
+      "ready": {
+        "count": 1,
+        "last": "w7k42t"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "golf:entry:phone": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 36,
+      "HemisphereLight": 1,
+      "Mesh": 96,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 51,
+    "materials": 43,
+    "textures": 3,
+    "draws": 66,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "151m2oq"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "golf:daily:phone:models": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 148,
+      "HemisphereLight": 1,
+      "Mesh": 130,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 67,
+    "materials": 69,
+    "textures": 3,
+    "draws": 92,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 15,
+        "last": "1v0w613"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "town:desktop:models": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 281,
+      "HemisphereLight": 1,
+      "Mesh": 594,
+      "Object3D": 1,
+      "Points": 1,
+      "Scene": 1
+    },
+    "geometries": 579,
+    "materials": 230,
+    "textures": 3,
+    "draws": 586,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 100,
+        "last": "q2i3fj"
+      },
+      "labels": {
+        "count": 437,
+        "last": "1rt37bv"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "world:phone:models": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 581,
+      "HemisphereLight": 1,
+      "Mesh": 832,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 794,
+    "materials": 721,
+    "textures": 0,
+    "draws": 794,
+    "renders": 299,
+    "events": {
+      "assets": {
+        "count": 50,
+        "last": "179h22r"
+      },
+      "labels": {
+        "count": 299,
+        "last": "n396yo"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "keyart:phone:models": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 72,
+      "HemisphereLight": 1,
+      "Mesh": 201,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 201,
+    "materials": 146,
+    "textures": 0,
+    "draws": 188,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 127,
+        "last": "wrk1us"
+      },
+      "ready": {
+        "count": 1,
+        "last": "w7k42t"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "golf:entry:phone:played": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 36,
+      "HemisphereLight": 1,
+      "Mesh": 96,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 51,
+    "materials": 43,
+    "textures": 3,
+    "draws": 66,
+    "renders": 937,
+    "state": "1hygea5",
+    "events": {
+      "aim": {
+        "count": 1,
+        "last": "qhhciq"
+      },
+      "assets": {
+        "count": 1,
+        "last": "151m2oq"
+      },
+      "moving": {
+        "count": 2,
+        "last": "j5f4k4"
+      },
+      "obstacleHit": {
+        "count": 2,
+        "last": "1367ekm"
+      },
+      "quip": {
+        "count": 2,
+        "last": "xkbxcv"
+      },
+      "stroke": {
+        "count": 1,
+        "last": "8zxlpi"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "town:phone:played": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 349,
+      "HemisphereLight": 1,
+      "Mesh": 474,
+      "Object3D": 1,
+      "Points": 1,
+      "Scene": 1
+    },
+    "geometries": 465,
+    "materials": 116,
+    "textures": 3,
+    "draws": 474,
+    "renders": 781,
+    "state": "1cyry5",
+    "events": {
+      "arrive": {
+        "count": 1,
+        "last": "qdviov"
+      },
+      "assets": {
+        "count": 1,
+        "last": "1rqipjs"
+      },
+      "camera": {
+        "count": 1,
+        "last": "1rr6vzk"
+      },
+      "labels": {
+        "count": 781,
+        "last": "fuxi8i"
+      },
+      "moving": {
+        "count": 4,
+        "last": "j5f4k4"
+      },
+      "walked": {
+        "count": 1,
+        "last": "w7k42t"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "world:desktop:played": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 369,
+      "HemisphereLight": 1,
+      "Mesh": 427,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 392,
+    "materials": 112,
+    "textures": 0,
+    "draws": 396,
+    "renders": 747,
+    "state": "cbjtxt",
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "g84qeo"
+      },
+      "driving": {
+        "count": 2,
+        "last": "qhhciq"
+      },
+      "labels": {
+        "count": 747,
+        "last": "14kp469"
+      },
+      "look": {
+        "count": 2,
+        "last": "j5f4k4"
+      },
+      "moved": {
+        "count": 1,
+        "last": "w7k42t"
+      },
+      "panned": {
+        "count": 1,
+        "last": "w7k42t"
+      },
+      "stick": {
+        "count": 4,
+        "last": "qhhciq"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "keyart:phone:played": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 152,
+      "HemisphereLight": 1,
+      "Mesh": 105,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 105,
+    "materials": 33,
+    "textures": 0,
+    "draws": 105,
+    "renders": 687,
+    "state": "myvhhd",
+    "events": {
+      "ready": {
+        "count": 1,
+        "last": "w7k42t"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "golf:world:phone:models": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 160,
+      "HemisphereLight": 1,
+      "Mesh": 120,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 63,
+    "materials": 72,
+    "textures": 2,
+    "draws": 84,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 18,
+        "last": "5v7p51"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "district:phone": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 266,
+      "HemisphereLight": 1,
+      "Mesh": 283,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 283,
+    "materials": 41,
+    "textures": 0,
+    "draws": 282,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "1k4tgzq"
+      },
+      "labels": {
+        "count": 437,
+        "last": "cr54o1"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "district:desktop": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 306,
+      "HemisphereLight": 1,
+      "Mesh": 283,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 283,
+    "materials": 41,
+    "textures": 0,
+    "draws": 282,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "1rqipjs"
+      },
+      "labels": {
+        "count": 437,
+        "last": "1yczbf8"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "district:phone:models": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 98,
+      "HemisphereLight": 1,
+      "Mesh": 232,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 231,
+    "materials": 88,
+    "textures": 0,
+    "draws": 217,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 33,
+        "last": "cvjq7z"
+      },
+      "labels": {
+        "count": 437,
+        "last": "mk8507"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "district:phone:played": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 272,
+      "HemisphereLight": 1,
+      "Mesh": 291,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 291,
+    "materials": 41,
+    "textures": 0,
+    "draws": 290,
+    "renders": 781,
+    "state": "10rbgy8",
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "1k4tgzq"
+      },
+      "camera": {
+        "count": 1,
+        "last": "1rr6vzk"
+      },
+      "labels": {
+        "count": 781,
+        "last": "k16yus"
+      },
+      "moving": {
+        "count": 1,
+        "last": "l4a9b5"
+      },
+      "talk": {
+        "count": 1,
+        "last": "1lavgs3"
+      },
+      "walked": {
+        "count": 1,
+        "last": "w7k42t"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "golf:shaped:phone": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 16,
+      "HemisphereLight": 1,
+      "Mesh": 111,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 82,
+    "materials": 42,
+    "textures": 2,
+    "draws": 106,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "1srpufx"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "golf:shaped:phone:played": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 16,
+      "HemisphereLight": 1,
+      "Mesh": 111,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 82,
+    "materials": 42,
+    "textures": 2,
+    "draws": 124,
+    "renders": 937,
+    "state": "5gh0yg",
+    "events": {
+      "aim": {
+        "count": 1,
+        "last": "qhhciq"
+      },
+      "assets": {
+        "count": 1,
+        "last": "1srpufx"
+      },
+      "moving": {
+        "count": 1,
+        "last": "l4a9b5"
+      },
+      "stroke": {
+        "count": 1,
+        "last": "1m04sap"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "golf:shaped:phone:models": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 111,
+      "HemisphereLight": 1,
+      "Mesh": 141,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 93,
+    "materials": 53,
+    "textures": 2,
+    "draws": 131,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 9,
+        "last": "f9vqg5"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "home:phone": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 85,
+      "HemisphereLight": 1,
+      "LineSegments": 1,
+      "Mesh": 174,
+      "Object3D": 1,
+      "PointLight": 4,
+      "Scene": 1,
+      "Sprite": 12
+    },
+    "geometries": 174,
+    "materials": 45,
+    "textures": 3,
+    "draws": 168,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "md5y2q"
+      },
+      "light": {
+        "count": 1,
+        "last": "1eymj5y"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "home:desktop": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 85,
+      "HemisphereLight": 1,
+      "LineSegments": 1,
+      "Mesh": 174,
+      "Object3D": 1,
+      "PointLight": 4,
+      "Scene": 1,
+      "Sprite": 12
+    },
+    "geometries": 174,
+    "materials": 45,
+    "textures": 3,
+    "draws": 168,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "md5y2q"
+      },
+      "light": {
+        "count": 1,
+        "last": "1eymj5y"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "home:night:phone": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 85,
+      "HemisphereLight": 1,
+      "LineSegments": 2,
+      "Mesh": 178,
+      "Object3D": 1,
+      "PointLight": 4,
+      "Scene": 1,
+      "Sprite": 12
+    },
+    "geometries": 175,
+    "materials": 50,
+    "textures": 3,
+    "draws": 174,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "md5y2q"
+      },
+      "light": {
+        "count": 1,
+        "last": "125wnjv"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "home:phone:models": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 82,
+      "HemisphereLight": 1,
+      "LineSegments": 1,
+      "Mesh": 57,
+      "Object3D": 1,
+      "PointLight": 4,
+      "Scene": 1,
+      "Sprite": 12
+    },
+    "geometries": 57,
+    "materials": 70,
+    "textures": 3,
+    "draws": 51,
+    "renders": 437,
+    "events": {
+      "assets": {
+        "count": 19,
+        "last": "57zflb"
+      },
+      "light": {
+        "count": 1,
+        "last": "1eymj5y"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "home:phone:played": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 78,
+      "HemisphereLight": 1,
+      "LineSegments": 1,
+      "Mesh": 174,
+      "Object3D": 1,
+      "PointLight": 4,
+      "Scene": 1,
+      "Sprite": 12
+    },
+    "geometries": 174,
+    "materials": 48,
+    "textures": 3,
+    "draws": 168,
+    "renders": 1864,
+    "state": "1ir54e5",
+    "events": {
+      "acted": {
+        "count": 1,
+        "last": "h0tmqa"
+      },
+      "arrived": {
+        "count": 1,
+        "last": "w7k42t"
+      },
+      "assets": {
+        "count": 1,
+        "last": "md5y2q"
+      },
+      "camera": {
+        "count": 2,
+        "last": "13owkgx"
+      },
+      "gate": {
+        "count": 3,
+        "last": "5aezxl"
+      },
+      "left": {
+        "count": 1,
+        "last": "w7k42t"
+      },
+      "lifted": {
+        "count": 1,
+        "last": "1gtq0tt"
+      },
+      "light": {
+        "count": 2,
+        "last": "17mdaz4"
+      },
+      "moving": {
+        "count": 10,
+        "last": "j5f4k4"
+      },
+      "paint": {
+        "count": 2,
+        "last": "emuh36"
+      },
+      "sat": {
+        "count": 1,
+        "last": "1gtq0tt"
+      },
+      "visitorAt": {
+        "count": 927,
+        "last": "mcd7iw"
+      },
+      "walked": {
+        "count": 1,
+        "last": "w7k42t"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "town:phone:placed": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 355,
+      "HemisphereLight": 1,
+      "Mesh": 480,
+      "Object3D": 1,
+      "Points": 1,
+      "Scene": 1
+    },
+    "geometries": 471,
+    "materials": 118,
+    "textures": 3,
+    "draws": 479,
+    "renders": 1281,
+    "state": "t65flx",
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "1rqipjs"
+      },
+      "camera": {
+        "count": 1,
+        "last": "1rr6vzk"
+      },
+      "labels": {
+        "count": 1281,
+        "last": "10iebao"
+      },
+      "moving": {
+        "count": 2,
+        "last": "j5f4k4"
+      },
+      "reached": {
+        "count": 1,
+        "last": "uw9085"
+      },
+      "walked": {
+        "count": 1,
+        "last": "w7k42t"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  },
+  "district:phone:placed": {
+    "kinds": {
+      "DirectionalLight": 1,
+      "Group": 278,
+      "HemisphereLight": 1,
+      "Mesh": 297,
+      "Object3D": 1,
+      "Scene": 1
+    },
+    "geometries": 297,
+    "materials": 44,
+    "textures": 0,
+    "draws": 295,
+    "renders": 1281,
+    "state": "13qxpwf",
+    "events": {
+      "assets": {
+        "count": 1,
+        "last": "1k4tgzq"
+      },
+      "camera": {
+        "count": 1,
+        "last": "1rr6vzk"
+      },
+      "chats": {
+        "count": 1,
+        "last": "1ebe54y"
+      },
+      "labels": {
+        "count": 1281,
+        "last": "1cjioa2"
+      },
+      "moving": {
+        "count": 2,
+        "last": "j5f4k4"
+      },
+      "reached": {
+        "count": 1,
+        "last": "1cfgw06"
+      },
+      "walked": {
+        "count": 1,
+        "last": "w7k42t"
+      }
+    },
+    "timersAfterDispose": 0,
+    "notDisposed": {
+      "geometries": 0,
+      "materials": 0,
+      "textures": 0
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "v": 1,
+  "device": "fixturedevice01",
+  "owner": "",
+  "name": null,
+  "name_at": 0,
+  "equip": {
+    "ball_skin": "skin-classic",
+    "trail": "trail-mint",
+    "celebration": "cel-fanfare"
+  },
+  "equip_at": 0,
+  "devices": {
+    "fixturedevice01": {
+      "seq": 5,
+      "max_strokes": 6,
+      "telemetry": {},
+      "feedback": {},
+      "holes": 5,
+      "aces": 0,
+      "under_par": 2,
+      "obstacles": 0,
+      "builder": 0,
+      "weekly": 0,
+      "coins": 195
+    }
+  },
+  "days": [
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05"
+  ],
+  "best_streak": 5,
+  "stamps": [
+    "ach-first-putt",
+    "ach-over-par",
+    "ach-streak-keeper"
+  ],
+  "weekly_seeds": [],
+  "remix": {},
+  "results": {
+    "DAILY-2026-11-01": {
+      "best": 2,
+      "par": 3,
+      "day": "2026-11-01",
+      "mode": "daily"
+    },
+    "DAILY-2026-11-02": {
+      "best": 3,
+      "par": 3,
+      "day": "2026-11-02",
+      "mode": "daily"
+    },
+    "DAILY-2026-11-03": {
+      "best": 4,
+      "par": 3,
+      "day": "2026-11-03",
+      "mode": "daily"
+    },
+    "DAILY-2026-11-04": {
+      "best": 5,
+      "par": 3,
+      "day": "2026-11-04",
+      "mode": "daily"
+    },
+    "DAILY-2026-11-05": {
+      "best": 6,
+      "par": 3,
+      "day": "2026-11-05",
+      "mode": "daily"
+    }
+  },
+  "challenges": {},
+  "aces": [],
+  "ace_provinces": [],
+  "gazette_read": "",
+  "letters": []
+}

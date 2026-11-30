@@ -1,0 +1,138 @@
+{
+ "device-a|0": [
+  {
+   "kind": "duck",
+   "coat": "grey",
+   "line": "compLine_duck_2"
+  },
+  {
+   "kind": "dog",
+   "coat": "merle",
+   "line": "compLine_dog_1"
+  },
+  {
+   "kind": "hen",
+   "coat": "buff",
+   "line": "compLine_hen_1"
+  }
+ ],
+ "device-a|1": [
+  {
+   "kind": "hen",
+   "coat": "brown",
+   "line": "compLine_hen_1"
+  },
+  {
+   "kind": "dog",
+   "coat": "merle",
+   "line": "compLine_dog_1"
+  },
+  {
+   "kind": "xolo",
+   "coat": "bronze",
+   "line": "compLine_xolo_2"
+  }
+ ],
+ "device-a|2": [
+  {
+   "kind": "village-hen",
+   "coat": "black",
+   "line": "compLine_village-hen_2"
+  },
+  {
+   "kind": "cat",
+   "coat": "black",
+   "line": "compLine_cat_3"
+  },
+  {
+   "kind": "dog",
+   "coat": "golden",
+   "line": "compLine_dog_1"
+  }
+ ],
+ "device-a|3": [
+  {
+   "kind": "dog",
+   "coat": "red",
+   "line": "compLine_dog_1"
+  },
+  {
+   "kind": "cat",
+   "coat": "ginger",
+   "line": "compLine_cat_3"
+  },
+  {
+   "kind": "duck",
+   "coat": "buff",
+   "line": "compLine_duck_2"
+  }
+ ],
+ "x7|0": [
+  {
+   "kind": "cat",
+   "coat": "tabby",
+   "line": "compLine_cat_3"
+  },
+  {
+   "kind": "duck",
+   "coat": "white",
+   "line": "compLine_duck_3"
+  },
+  {
+   "kind": "xolo",
+   "coat": "bronze",
+   "line": "compLine_xolo_3"
+  }
+ ],
+ "x7|1": [
+  {
+   "kind": "cat",
+   "coat": "tabby",
+   "line": "compLine_cat_3"
+  },
+  {
+   "kind": "hen",
+   "coat": "brown",
+   "line": "compLine_hen_3"
+  },
+  {
+   "kind": "xolo",
+   "coat": "marigold",
+   "line": "compLine_xolo_3"
+  }
+ ],
+ "x7|2": [
+  {
+   "kind": "dog",
+   "coat": "golden",
+   "line": "compLine_dog_2"
+  },
+  {
+   "kind": "hen",
+   "coat": "buff",
+   "line": "compLine_hen_1"
+  },
+  {
+   "kind": "cat",
+   "coat": "tabby",
+   "line": "compLine_cat_3"
+  }
+ ],
+ "x7|3": [
+  {
+   "kind": "rabbit",
+   "coat": "grey",
+   "line": "compLine_rabbit_3"
+  },
+  {
+   "kind": "dog",
+   "coat": "red",
+   "line": "compLine_dog_2"
+  },
+  {
+   "kind": "village-hen",
+   "coat": "buff",
+   "line": "compLine_village-hen_1"
+  }
+ ]
+}

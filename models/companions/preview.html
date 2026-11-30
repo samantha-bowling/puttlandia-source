@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puttlandia — Provincial Companions Batch 1 Preview</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #EFECE6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #211f1d;
+    }
+    #canvas-wrap {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #status-banner {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      max-width: 560px;
+      width: calc(100vw - 380px);
+      min-width: 280px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #fff7e6;
+      border: 1px solid #d9b46c;
+      box-shadow: 0 8px 24px rgba(33, 31, 29, 0.14);
+      font-size: 13px;
+      line-height: 1.45;
+      color: #3a2d15;
+    }
+    #status-banner.error {
+      background: #fdf0ef;
+      border-color: #d98b88;
+      color: #5c1e1d;
+    }
+    #status-banner.visible {
+      display: block;
+    }
+    #status-banner code {
+      background: rgba(33, 31, 29, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    #status-banner .banner-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    #status-banner .banner-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+    }
+    #panel {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      width: 332px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      background: rgba(249, 245, 236, 0.95);
+      border: 1px solid #d8d2c7;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px rgba(33, 31, 29, 0.10);
+      font-size: 13px;
+      z-index: 20;
+    }
+    body.hero-mode #panel,
+    body.hero-mode #status-banner {
+      display: none !important;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 2px 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: #6b645a;
+    }
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid #cfc8bc;
+      border-radius: 6px;
+      background: #fff;
+      color: #211f1d;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:hover {
+      background: #e8e4de;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .pose-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .preset-btn, .pose-btn {
+      padding: 5px 6px;
+      border: 1px solid #cfc8bc;
+      background: #efece6;
+      color: #211f1d;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn.span-2 {
+      grid-column: span 2;
+    }
+    .pose-btn.span-2 {
+      grid-column: span 2;
+    }
+    .preset-btn:hover, .pose-btn:hover {
+      background: #e4dfd5;
+    }
+    .preset-btn.active, .pose-btn.active {
+      background: #211f1d;
+      color: #f9f5ec;
+      border-color: #211f1d;
+    }
+    .section {
+      border-top: 1px solid #e2dcd0;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6b645a;
+      margin-bottom: 8px;
+    }
+    .control-row {
+      margin-bottom: 8px;
+    }
+    .control-row label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    select {
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid #cfc8bc;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 12px;
+      color: #211f1d;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #211f1d;
+      cursor: pointer;
+    }
+    .slider-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #5c564d;
+      font-weight: 600;
+    }
+    .rig-scroll {
+      max-height: 210px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .rig-row {
+      margin-bottom: 6px;
+    }
+    .rig-row label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-bottom: 1px;
+    }
+    .rig-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: #6b645a;
+      font-weight: 400;
+    }
+    .color-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+    .color-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .color-item input[type="color"] {
+      width: 30px;
+      height: 22px;
+      border: 1px solid #cfc8bc;
+      border-radius: 4px;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+    }
+    .wear-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    button.action {
+      flex: 1;
+      padding: 6px 8px;
+      border: 1px solid #cfc8bc;
+      border-radius: 6px;
+      background: #fff;
+      color: #211f1d;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.action:hover {
+      background: #e8e4de;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 6px;
+      user-select: none;
+    }
+    .stats {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.55;
+      color: #4a453f;
+      background: #efece6;
+      padding: 8px 10px;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      vertical-align: middle;
+    }
+    .badge-pass {
+      background: #dcecd5;
+      color: #2c5222;
+      border: 1px solid #a9cf9a;
+    }
+    .badge-warn {
+      background: #f8ebc8;
+      color: #6b4e11;
+      border: 1px solid #dfc173;
+    }
+    .badge-over {
+      background: #f6d5d5;
+      color: #841e1d;
+      border: 1px solid #dc9493;
+    }
+    .muted {
+      color: #776f65;
+      font-style: italic;
+      font-size: 11.5px;
+    }
+    .ok { color: #2c5222; font-weight: 700; }
+    .warn-text { color: #b63735; font-weight: 700; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <div id="status-banner" role="alert"></div>
+
+  <div id="panel">
+    <div class="panel-header">
+      <div>
+        <h1>Provincial Companions</h1>
+        <div class="subtitle" id="model-subtitle">Batch 1 + Companion Wear Batch 2</div>
+      </div>
+      <button class="icon-btn" id="reload-model" title="Reload current .mjs">&#8635;</button>
+    </div>
+
+    <div class="control-row">
+      <label for="model-select">
+        <span>Model</span>
+        <span class="slider-val" id="model-file-label">red-panda.mjs</span>
+      </label>
+      <select id="model-select">
+        <option value="red-panda">Red Panda — Blossom Prefecture (&lt;2,500)</option>
+        <option value="hedgehog">Hedgehog — Midnight Shire (&lt;2,000)</option>
+        <option value="bulldog">Bulldog — Grand Bleachers (&lt;2,500)</option>
+        <option value="tortoise">Tortoise — Gate Seven (&lt;2,000)</option>
+        <option value="companion-wear">Companion Wear — Standalone (&lt;300/kind)</option>
+      </select>
+    </div>
+
+    <div class="preset-grid">
+      <button class="preset-btn active" data-preset="hero">3/4 Hero</button>
+      <button class="preset-btn" data-preset="overhead">Overhead 120px</button>
+      <button class="preset-btn" data-preset="front">Front (+Z)</button>
+      <button class="preset-btn" data-preset="side">Side (+X)</button>
+      <button class="preset-btn span-2" data-preset="back">Back (-Z)</button>
+    </div>
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="turntable-toggle" />
+      Turntable auto-rotate
+    </label>
+
+    <div class="section" id="pose-section">
+      <div class="section-title">
+        <span>Poses</span>
+        <span class="slider-val" id="pose-label">rest</span>
+      </div>
+      <div class="pose-grid">
+        <button class="pose-btn active" data-pose="rest">Rest</button>
+        <button class="pose-btn" data-pose="happy">Happy</button>
+        <button class="pose-btn" data-pose="sniff">Sniff</button>
+        <button class="pose-btn" data-pose="sit">Sit</button>
+        <button class="pose-btn" data-pose="lie">Lie</button>
+        <button class="pose-btn" data-pose="sleep">Sleep</button>
+        <button class="pose-btn span-2" data-pose="walk">Walk (Live)</button>
+      </div>
+    </div>
+
+    <div class="section" id="wear-section">
+      <div class="section-title">
+        <span>Companion Wear Try-On</span>
+        <span class="slider-val" id="wear-fit-info"></span>
+      </div>
+      <div class="wear-grid">
+        <div>
+          <label for="wear-neck-select" style="display:block;font-size:11px;font-weight:600;margin-bottom:3px;">Neck Slot</label>
+          <select id="wear-neck-select">
+            <option value="none">none</option>
+            <option value="bandana">bandana</option>
+            <option value="bell-collar">bell-collar</option>
+            <option value="daisy-chain">daisy-chain</option>
+            <option value="bow-tie">bow-tie</option>
+            <option value="luggage-tag">luggage-tag</option>
+            <option value="satchel">satchel</option>
+          </select>
+        </div>
+        <div>
+          <label for="wear-head-select" style="display:block;font-size:11px;font-weight:600;margin-bottom:3px;">Head Slot</label>
+          <select id="wear-head-select">
+            <option value="none">none</option>
+            <option value="bow">bow</option>
+            <option value="little-hat">little-hat</option>
+            <option value="bobble-hat">bobble-hat</option>
+            <option value="sports-cap">sports-cap</option>
+            <option value="goggles">goggles</option>
+            <option value="party-hat">party-hat</option>
+          </select>
+        </div>
+      </div>
+      <div class="control-row" style="margin-bottom:0;">
+        <label for="wear-colorway-select"><span>Wear Colorway</span></label>
+        <select id="wear-colorway-select">
+          <option value="red">red</option>
+          <option value="navy">navy</option>
+          <option value="gingham">gingham</option>
+          <option value="pond">pond</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section" id="param-section">
+      <div class="section-title">
+        <span>Options &amp; Palette</span>
+      </div>
+      <div id="param-controls"></div>
+      <div class="btn-row">
+        <button class="action" id="reset-opts">Reset Options</button>
+      </div>
+    </div>
+
+    <div class="section" id="rig-section">
+      <div class="section-title">
+        <span>Rig Bones / Hinges</span>
+        <button class="action" id="reset-pose-btn" style="flex:0 0 auto;padding:2px 8px;font-size:10.5px;">Reset Pose</button>
+      </div>
+      <div class="rig-scroll" id="rig-controls"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span>Model Stats</span>
+        <span id="budget-badge"></span>
+      </div>
+      <div class="stats" id="stats-box">Loading...</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const banner = document.getElementById('status-banner');
+      const box = document.getElementById('stats-box');
+      if (window.location.protocol === 'file:') {
+        banner.className = 'visible error';
+        banner.innerHTML =
+          '<div class="banner-title">Local HTTP server required</div>' +
+          'Browsers block ES module imports over <code>file://</code>. Run in <code>Models/provincial-companions-batch-1</code>:<br>' +
+          '<code>node serve.mjs</code> (or <code>npx --yes serve .</code>) and open <code>http://127.0.0.1:4178/preview.html</code>.';
+        box.innerHTML = 'Blocked on <code>file://</code>. Start <code>node serve.mjs</code>.';
+      } else {
+        setTimeout(() => {
+          if (!window.__PREVIEW_READY__) {
+            banner.className = 'visible error';
+            banner.innerHTML =
+              '<div class="banner-title">Preview viewer failed to initialize</div>' +
+              'Check DevTools console. On Windows, <code>python -m http.server</code> may serve <code>.mjs</code> as <code>text/plain</code>; use <code>node serve.mjs</code> instead.';
+            box.innerHTML = 'Viewer boot timed out.';
+          }
+        }, 5000);
+      }
+    })();
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const MODELS = {
+      'red-panda': {
+        file: './red-panda.mjs',
+        label: 'Red Panda',
+        subtitle: 'Blossom Prefecture — Companion (<2,500 tris)',
+        type: 'companion',
+        budget: 2500,
+      },
+      hedgehog: {
+        file: './hedgehog.mjs',
+        label: 'Hedgehog',
+        subtitle: 'Midnight Shire — Companion (<2,000 tris)',
+        type: 'companion',
+        budget: 2000,
+      },
+      bulldog: {
+        file: './bulldog.mjs',
+        label: 'Bulldog',
+        subtitle: 'Grand Bleachers — Companion (<2,500 tris)',
+        type: 'companion',
+        budget: 2500,
+      },
+      tortoise: {
+        file: './tortoise.mjs',
+        label: 'Tortoise',
+        subtitle: 'Gate Seven — Companion (<2,000 tris)',
+        type: 'companion',
+        budget: 2000,
+      },
+      'companion-wear': {
+        file: './companion-wear.mjs',
+        label: 'Companion Wear',
+        subtitle: 'Batch 2 Standalone Accessories (<300 tris/kind)',
+        type: 'wear',
+        budget: 300,
+      },
+    };
+
+    // Standard companion poses from model-brief-provincial-companions.md
+    const STANDARD_POSES = {
+      rest: { joints: {}, bodyYFactor: 0, bodyPitchDeg: 0 },
+      happy: {
+        joints: { Neck: -14, Tail: 22, TailTip: 12, LeftEar: -12, RightEar: -12 },
+        bodyYFactor: 0,
+        bodyPitchDeg: 0,
+      },
+      sniff: {
+        joints: { Neck: 16, Head: 8, LeftEar: 6, RightEar: 6 },
+        bodyYFactor: 0,
+        bodyPitchDeg: 6,
+      },
+      sit: {
+        joints: {
+          LeftHindUpLeg: -70, RightHindUpLeg: -70,
+          LeftHindLeg: 95, RightHindLeg: 95,
+          LeftHindHock: -40, RightHindHock: -40,
+          LeftFrontUpLeg: 26, RightFrontUpLeg: 26,
+          Neck: -10,
+        },
+        bodyYFactor: -0.13,
+        bodyPitchDeg: -26,
+      },
+      lie: {
+        joints: {
+          LeftHindUpLeg: -60, RightHindUpLeg: -60,
+          LeftHindLeg: 100, RightHindLeg: 100,
+          LeftFrontUpLeg: -70, RightFrontUpLeg: -70,
+          LeftFrontElbow: 40, RightFrontElbow: 40,
+          LeftFrontLeg: 40, RightFrontLeg: 40,
+          Neck: 12,
+        },
+        bodyYFactor: -0.2,
+        bodyPitchDeg: 0,
+      },
+      sleep: {
+        joints: {
+          LeftHindUpLeg: -60, RightHindUpLeg: -60,
+          LeftHindLeg: 100, RightHindLeg: 100,
+          LeftFrontUpLeg: -70, RightFrontUpLeg: -70,
+          LeftFrontElbow: 40, RightFrontElbow: 40,
+          LeftFrontLeg: 40, RightFrontLeg: 40,
+          Neck: 24, Head: 18, LeftEar: 10, RightEar: 10, Tail: 20,
+        },
+        bodyYFactor: -0.21,
+        bodyPitchDeg: 2,
+      },
+    };
+
+    // Species-specific pose overrides from the brief
+    const CUSTOM_POSES = {
+      tortoise: {
+        happy: {
+          joints: { Neck: -20, NeckMid: -10, Head: 10 },
+          bodyY: 0,
+          bodyPitchDeg: 0,
+        },
+        sleep: {
+          joints: {
+            Neck: 40, NeckMid: 40, Head: 0,
+            LeftFrontUpLeg: 30, RightFrontUpLeg: 30,
+            LeftHindUpLeg: 30, RightHindUpLeg: 30,
+          },
+          bodyY: -0.05,
+          bodyPitchDeg: 0,
+        },
+        sit: {
+          joints: {},
+          bodyY: 0,
+          bodyPitchDeg: 0,
+        },
+      },
+      hedgehog: {
+        happy: {
+          joints: { Neck: -15, Head: 10 },
+          bodyY: 0,
+          bodyPitchDeg: 0,
+        },
+        sleep: {
+          joints: {
+            Spine: 25, Neck: 40, Head: 30,
+            LeftFrontUpLeg: -40, RightFrontUpLeg: -40,
+            LeftHindUpLeg: -40, RightHindUpLeg: -40,
+          },
+          bodyY: -0.04,
+          bodyPitchDeg: 0,
+        },
+        sit: {
+          joints: { Neck: -10 },
+          bodyY: 0,
+          bodyPitchDeg: 0,
+        },
+      },
+    };
+
+    // Camera presets: animals face +z, +x is animal's left, +y is up
+    // Hero = 3/4 view from front-right (-x/+z or +x/+z slightly above; 38 deg matches house-style)
+    const CAMERA_PRESETS = {
+      hero: { azimuthDeg: 38, elevationDeg: 22, distFactor: 1.55 },
+      overhead: { azimuthDeg: 20, elevationDeg: 58, targetScreenPx: 120 },
+      front: { azimuthDeg: 0, elevationDeg: 10, distFactor: 1.55 },
+      side: { azimuthDeg: 90, elevationDeg: 10, distFactor: 1.55 },
+      back: { azimuthDeg: 180, elevationDeg: 14, distFactor: 1.55 },
+    };
+
+    const PRESET_ALIASES = {
+      hero: 'hero',
+      '3/4': 'hero',
+      overhead: 'overhead',
+      'overhead 120px': 'overhead',
+      '120px': 'overhead',
+      top: 'overhead',
+      front: 'front',
+      side: 'side',
+      back: 'back',
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isHeroMode = Boolean(urlParams.get('hero'));
+    const initialModelParam = urlParams.get('model');
+    const initialViewParam = urlParams.get('view');
+    const initialPoseParam = urlParams.get('pose');
+    const initialColorwayParam = urlParams.get('colorway');
+    const initialKindParam = urlParams.get('kind');
+    const initialRadiusParam = urlParams.get('radius');
+    const initialNeckWearParam = urlParams.get('neck');
+    const initialHeadWearParam = urlParams.get('head');
+
+    if (isHeroMode) {
+      document.body.classList.add('hero-mode');
+    }
+
+    // Scene & renderer matching Puttlandia house style (#EFECE6)
+    const container = document.getElementById('canvas-wrap');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#EFECE6');
+
+    const camera = new THREE.PerspectiveCamera(32, window.innerWidth / window.innerHeight, 0.01, 100);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.autoRotate = false;
+    controls.autoRotateSpeed = 1.6;
+
+    // Warm soft studio lighting matching house-style.png
+    const hemiLight = new THREE.HemisphereLight('#fffdf8', '#c8c0b4', 1.45);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight('#fff8eb', 1.65);
+    keyLight.position.set(2.2, 3.6, 2.6);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.bias = -0.0003;
+    keyLight.shadow.normalBias = 0.008;
+    keyLight.shadow.radius = 3.5;
+    scene.add(keyLight);
+    scene.add(keyLight.target);
+
+    const fillLight = new THREE.DirectionalLight('#eef2ff', 0.45);
+    fillLight.position.set(-2.2, 1.5, -1.8);
+    scene.add(fillLight);
+
+    // Shadow-catching ground plane at y = 0
+    const groundGeo = new THREE.PlaneGeometry(12, 12);
+    groundGeo.rotateX(-Math.PI / 2);
+    const groundMat = new THREE.ShadowMaterial({ opacity: 0.17, color: '#211f1d' });
+    const ground = new THREE.Mesh(groundGeo, groundMat);
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const modelRoot = new THREE.Group();
+    scene.add(modelRoot);
+
+    // State
+    let currentSlug = MODELS[initialModelParam] ? initialModelParam : 'red-panda';
+    let currentModule = null;
+    let currentAsset = null;
+    let currentOpts = {};
+    let currentPreset = PRESET_ALIASES[(initialViewParam || '').toLowerCase()] || 'hero';
+    let currentPose = 'rest';
+    let walkActive = false;
+    let walkPhase = 0;
+    let walkFrozen = false;
+    let lastTime = performance.now();
+    let appliedInitialUrlOpts = false;
+
+    // Rig & rest-pose cache
+    let restBoneRotations = new Map(); // boneName -> THREE.Euler
+    let rigNodes = new Map();          // name -> THREE.Object3D (Bone or Group)
+    let currentAnglesDeg = new Map();  // name -> number
+    let restBox = new THREE.Box3();
+    let restLongestSide = 0.5;
+    let neckFit = null;
+    let headFit = null;
+
+    // Companion Wear try-on state
+    let wearModule = null;
+    let attachedNeckWear = null;
+    let attachedHeadWear = null;
+    let wearState = {
+      neck: initialNeckWearParam || 'none',
+      head: initialHeadWearParam || 'none',
+      colorway: 'red',
+    };
+
+    // DOM elements
+    const bannerEl = document.getElementById('status-banner');
+    const modelSelect = document.getElementById('model-select');
+    const modelSubtitle = document.getElementById('model-subtitle');
+    const modelFileLabel = document.getElementById('model-file-label');
+    const turntableToggle = document.getElementById('turntable-toggle');
+    const poseSection = document.getElementById('pose-section');
+    const poseLabel = document.getElementById('pose-label');
+    const wearSection = document.getElementById('wear-section');
+    const wearFitInfo = document.getElementById('wear-fit-info');
+    const wearNeckSelect = document.getElementById('wear-neck-select');
+    const wearHeadSelect = document.getElementById('wear-head-select');
+    const wearColorwaySelect = document.getElementById('wear-colorway-select');
+    const rigSection = document.getElementById('rig-section');
+    const rigControls = document.getElementById('rig-controls');
+    const resetPoseBtn = document.getElementById('reset-pose-btn');
+    const resetOptsBtn = document.getElementById('reset-opts');
+    const statsBox = document.getElementById('stats-box');
+    const budgetBadge = document.getElementById('budget-badge');
+
+    modelSelect.value = currentSlug;
+    wearNeckSelect.value = wearState.neck;
+    wearHeadSelect.value = wearState.head;
+
+    function showBanner(title, htmlBody, isError = false, withRetry = false) {
+      bannerEl.className = isError ? 'visible error' : 'visible';
+      bannerEl.innerHTML =
+        `<div class="banner-title">${title}</div>` +
+        `<div>${htmlBody}</div>` +
+        (withRetry
+          ? '<div class="banner-actions"><button class="action" id="banner-retry-btn" style="flex:0 0 auto;padding:4px 12px;">Retry Load</button></div>'
+          : '');
+      const retryBtn = document.getElementById('banner-retry-btn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => loadModel(currentSlug, true));
+      }
+    }
+
+    function hideBanner() {
+      bannerEl.className = '';
+      bannerEl.innerHTML = '';
+    }
+
+    function clamp(v, lo, hi) {
+      return Math.max(lo, Math.min(hi, v));
+    }
+
+    function fitStudioToModel(box) {
+      const center = new THREE.Vector3();
+      const size = new THREE.Vector3();
+      box.getCenter(center);
+      box.getSize(size);
+      const radius = Math.max(size.x, size.y, size.z, 0.08) * 0.5;
+
+      const isWear = MODELS[currentSlug].type === 'wear';
+      ground.position.y = isWear ? Math.min(box.min.y - 0.002, 0) : 0;
+
+      const lightDist = Math.max(radius * 5.0, 1.2);
+      keyLight.position.set(
+        center.x + lightDist * 0.62,
+        center.y + lightDist * 0.98,
+        center.z + lightDist * 0.72
+      );
+      keyLight.target.position.copy(center);
+      keyLight.target.updateMatrixWorld();
+
+      const shadowHalf = Math.max(radius * 2.4, 0.35);
+      keyLight.shadow.camera.left = -shadowHalf;
+      keyLight.shadow.camera.right = shadowHalf;
+      keyLight.shadow.camera.top = shadowHalf;
+      keyLight.shadow.camera.bottom = -shadowHalf;
+      keyLight.shadow.camera.near = Math.max(0.05, lightDist * 0.1);
+      keyLight.shadow.camera.far = lightDist * 3.5;
+      keyLight.shadow.normalBias = Math.max(0.002, radius * 0.012);
+      keyLight.shadow.camera.updateProjectionMatrix();
+
+      fillLight.position.set(
+        center.x - lightDist * 0.6,
+        center.y + lightDist * 0.45,
+        center.z - lightDist * 0.55
+      );
+    }
+
+    function applyCameraPreset(presetInput) {
+      const normalized = PRESET_ALIASES[String(presetInput || '').toLowerCase()] || 'hero';
+      currentPreset = CAMERA_PRESETS[normalized] ? normalized : 'hero';
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === currentPreset);
+      });
+
+      const cfg = CAMERA_PRESETS[currentPreset];
+      const box = !restBox.isEmpty()
+        ? restBox.clone()
+        : new THREE.Box3(new THREE.Vector3(-0.25, 0, -0.25), new THREE.Vector3(0.25, 0.35, 0.25));
+      const center = new THREE.Vector3();
+      const size = new THREE.Vector3();
+      box.getCenter(center);
+      box.getSize(size);
+
+      const radius = Math.max(size.x, size.y, size.z, 0.06) * 0.5;
+      const az = THREE.MathUtils.degToRad(cfg.azimuthDeg);
+      const el = THREE.MathUtils.degToRad(cfg.elevationDeg);
+      const halfFovRad = THREE.MathUtils.degToRad(camera.fov * 0.5);
+
+      let dist;
+      if (cfg.targetScreenPx) {
+        // Frame the companion so it appears ~120px tall on the current viewport
+        const viewH = Math.max(window.innerHeight, 300);
+        const desiredFrac = cfg.targetScreenPx / viewH;
+        const projHeight = Math.max(size.y, size.z * 0.75, size.x * 0.75, 0.12);
+        dist = (projHeight * 0.5) / (Math.tan(halfFovRad) * Math.max(desiredFrac, 0.05));
+      } else {
+        dist = (radius * (cfg.distFactor || 1.55)) / Math.tan(halfFovRad);
+      }
+
+      camera.near = Math.max(0.005, dist * 0.01);
+      camera.far = Math.max(40, dist * 20);
+      camera.updateProjectionMatrix();
+
+      camera.position.set(
+        center.x + dist * Math.cos(el) * Math.sin(az),
+        Math.max(0.04, center.y + dist * Math.sin(el)),
+        center.z + dist * Math.cos(el) * Math.cos(az)
+      );
+      controls.target.copy(center);
+      controls.update();
+    }
+
+    function detachTryOnWear() {
+      if (attachedNeckWear && attachedNeckWear.parent) {
+        attachedNeckWear.parent.remove(attachedNeckWear);
+      }
+      if (attachedHeadWear && attachedHeadWear.parent) {
+        attachedHeadWear.parent.remove(attachedHeadWear);
+      }
+      attachedNeckWear = null;
+      attachedHeadWear = null;
+    }
+
+    function computeStats(group) {
+      let tris = 0;
+      let meshCount = 0;
+      let skinnedCount = 0;
+      let boneCount = 0;
+      let hasNeck = false;
+      let hasHead = false;
+      const mats = new Set();
+
+      group.traverse((obj) => {
+        // Ignore attached try-on wear when computing companion stats
+        if (obj.userData && obj.userData.__isTryOnWear) return;
+        let p = obj.parent;
+        while (p) {
+          if (p.userData && p.userData.__isTryOnWear) return;
+          p = p.parent;
+        }
+
+        if (obj.isBone) {
+          boneCount++;
+          if (obj.name === 'Neck') hasNeck = true;
+          if (obj.name === 'Head') hasHead = true;
+        }
+        if (obj.isMesh) {
+          meshCount++;
+          if (obj.isSkinnedMesh) skinnedCount++;
+          mats.add(obj.material);
+          const geo = obj.geometry;
+          const count = geo.index ? geo.index.count / 3 : geo.attributes.position.count / 3;
+          tris += Math.round(count);
+        }
+      });
+
+      const size = new THREE.Vector3();
+      restBox.getSize(size);
+      return {
+        tris,
+        materials: mats.size,
+        meshCount,
+        skinnedCount,
+        boneCount,
+        hasNeck,
+        hasHead,
+        size,
+        minY: restBox.min.y,
+        maxY: restBox.max.y,
+        budget: MODELS[currentSlug].budget,
+      };
+    }
+
+    function renderStats() {
+      if (!currentAsset) {
+        budgetBadge.innerHTML = '';
+        return;
+      }
+      const st = computeStats(currentAsset);
+      const isCompanion = MODELS[currentSlug].type === 'companion';
+      const ratio = st.tris / st.budget;
+      let badgeCls = 'badge-pass';
+      let badgeText = `< ${st.budget}`;
+      if (st.tris >= st.budget) {
+        badgeCls = 'badge-over';
+        badgeText = `OVER ${st.budget}`;
+      } else if (ratio > 0.92) {
+        badgeCls = 'badge-warn';
+      }
+      budgetBadge.innerHTML = `<span class="badge ${badgeCls}">${badgeText}</span>`;
+
+      const matWarn = st.materials !== 1 ? ' <span class="warn-text">(expect 1)</span>' : '';
+      const minYWarn = isCompanion && Math.abs(st.minY) > 0.005 ? ' <span class="warn-text">(expect 0)</span>' : '';
+
+      let extraLines = '';
+      if (isCompanion) {
+        const skinWarn = st.skinnedCount !== 1 || st.meshCount !== 1
+          ? ` <span class="warn-text">(expect 1 SkinnedMesh, ${st.meshCount} total)</span>`
+          : ' <span class="ok">(ok)</span>';
+        const nhOk = st.hasNeck && st.hasHead
+          ? '<span class="ok">Neck+Head</span>'
+          : '<span class="warn-text">missing Neck/Head</span>';
+        extraLines =
+          `SkinnedMesh: <b>${st.skinnedCount}</b>${skinWarn}<br>` +
+          `Bones: <b>${st.boneCount}</b> (${nhOk})<br>`;
+      } else {
+        extraLines = `Meshes: <b>${st.meshCount}</b><br>`;
+      }
+
+      statsBox.innerHTML =
+        `Triangles: <b>${st.tris}</b> / ${st.budget}<br>` +
+        `Materials: <b>${st.materials}</b>${matWarn}<br>` +
+        extraLines +
+        `BBox: ${st.size.x.toFixed(3)}W &times; ${st.size.y.toFixed(3)}H &times; ${st.size.z.toFixed(3)}L m<br>` +
+        `Min Y: ${st.minY.toFixed(4)}m${minYWarn}`;
+    }
+
+    /**
+     * Compute rest-pose bounding boxes for Neck and Head vertices in each bone's local space
+     * so Companion Wear try-on auto-sizes cleanly to any companion.
+     */
+    function analyzeWearFit(group) {
+      neckFit = null;
+      headFit = null;
+      wearFitInfo.textContent = '';
+
+      let skinnedMesh = null;
+      group.traverse((o) => {
+        if (o.isSkinnedMesh && !skinnedMesh) skinnedMesh = o;
+      });
+      if (!skinnedMesh || !skinnedMesh.skeleton) return;
+
+      const bones = skinnedMesh.skeleton.bones;
+      const neckIdx = bones.findIndex((b) => b.name === 'Neck');
+      const headIdx = bones.findIndex((b) => b.name === 'Head');
+      const neckBone = neckIdx >= 0 ? bones[neckIdx] : null;
+      const headBone = headIdx >= 0 ? bones[headIdx] : null;
+
+      group.updateMatrixWorld(true);
+      const meshToWorld = skinnedMesh.matrixWorld;
+      const invNeck = neckBone ? new THREE.Matrix4().copy(neckBone.matrixWorld).invert() : null;
+      const invHead = headBone ? new THREE.Matrix4().copy(headBone.matrixWorld).invert() : null;
+
+      const posAttr = skinnedMesh.geometry.attributes.position;
+      const idxAttr = skinnedMesh.geometry.attributes.skinIndex;
+      const wgtAttr = skinnedMesh.geometry.attributes.skinWeight;
+
+      const neckBox = new THREE.Box3();
+      const headBox = new THREE.Box3();
+      let neckVerts = 0;
+      let headVerts = 0;
+      const vWorld = new THREE.Vector3();
+      const vLocal = new THREE.Vector3();
+
+      if (posAttr && idxAttr && wgtAttr) {
+        for (let i = 0; i < posAttr.count; i++) {
+          vWorld.fromBufferAttribute(posAttr, i).applyMatrix4(meshToWorld);
+          let wNeck = 0;
+          let wHead = 0;
+          for (let j = 0; j < 4; j++) {
+            const bIdx = idxAttr.getComponent(i, j);
+            const w = wgtAttr.getComponent(i, j);
+            if (bIdx === neckIdx) wNeck += w;
+            if (bIdx === headIdx) wHead += w;
+          }
+          if (neckBone && wNeck >= 0.35) {
+            vLocal.copy(vWorld).applyMatrix4(invNeck);
+            neckBox.expandByPoint(vLocal);
+            neckVerts++;
+          }
+          if (headBone && wHead >= 0.35) {
+            vLocal.copy(vWorld).applyMatrix4(invHead);
+            headBox.expandByPoint(vLocal);
+            headVerts++;
+          }
+        }
+      }
+
+      const fullSize = new THREE.Vector3();
+      restBox.getSize(fullSize);
+
+      if (neckBone) {
+        if (neckVerts >= 6 && !neckBox.isEmpty()) {
+          const c = new THREE.Vector3();
+          const s = new THREE.Vector3();
+          neckBox.getCenter(c);
+          neckBox.getSize(s);
+          const rx = Math.max(s.x * 0.5, 0.025);
+          const rz = Math.max(s.z * 0.5, 0.025);
+          const radius = clamp(Math.max(rx, rz) * 0.92, 0.03, 0.14);
+          neckFit = {
+            bone: neckBone,
+            offset: c,
+            radius,
+            scaleX: clamp(rx / radius, 0.85, 1.3),
+            scaleZ: clamp(rz / radius, 0.85, 1.3),
+          };
+        } else {
+          const radius = clamp(fullSize.x * 0.22, 0.03, 0.14);
+          neckFit = {
+            bone: neckBone,
+            offset: new THREE.Vector3(0, 0, 0),
+            radius,
+            scaleX: 1,
+            scaleZ: 1,
+          };
+        }
+      }
+
+      if (headBone) {
+        if (headVerts >= 6 && !headBox.isEmpty()) {
+          const c = new THREE.Vector3();
+          const s = new THREE.Vector3();
+          headBox.getCenter(c);
+          headBox.getSize(s);
+          const crownWidth = Math.max(s.x * 0.65, 0.045);
+          headFit = {
+            bone: headBone,
+            offset: new THREE.Vector3(c.x, headBox.max.y - s.y * 0.06, c.z + s.z * 0.02),
+            scale: clamp(crownWidth / 0.08, 0.65, 2.2),
+          };
+        } else {
+          headFit = {
+            bone: headBone,
+            offset: new THREE.Vector3(0, fullSize.y * 0.2, 0),
+            scale: clamp((fullSize.x * 0.4) / 0.08, 0.7, 1.8),
+          };
+        }
+      }
+
+      if (neckFit || headFit) {
+        const parts = [];
+        if (neckFit) parts.push(`r=${neckFit.radius.toFixed(2)}m`);
+        if (headFit) parts.push(`hat=${headFit.scale.toFixed(2)}x`);
+        wearFitInfo.textContent = parts.join(' ');
+      }
+    }
+
+    async function ensureWearModule(forceReload = false) {
+      if (wearModule && !forceReload) return wearModule;
+      try {
+        const url = forceReload ? `./companion-wear.mjs?t=${Date.now()}` : './companion-wear.mjs';
+        wearModule = await import(url);
+        return wearModule;
+      } catch (err) {
+        console.warn('companion-wear.mjs not available yet:', err);
+        return null;
+      }
+    }
+
+    async function applyTryOnWear() {
+      detachTryOnWear();
+      if (!currentAsset || MODELS[currentSlug].type !== 'companion') return;
+      if (wearState.neck === 'none' && wearState.head === 'none') return;
+
+      const mod = await ensureWearModule(false);
+      if (!mod) {
+        showBanner(
+          'companion-wear.mjs not available yet',
+          'Try-on wear requires <code>companion-wear.mjs</code> in this folder.',
+          false,
+          false
+        );
+        return;
+      }
+      const createWear = mod.createAsset || mod.default;
+
+      if (wearState.neck !== 'none' && neckFit && neckFit.bone) {
+        try {
+          const neckObj = createWear({
+            kind: wearState.neck,
+            radius: neckFit.radius,
+            colorway: wearState.colorway,
+          });
+          neckObj.userData.__isTryOnWear = true;
+          neckObj.position.copy(neckFit.offset);
+          neckObj.scale.set(neckFit.scaleX, 1, neckFit.scaleZ);
+          neckObj.traverse((o) => {
+            if (o.isMesh) {
+              o.castShadow = true;
+              o.receiveShadow = true;
+            }
+          });
+          neckFit.bone.add(neckObj);
+          attachedNeckWear = neckObj;
+        } catch (err) {
+          console.warn('Failed to attach neck wear:', err);
+        }
+      }
+
+      if (wearState.head !== 'none' && headFit && headFit.bone) {
+        try {
+          const headObj = createWear({
+            kind: wearState.head,
+            colorway: wearState.colorway,
+          });
+          headObj.userData.__isTryOnWear = true;
+          headObj.position.copy(headFit.offset);
+          headObj.scale.setScalar(headFit.scale);
+          headObj.traverse((o) => {
+            if (o.isMesh) {
+              o.castShadow = true;
+              o.receiveShadow = true;
+            }
+          });
+          headFit.bone.add(headObj);
+          attachedHeadWear = headObj;
+        } catch (err) {
+          console.warn('Failed to attach head wear:', err);
+        }
+      }
+    }
+
+    function indexRigNodes() {
+      rigNodes.clear();
+      restBoneRotations.clear();
+      currentAnglesDeg.clear();
+      if (!currentAsset) return;
+
+      currentAsset.traverse((obj) => {
+        if (obj.userData && obj.userData.__isTryOnWear) return;
+        if (obj.name) {
+          if (!rigNodes.has(obj.name) || obj.isBone) {
+            rigNodes.set(obj.name, obj);
+            restBoneRotations.set(obj.name, obj.rotation.clone());
+          }
+        }
+      });
+    }
+
+    function getRigAxis(boneName) {
+      const rigDef = currentModule && currentModule.rig && currentModule.rig[boneName];
+      return (rigDef && rigDef.axis) || 'x';
+    }
+
+    function setSingleBoneAngle(boneName, deg, updateSlider = true) {
+      currentAnglesDeg.set(boneName, deg);
+      const node = rigNodes.get(boneName);
+      if (node) {
+        const restRot = restBoneRotations.get(boneName) || new THREE.Euler(0, 0, 0);
+        const axis = getRigAxis(boneName);
+        node.rotation.copy(restRot);
+        node.rotation[axis] = restRot[axis] + THREE.MathUtils.degToRad(deg);
+      }
+      if (updateSlider) {
+        const slider = rigControls.querySelector(`input[data-rig-bone="${boneName}"]`);
+        const readout = rigControls.querySelector(`[data-rig-val="${boneName}"]`);
+        if (slider) {
+          const curMin = Number(slider.min);
+          const curMax = Number(slider.max);
+          if (deg < curMin) slider.min = String(Math.floor(deg));
+          if (deg > curMax) slider.max = String(Math.ceil(deg));
+          slider.value = String(deg);
+        }
+        if (readout) {
+          readout.textContent = `${Math.round(deg)}°`;
+        }
+      }
+    }
+
+    function resetAllBonesAndBody(restoreSliderBounds = true) {
+      if (currentAsset) {
+        currentAsset.position.set(0, 0, 0);
+        currentAsset.rotation.set(0, 0, 0);
+      }
+      for (const [name, node] of rigNodes.entries()) {
+        const restRot = restBoneRotations.get(name);
+        if (restRot) node.rotation.copy(restRot);
+        currentAnglesDeg.set(name, 0);
+      }
+      const rigObj = (currentModule && currentModule.rig) || {};
+      rigControls.querySelectorAll('input[data-rig-bone]').forEach((slider) => {
+        const name = slider.dataset.rigBone;
+        if (restoreSliderBounds && rigObj[name] && Array.isArray(rigObj[name].range)) {
+          const [r0, r1] = rigObj[name].range;
+          slider.min = String(Math.min(r0, r1));
+          slider.max = String(Math.max(r0, r1));
+        }
+        slider.value = '0';
+        const readout = rigControls.querySelector(`[data-rig-val="${name}"]`);
+        if (readout) readout.textContent = '0°';
+      });
+    }
+
+    function getPoseSpec(poseName) {
+      const speciesOverrides = CUSTOM_POSES[currentSlug];
+      if (speciesOverrides && speciesOverrides[poseName]) {
+        return speciesOverrides[poseName];
+      }
+      return STANDARD_POSES[poseName] || STANDARD_POSES.rest;
+    }
+
+    function applyWalkAtPhase(phase) {
+      if (!currentAsset) return;
+      currentAsset.position.set(0, 0, 0);
+      currentAsset.rotation.set(0, 0, 0);
+
+      // Reset all rig bones first
+      for (const [name, node] of rigNodes.entries()) {
+        const restRot = restBoneRotations.get(name);
+        if (restRot) node.rotation.copy(restRot);
+      }
+
+      // Diagonal quadruped gait: LeftFront + RightHind in phase, RightFront + LeftHind opposite
+      const legs = [
+        { side: 'Left', end: 'Front', p: phase },
+        { side: 'Right', end: 'Hind', p: phase },
+        { side: 'Right', end: 'Front', p: phase + Math.PI },
+        { side: 'Left', end: 'Hind', p: phase + Math.PI },
+      ];
+
+      for (const leg of legs) {
+        const s = Math.sin(leg.p);
+        const c = Math.cos(leg.p);
+        // UpLeg swings ±26 deg about x
+        const upAngle = s * 26;
+        // Lower leg bends up to 34 deg during swing phase
+        const bend = Math.max(0, c) * 34;
+
+        setSingleBoneAngle(`${leg.side}${leg.end}UpLeg`, upAngle, true);
+        if (leg.end === 'Front') {
+          if (rigNodes.has(`${leg.side}FrontElbow`)) {
+            setSingleBoneAngle(`${leg.side}FrontElbow`, bend, true);
+          }
+          if (rigNodes.has(`${leg.side}FrontLeg`)) {
+            setSingleBoneAngle(`${leg.side}FrontLeg`, bend * (rigNodes.has(`${leg.side}FrontElbow`) ? 0.55 : 1.0), true);
+          }
+        } else {
+          if (rigNodes.has(`${leg.side}HindLeg`)) {
+            setSingleBoneAngle(`${leg.side}HindLeg`, bend, true);
+          }
+          if (rigNodes.has(`${leg.side}HindHock`)) {
+            setSingleBoneAngle(`${leg.side}HindHock`, -bend * 0.5, true);
+          }
+        }
+      }
+
+      // Gentle tail wag during walk if Tail exists
+      if (rigNodes.has('Tail')) {
+        setSingleBoneAngle('Tail', Math.sin(phase) * 10, true);
+      }
+    }
+
+    function applyPose(poseName) {
+      currentPose = poseName || 'rest';
+      poseLabel.textContent = currentPose;
+      document.querySelectorAll('.pose-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.pose === currentPose);
+      });
+
+      if (!currentAsset || MODELS[currentSlug].type !== 'companion') {
+        walkActive = false;
+        return;
+      }
+
+      if (currentPose === 'walk') {
+        walkActive = true;
+        walkFrozen = false;
+        applyWalkAtPhase(walkPhase);
+        return;
+      }
+
+      walkActive = false;
+      walkFrozen = false;
+      resetAllBonesAndBody(true);
+
+      const spec = getPoseSpec(currentPose);
+      if (spec.joints) {
+        for (const [boneName, deg] of Object.entries(spec.joints)) {
+          if (!rigNodes.has(boneName)) continue;
+          setSingleBoneAngle(boneName, deg, true);
+        }
+      }
+
+      let bodyY = 0;
+      if (typeof spec.bodyY === 'number') {
+        bodyY = spec.bodyY;
+      } else if (typeof spec.bodyYFactor === 'number') {
+        bodyY = spec.bodyYFactor * restLongestSide;
+      }
+      currentAsset.position.y = bodyY;
+      currentAsset.rotation.x = THREE.MathUtils.degToRad(spec.bodyPitchDeg || 0);
+    }
+
+    function buildRigUI() {
+      rigControls.innerHTML = '';
+      const rigObj = (currentModule && currentModule.rig) || {};
+      const entries = Object.entries(rigObj);
+
+      if (entries.length === 0) {
+        rigSection.classList.add('hidden');
+        return;
+      }
+      rigSection.classList.remove('hidden');
+
+      for (const [name, def] of entries) {
+        const axis = (def && def.axis) || 'x';
+        const range = (def && Array.isArray(def.range)) ? def.range : [-30, 30];
+        const lo = Math.min(range[0], range[1]);
+        const hi = Math.max(range[0], range[1]);
+
+        const row = document.createElement('div');
+        row.className = 'rig-row';
+
+        const lbl = document.createElement('label');
+        const left = document.createElement('span');
+        left.innerHTML = `${name} <span class="rig-meta">(${axis}: ${range[0]}..${range[1]}°)</span>`;
+        const val = document.createElement('span');
+        val.className = 'slider-val';
+        val.dataset.rigVal = name;
+        val.textContent = '0°';
+        lbl.appendChild(left);
+        lbl.appendChild(val);
+
+        const slider = document.createElement('input');
+        slider.type = 'range';
+        slider.min = String(lo);
+        slider.max = String(hi);
+        slider.step = '1';
+        slider.value = '0';
+        slider.dataset.rigBone = name;
+
+        slider.addEventListener('input', () => {
+          if (walkActive) {
+            walkActive = false;
+            currentPose = 'custom';
+            poseLabel.textContent = 'custom';
+            document.querySelectorAll('.pose-btn').forEach((b) => b.classList.remove('active'));
+          }
+          setSingleBoneAngle(name, Number(slider.value), false);
+          val.textContent = `${Math.round(Number(slider.value))}°`;
+        });
+
+        row.appendChild(lbl);
+        row.appendChild(slider);
+        rigControls.appendChild(row);
+      }
+    }
+
+    function buildParamsUI() {
+      const paramsObj = (currentModule && currentModule.params) || {};
+      const paramEl = document.getElementById('param-controls');
+      paramEl.innerHTML = '';
+      currentOpts = {};
+
+      const paramEntries = Object.entries(paramsObj);
+      const colorKeys = paramEntries.filter(([, d]) => d.type === 'color').map(([k]) => k);
+
+      // 1. Choice params (kind, colorway, etc.)
+      for (const [key, def] of paramEntries) {
+        if (def.type !== 'choice') continue;
+        const row = document.createElement('div');
+        row.className = 'control-row';
+        const lbl = document.createElement('label');
+        lbl.textContent = key.charAt(0).toUpperCase() + key.slice(1);
+        const sel = document.createElement('select');
+        sel.dataset.paramKey = key;
+        const options = def.options || [];
+        let selectedVal = def.default;
+
+        if (!appliedInitialUrlOpts) {
+          if (key === 'colorway' && initialColorwayParam && options.includes(initialColorwayParam)) {
+            selectedVal = initialColorwayParam;
+          }
+          if (key === 'kind' && initialKindParam && options.includes(initialKindParam)) {
+            selectedVal = initialKindParam;
+          }
+        }
+        currentOpts[key] = selectedVal;
+
+        for (const opt of options) {
+          const o = document.createElement('option');
+          o.value = opt;
+          o.textContent = opt;
+          if (opt === selectedVal) o.selected = true;
+          sel.appendChild(o);
+        }
+        sel.addEventListener('change', () => {
+          if (key === 'colorway') {
+            for (const ck of colorKeys) delete currentOpts[ck];
+          }
+          currentOpts[key] = sel.value;
+          rebuildModel(key === 'kind');
+        });
+        row.appendChild(lbl);
+        row.appendChild(sel);
+        paramEl.appendChild(row);
+      }
+
+      // 2. Number params (e.g. radius for companion-wear)
+      for (const [key, def] of paramEntries) {
+        if (def.type !== 'number') continue;
+        const min = def.min !== undefined ? def.min : 0;
+        const max = def.max !== undefined ? def.max : 1;
+        const step = def.step !== undefined ? def.step : (max - min <= 0.5 ? 0.005 : 0.01);
+        let val = def.default !== undefined ? def.default : min;
+        if (!appliedInitialUrlOpts && key === 'radius' && initialRadiusParam !== null) {
+          const parsed = Number(initialRadiusParam);
+          if (!Number.isNaN(parsed)) val = clamp(parsed, min, max);
+        }
+        currentOpts[key] = val;
+
+        const row = document.createElement('div');
+        row.className = 'control-row';
+        const lbl = document.createElement('label');
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = key.charAt(0).toUpperCase() + key.slice(1);
+        const valSpan = document.createElement('span');
+        valSpan.className = 'slider-val';
+        valSpan.textContent = `${Number(val).toFixed(3)}m`;
+        lbl.appendChild(nameSpan);
+        lbl.appendChild(valSpan);
+
+        const slider = document.createElement('input');
+        slider.type = 'range';
+        slider.min = String(min);
+        slider.max = String(max);
+        slider.step = String(step);
+        slider.value = String(val);
+        slider.dataset.paramKey = key;
+        slider.addEventListener('input', () => {
+          const num = Number(slider.value);
+          currentOpts[key] = num;
+          valSpan.textContent = `${num.toFixed(3)}m`;
+          rebuildModel(false);
+        });
+
+        row.appendChild(lbl);
+        row.appendChild(slider);
+        paramEl.appendChild(row);
+      }
+
+      // 3. Boolean params
+      for (const [key, def] of paramEntries) {
+        if (def.type !== 'boolean') continue;
+        const checked = def.default !== undefined ? Boolean(def.default) : true;
+        currentOpts[key] = checked;
+
+        const lbl = document.createElement('label');
+        lbl.className = 'checkbox-row';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.dataset.paramKey = key;
+        cb.checked = checked;
+        cb.addEventListener('change', () => {
+          currentOpts[key] = cb.checked;
+          rebuildModel(false);
+        });
+        lbl.appendChild(cb);
+        lbl.appendChild(document.createTextNode(key));
+        paramEl.appendChild(lbl);
+      }
+
+      // 4. Color override pickers
+      if (colorKeys.length > 0) {
+        const colorGrid = document.createElement('div');
+        colorGrid.className = 'color-grid';
+        for (const [key, def] of paramEntries) {
+          if (def.type !== 'color') continue;
+          const item = document.createElement('div');
+          item.className = 'color-item';
+          const span = document.createElement('span');
+          span.textContent = key;
+          const picker = document.createElement('input');
+          picker.type = 'color';
+          picker.dataset.paramKey = key;
+          picker.value = def.default || '#cccccc';
+          picker.addEventListener('input', () => {
+            currentOpts[key] = picker.value;
+            rebuildModel(false);
+          });
+          item.appendChild(span);
+          item.appendChild(picker);
+          colorGrid.appendChild(item);
+        }
+        paramEl.appendChild(colorGrid);
+      }
+
+      appliedInitialUrlOpts = true;
+    }
+
+    async function rebuildModel(reframe = false) {
+      detachTryOnWear();
+      if (currentAsset) {
+        modelRoot.remove(currentAsset);
+        currentAsset = null;
+      }
+      if (!currentModule) return;
+
+      try {
+        const createFn = currentModule.createAsset || currentModule.default;
+        currentAsset = createFn({ ...currentOpts });
+        currentAsset.traverse((obj) => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+          }
+        });
+        modelRoot.add(currentAsset);
+        currentAsset.updateMatrixWorld(true);
+
+        // Capture rest-pose bounding box before any pose or wear is applied
+        restBox = new THREE.Box3().setFromObject(currentAsset);
+        const restSize = new THREE.Vector3();
+        restBox.getSize(restSize);
+        restLongestSide = Math.max(restSize.x, restSize.y, restSize.z, 0.1);
+
+        indexRigNodes();
+        buildRigUI();
+
+        const isCompanion = MODELS[currentSlug].type === 'companion';
+        if (isCompanion) {
+          analyzeWearFit(currentAsset);
+          await applyTryOnWear();
+          applyPose(currentPose);
+        } else {
+          walkActive = false;
+        }
+
+        fitStudioToModel(restBox);
+        if (reframe) {
+          applyCameraPreset(currentPreset);
+        }
+        renderStats();
+        hideBanner();
+      } catch (err) {
+        console.error(err);
+        showBanner(
+          `Error creating ${MODELS[currentSlug].file}`,
+          `<code>${err.message}</code>`,
+          true,
+          true
+        );
+        statsBox.innerHTML = `Build error: ${err.message}`;
+        budgetBadge.innerHTML = '';
+      }
+    }
+
+    async function loadModel(slug, forceReload = false) {
+      if (!MODELS[slug]) slug = 'red-panda';
+      currentSlug = slug;
+      modelSelect.value = slug;
+      const meta = MODELS[slug];
+      modelSubtitle.textContent = meta.subtitle;
+      modelFileLabel.textContent = meta.file.replace('./', '');
+
+      const isCompanion = meta.type === 'companion';
+      poseSection.classList.toggle('hidden', !isCompanion);
+      wearSection.classList.toggle('hidden', !isCompanion);
+
+      detachTryOnWear();
+      if (currentAsset) {
+        modelRoot.remove(currentAsset);
+        currentAsset = null;
+      }
+      currentModule = null;
+      walkActive = false;
+      currentPose = (!appliedInitialUrlOpts && initialPoseParam) ? initialPoseParam : 'rest';
+      statsBox.innerHTML = `Loading <code>${meta.file}</code>...`;
+      budgetBadge.innerHTML = '';
+
+      try {
+        const url = forceReload ? `${meta.file}?t=${Date.now()}` : meta.file;
+        currentModule = await import(url);
+        buildParamsUI();
+        await rebuildModel(true);
+      } catch (err) {
+        console.warn(`Could not load ${meta.file}:`, err);
+        showBanner(
+          `${meta.file.replace('./', '')} not available yet`,
+          `Could not import <code>${meta.file}</code>. The module may still be building or has a syntax/import error.<br><span class="muted">${err.message}</span>`,
+          false,
+          true
+        );
+        statsBox.innerHTML = `Waiting for <code>${meta.file}</code>`;
+      }
+    }
+
+    // Wire UI events
+    modelSelect.addEventListener('change', () => {
+      loadModel(modelSelect.value, false);
+    });
+
+    document.getElementById('reload-model').addEventListener('click', () => {
+      wearModule = null;
+      loadModel(currentSlug, true);
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyCameraPreset(btn.dataset.preset));
+    });
+
+    document.querySelectorAll('.pose-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyPose(btn.dataset.pose));
+    });
+
+    resetPoseBtn.addEventListener('click', () => {
+      if (MODELS[currentSlug].type === 'companion') {
+        applyPose('rest');
+      } else {
+        resetAllBonesAndBody(true);
+      }
+    });
+
+    turntableToggle.addEventListener('change', () => {
+      controls.autoRotate = turntableToggle.checked;
+    });
+
+    wearNeckSelect.addEventListener('change', () => {
+      wearState.neck = wearNeckSelect.value;
+      applyTryOnWear();
+    });
+
+    wearHeadSelect.addEventListener('change', () => {
+      wearState.head = wearHeadSelect.value;
+      applyTryOnWear();
+    });
+
+    wearColorwaySelect.addEventListener('change', () => {
+      wearState.colorway = wearColorwaySelect.value;
+      applyTryOnWear();
+    });
+
+    resetOptsBtn.addEventListener('click', () => {
+      buildParamsUI();
+      rebuildModel(true);
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Programmatic API for automated verification & hero renders
+    window.__PREVIEW_API__ = {
+      loadModel: (slug, forceReload = false) => loadModel(slug, forceReload),
+      setCameraPreset: (preset) => applyCameraPreset(preset),
+      setPose: (poseName) => applyPose(poseName),
+      setWalkPhase: (phaseRad) => {
+        currentPose = 'walk';
+        walkActive = true;
+        walkFrozen = true;
+        walkPhase = Number(phaseRad) || 0;
+        applyWalkAtPhase(walkPhase);
+      },
+      setBoneAngle: (boneName, deg) => setSingleBoneAngle(boneName, Number(deg), true),
+      resetPose: () => {
+        if (MODELS[currentSlug].type === 'companion') applyPose('rest');
+        else resetAllBonesAndBody(true);
+      },
+      setWear: async ({ neck, head, colorway } = {}) => {
+        if (neck !== undefined) {
+          wearState.neck = neck;
+          wearNeckSelect.value = neck;
+        }
+        if (head !== undefined) {
+          wearState.head = head;
+          wearHeadSelect.value = head;
+        }
+        if (colorway !== undefined) {
+          wearState.colorway = colorway;
+          wearColorwaySelect.value = colorway;
+        }
+        await applyTryOnWear();
+      },
+      setOpts: async (opts, reframe = false) => {
+        currentOpts = { ...currentOpts, ...opts };
+        for (const [k, v] of Object.entries(opts)) {
+          const el = document.querySelector(`[data-param-key="${k}"]`);
+          if (!el) continue;
+          if (el.type === 'checkbox') el.checked = Boolean(v);
+          else el.value = v;
+        }
+        await rebuildModel(reframe);
+      },
+      setTurntable: (enabled) => {
+        turntableToggle.checked = Boolean(enabled);
+        controls.autoRotate = Boolean(enabled);
+      },
+      reload: () => loadModel(currentSlug, true),
+      getModel: () => currentSlug,
+      getPose: () => currentPose,
+      getOpts: () => ({ ...currentOpts }),
+      getStats: () => (currentAsset ? computeStats(currentAsset) : null),
+      scene,
+      camera,
+      controls,
+      renderer,
+    };
+
+    window.__PREVIEW_READY__ = true;
+    await loadModel(currentSlug, false);
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastTime) * 0.001, 0.05);
+      lastTime = now;
+
+      if (walkActive && !walkFrozen && currentAsset) {
+        walkPhase += dt * 5.2;
+        applyWalkAtPhase(walkPhase);
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

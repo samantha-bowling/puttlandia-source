@@ -1,0 +1,384 @@
+[
+ {
+  "name": "Starter",
+  "code": "jc-9CoMwHATwd7k5ijG0Q96gc8fSIZpUA_kQ8y-tFd-9qIN2ELoex4-7EWTJGUhcSfVkejB0qocUDNQaby4aErUKenAq6Ew_63YAQ6wSqdqZBHkbYedSrFJWgIGGbvZeNmhvnQPDG7Jg-EBmPD8x9JEU2RiWNHXGaEiei4ntIL5BD6e8DU1coYzn58XieXlA_UDlBjUherMqy455kPhPEZtSxZhof0ocAffpCw",
+  "clean": {
+   "title": "Starter",
+   "par": 3,
+   "themeId": "candyland-duchy",
+   "obstacles": [
+    {
+     "id": "obs-0",
+     "type": "windmill",
+     "x": 0,
+     "z": -1.5,
+     "rotation": 0,
+     "speed": 1.3
+    },
+    {
+     "id": "obs-1",
+     "type": "flamingo",
+     "x": -1.6,
+     "z": 1.2,
+     "rotation": 0,
+     "speed": 1
+    },
+    {
+     "id": "obs-2",
+     "type": "gnome",
+     "x": 1.5,
+     "z": -3.2,
+     "rotation": 0,
+     "speed": 1
+    },
+    {
+     "id": "obs-3",
+     "type": "boost",
+     "x": 0,
+     "z": 3,
+     "rotation": 0,
+     "speed": 1
+    }
+   ]
+  },
+  "seed": "BUILT-NEF1HE",
+  "hole": 1543881156
+ },
+ {
+  "name": "Empty",
+  "code": "q1YqySzJSVWyUnLNLSipVNJRKkgsUrIy0lEqyUjNTfVMUbJSSk7MS6nMScxL0U0pTc4AqclPKi5JTM5JLVayio6tBQA",
+  "clean": {
+   "title": "Empty",
+   "par": 2,
+   "themeId": "candyland-duchy",
+   "obstacles": []
+  },
+  "seed": "BUILT-1WY8ZBN",
+  "hole": 3033177189
+ },
+ {
+  "name": "Twelve and turned",
+  "code": "ddLRboMgFAbgV2nONRJAnZM32P3ull3QwloTBCO4rmv67guz1tL0cCv5PPz_OUPsojUg4f1o7LfZKKc3cRqd0UBgUCPImkA8mN68aZCwU06frHK60NPucAICfhui2lkTQH6coUuX_DYUDAjE05DkY-d031kLBH5AFoLWBH5BFjWB0UcVO-9AMgJhMEaDZLS-kDuJr9Le-d5cGU7Lmakox6Amg8QKfVnVd27vrxZLRLJKKjCrzaxytbbehzhDfHFEGu6Z838j5QuyzMBqBXtvVQgmzKZY3slphZk5Vd_NNvWDGR-DZxSJnqcP83Q8I19WclT98FABwydrWHbEwouMb9BlWZrheKBt_gsk39enW7QUJrDeBc2DaLEdWmoqsW0UDy1x9nSFbi0hkYq1ojxDzrENuvVU0RZDm8vn5Q8",
+  "clean": {
+   "title": "Twelve and turned",
+   "par": 5,
+   "themeId": "candyland-duchy",
+   "obstacles": [
+    {
+     "id": "obs-0",
+     "type": "windmill",
+     "x": -2.5,
+     "z": -5,
+     "rotation": 0,
+     "speed": 0.5
+    },
+    {
+     "id": "obs-1",
+     "type": "gnome",
+     "x": -1.3,
+     "z": -4.1,
+     "rotation": 0,
+     "speed": 0.7
+    },
+    {
+     "id": "obs-2",
+     "type": "flamingo",
+     "x": -0.1,
+     "z": -3.2,
+     "rotation": 0,
+     "speed": 0.9
+    },
+    {
+     "id": "obs-3",
+     "type": "boost",
+     "x": 1.1,
+     "z": -2.3,
+     "rotation": 0,
+     "speed": 1.1,
+     "turn": 3
+    },
+    {
+     "id": "obs-4",
+     "type": "molasses",
+     "x": 2.3,
+     "z": -1.4,
+     "rotation": 0,
+     "speed": 1.3
+    },
+    {
+     "id": "obs-5",
+     "type": "bumper",
+     "x": -2.5,
+     "z": -0.5,
+     "rotation": 0,
+     "speed": 1.5,
+     "turn": 1
+    },
+    {
+     "id": "obs-6",
+     "type": "ramp",
+     "x": -1.3,
+     "z": 0.4,
+     "rotation": 0,
+     "speed": 1.7000000000000002,
+     "turn": 2
+    },
+    {
+     "id": "obs-7",
+     "type": "windmill",
+     "x": -0.1,
+     "z": 1.3,
+     "rotation": 0,
+     "speed": 1.9000000000000001,
+     "turn": 3
+    },
+    {
+     "id": "obs-8",
+     "type": "gnome",
+     "x": 1.1,
+     "z": 2.2,
+     "rotation": 0,
+     "speed": 2.1
+    },
+    {
+     "id": "obs-9",
+     "type": "flamingo",
+     "x": 2.3,
+     "z": 3.1,
+     "rotation": 0,
+     "speed": 2.3
+    },
+    {
+     "id": "obs-10",
+     "type": "boost",
+     "x": -2.5,
+     "z": 4,
+     "rotation": 0,
+     "speed": 2.5,
+     "turn": 2
+    },
+    {
+     "id": "obs-11",
+     "type": "molasses",
+     "x": -1.3,
+     "z": 4.9,
+     "rotation": 0,
+     "speed": 2.7
+    }
+   ]
+  },
+  "seed": "BUILT-160OH5S",
+  "hole": 3749905438
+ },
+ {
+  "name": "Out of bounds",
+  "code": "dcxBCsIwEAXQq8hfT4NNEWVu4MoDiIukiVhok5BMwFp6d1EXunH_eAtkkNGDcaqyideNjTW4AkIyGbwnyM1P_ujA6E1w82iCa1ztbzMI0RYx_egL-LxgeKFoS7MFQeb0Wm2dks8g3MFaHQgPcLNTO0KOYmSIAbwllOS9A7dKE6TmANYr_Yztd8xmSp-vVbp7h1p1_8P1sj4B",
+  "clean": {
+   "title": "Out of bounds",
+   "par": 7,
+   "themeId": "candyland-duchy",
+   "obstacles": [
+    {
+     "id": "obs-0",
+     "type": "bumper",
+     "x": 2.8,
+     "z": -5.5,
+     "rotation": 0,
+     "speed": 1.2,
+     "turn": 2
+    },
+    {
+     "id": "obs-1",
+     "type": "ramp",
+     "x": 1.23,
+     "z": 2.35,
+     "rotation": 0,
+     "speed": 1.2
+    }
+   ]
+  },
+  "seed": "BUILT-4GA04X",
+  "hole": 3747693399
+ },
+ {
+  "name": "Junk fields",
+  "code": "HYxBCsIwEEWvIn89lSqu5gZ6BXGRdkYbTJPQTKGx9O7Sbh48eLwV5i0oGI85fk9vr0EKCNlN4BvBBh31LmD0LkoNLkojcz9UEFJXzPVBC_i5wu9R6krTgmA1789PTKOCsIBbwu_glMyZT_GQklUFfDlft9f2Bw",
+  "clean": {
+   "title": "Junk fields",
+   "par": 4,
+   "themeId": "candyland-duchy",
+   "obstacles": [
+    {
+     "id": "obs-0",
+     "type": "gnome",
+     "x": 0,
+     "z": 0,
+     "rotation": 0,
+     "speed": 1.2
+    }
+   ]
+  },
+  "seed": "BUILT-L0C0SB",
+  "hole": 1545142676
+ },
+ {
+  "name": "Course starter",
+  "code": "PY1BCoMwFESvUmY9FqNCIduuegZxEZNPFawJJkKtePdiCmUW8xbDmx1pTJNA4-7XJcolJrMkWUAEs0A3RBrkJQ8HDWtmt01mdoVb7bCB8H1Mxk4Sodsd4znyfSxKEGkLp_Y5-5eAeEMXNfH5VQwiDlpdq6MjbL6G3hFGsVnWKjYsz3RsFWvWf66oWLLKrHjL3B3HFw",
+  "clean": {
+   "title": "Course starter",
+   "par": 4,
+   "themeId": "candyland-duchy",
+   "obstacles": [
+    {
+     "id": "obs-0",
+     "type": "gnome",
+     "x": -3,
+     "z": -3,
+     "speed": 1.2
+    }
+   ],
+   "course": {
+    "pieces": [
+     [
+      1,
+      4,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      3,
+      3,
+      0,
+      0
+     ],
+     [
+      1,
+      2,
+      1,
+      0,
+      2
+     ],
+     [
+      1,
+      1,
+      7,
+      0,
+      2
+     ]
+    ]
+   }
+  },
+  "seed": "BUILT-2ZRQ05",
+  "hole": 769476011
+ },
+ {
+  "name": "Course pipe",
+  "code": "PcyxCsIwGMTxV5GbrxC1KmR18hlChph80EBsQ5MOpfTdxVDklh83_DfUWJNA4zktc5FTjllAZDdD90Qd5COvAA3vxrAmN4YuLH5YQUzvUp1PUqCNJXwLQG_IUXx7jWJP9ZulUbzydvjCM-9_Kz6a7b5_AQ",
+  "clean": {
+   "title": "Course pipe",
+   "par": 4,
+   "themeId": "candyland-duchy",
+   "obstacles": [],
+   "course": {
+    "pieces": [
+     [
+      0,
+      4,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      3,
+      5,
+      0,
+      0
+     ],
+     [
+      2,
+      1,
+      6,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      7,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "seed": "BUILT-1TBKWDL",
+  "hole": 2144481405
+ },
+ {
+  "name": "Course island",
+  "code": "HYw7CsMwEAWvEl69DnbSbZsqZwgp9FmwwJaEtILYxncPcvNgmOEd0KCLgPFKrVS5hbqY6EHIpoCfBJ1llbcHw5not24H39y8gZBsVeMWqeDPgdCjZOswgqBb7q-2rVkKCD_wSNivLUmNhhQvqFnEg6f7g6CtRPB0fs8_",
+  "clean": {
+   "title": "Course island",
+   "par": 3,
+   "themeId": "candyland-duchy",
+   "obstacles": [
+    {
+     "id": "obs-0",
+     "type": "bumper",
+     "x": 0,
+     "z": 0,
+     "rotation": 0,
+     "speed": 1.2,
+     "turn": 1
+    }
+   ]
+  },
+  "seed": "BUILT-JVSUZ2",
+  "hole": 970916383
+ },
+ {
+  "name": "Course broken",
+  "code": "HcxBCsIwEEbhq8i_nkqtu9m68gziIk0GG0wzJZmCsfTuUrePj7fBoiUB46ZrqXIai74lg7C4Ar4SbJJZ7gEM73JoyeXQhdVPDQQdqzmfpIIfG-KBdKxdD4K15bi-ss4CwgfcE77ggVDUnEXN_1QXkQC-nIf9uf8A",
+  "clean": {
+   "title": "Course broken",
+   "par": 3,
+   "themeId": "candyland-duchy",
+   "obstacles": [
+    {
+     "id": "obs-0",
+     "type": "gnome",
+     "x": 0,
+     "z": 2,
+     "rotation": 0,
+     "speed": 1.2
+    }
+   ]
+  },
+  "seed": "BUILT-1A7RAMV",
+  "hole": 1153598700
+ },
+ {
+  "name": "Autumn",
+  "code": "LcwxCsMwDEbhu_yzEtyWLto69gylg2MLEnBsE8lQN-TuJdDpLR9vhy2WBIxHs7ZmEKrfwDeCzbLKM4IRfI49-RyH2MLcQSiTmg9JFPzasZyoTDo4EKzXc7eW5FVFQfiA3XgnfP_dinlbSgY7glaRCL6M1-N9_AA",
+  "clean": {
+   "title": "Autumn",
+   "par": 3,
+   "themeId": "candyland-duchy",
+   "obstacles": [
+    {
+     "id": "obs-0",
+     "type": "molasses",
+     "x": 0.5,
+     "z": 0.5,
+     "rotation": 0,
+     "speed": 1.2
+    }
+   ]
+  },
+  "seed": "BUILT-1IDI5W6",
+  "hole": 3078100623
+ }
+]

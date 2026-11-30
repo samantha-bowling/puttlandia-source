@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puttlandia — Props &amp; Pieces Batch 1 Preview</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #EFECE6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #211f1d;
+    }
+    #canvas-wrap {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #status-banner {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      max-width: 560px;
+      width: calc(100vw - 360px);
+      min-width: 280px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #fff7e6;
+      border: 1px solid #d9b46c;
+      box-shadow: 0 8px 24px rgba(33, 31, 29, 0.14);
+      font-size: 13px;
+      line-height: 1.45;
+      color: #3a2d15;
+    }
+    #status-banner.error {
+      background: #fdf0ef;
+      border-color: #d98b88;
+      color: #5c1e1d;
+    }
+    #status-banner.visible {
+      display: block;
+    }
+    #status-banner code {
+      background: rgba(33, 31, 29, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    #status-banner .banner-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    #status-banner .banner-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+    }
+    #panel {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      width: 312px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      background: rgba(249, 245, 236, 0.95);
+      border: 1px solid #d8d2c7;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px rgba(33, 31, 29, 0.10);
+      font-size: 13px;
+      z-index: 20;
+    }
+    body.hero-mode #panel,
+    body.hero-mode #status-banner {
+      display: none !important;
+    }
+    h1 {
+      margin: 0 0 2px 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: #6b645a;
+      margin-bottom: 10px;
+    }
+    .switcher-row {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .switcher-row select {
+      flex: 1;
+      min-width: 0;
+    }
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid #cfc8bc;
+      border-radius: 6px;
+      background: #fff;
+      color: #211f1d;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:hover {
+      background: #e8e4de;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .preset-btn {
+      padding: 6px 6px;
+      border: 1px solid #cfc8bc;
+      background: #efece6;
+      color: #211f1d;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      background: #e4dfd5;
+    }
+    .preset-btn.active {
+      background: #211f1d;
+      color: #f9f5ec;
+      border-color: #211f1d;
+    }
+    .section {
+      border-top: 1px solid #e2dcd0;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6b645a;
+      margin-bottom: 8px;
+    }
+    .control-row {
+      margin-bottom: 9px;
+    }
+    .control-row.inactive-rig {
+      opacity: 0.42;
+    }
+    .control-row label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .control-row .val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #574836;
+    }
+    .rig-tag {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: #e8e4de;
+      color: #574836;
+      margin-left: 4px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #b63735;
+      margin: 2px 0;
+    }
+    select {
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid #cfc8bc;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 12px;
+      color: #211f1d;
+    }
+    .color-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      margin-top: 6px;
+    }
+    .color-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .color-item input[type="color"] {
+      width: 30px;
+      height: 22px;
+      border: 1px solid #cfc8bc;
+      border-radius: 4px;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    button.action {
+      flex: 1;
+      padding: 6px 8px;
+      border: 1px solid #cfc8bc;
+      border-radius: 6px;
+      background: #fff;
+      color: #211f1d;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.action:hover {
+      background: #e8e4de;
+    }
+    button.action.active {
+      background: #b63735;
+      color: #f9f5ec;
+      border-color: #b63735;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 6px;
+      user-select: none;
+    }
+    .stats {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.55;
+      color: #4a453f;
+      background: #efece6;
+      padding: 8px 10px;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+    .inspector-legend {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #574836;
+      display: none;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .inspector-legend.visible {
+      display: flex;
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      vertical-align: middle;
+    }
+    .badge-pass {
+      background: #dcecd5;
+      color: #2c5222;
+      border: 1px solid #a9cf9a;
+    }
+    .badge-warn {
+      background: #f8ebc8;
+      color: #6b4e11;
+      border: 1px solid #dfc173;
+    }
+    .badge-over {
+      background: #f6d5d5;
+      color: #841e1d;
+      border: 1px solid #dc9493;
+    }
+    .muted {
+      color: #776f65;
+      font-style: italic;
+      font-size: 11.5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <div id="status-banner" role="alert"></div>
+
+  <div id="panel">
+    <h1>Props &amp; Pieces — Batch 1</h1>
+    <div class="subtitle" id="scale-subtitle">Puttlandia Real-World Scale (metres)</div>
+
+    <div class="switcher-row">
+      <button class="icon-btn" id="prev-model" title="Previous prop">&larr;</button>
+      <select id="model-select" aria-label="Select prop model"></select>
+      <button class="icon-btn" id="next-model" title="Next prop">&rarr;</button>
+      <button class="icon-btn" id="reload-model" title="Reload current module">&#8635;</button>
+    </div>
+
+    <div class="preset-grid">
+      <button class="preset-btn active" data-preset="hero">3/4 Hero</button>
+      <button class="preset-btn" data-preset="overhead">45&deg; Overhead</button>
+      <button class="preset-btn" data-preset="front">Front (+Z)</button>
+      <button class="preset-btn" data-preset="back">Back (-Z)</button>
+    </div>
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="turntable-toggle" />
+      Turntable auto-rotate
+    </label>
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="inspector-toggle" />
+      Inspect named faces &amp; anchors
+    </label>
+    <div class="inspector-legend" id="inspector-legend">
+      <span><span class="dot" style="background:#2a3f8f"></span>Named face + normal</span>
+      <span><span class="dot" style="background:#d62828"></span>Anchor</span>
+      <span><span class="dot" style="background:#4f8f44"></span>Origin (0,0,0)</span>
+    </div>
+
+    <div class="section" id="param-section" style="display: none;">
+      <div class="section-title">
+        <span>Options &amp; Palette</span>
+      </div>
+      <div id="param-controls"></div>
+      <div class="btn-row" id="reset-opts-row" style="display: none;">
+        <button class="action" id="reset-opts">Reset Options</button>
+      </div>
+    </div>
+
+    <div class="section" id="rig-section" style="display: none;">
+      <div class="section-title">Rig Controls</div>
+      <div id="rig-controls"></div>
+      <div class="btn-row">
+        <button class="action" id="actuate-rig" title="Snap all rig controls to active extreme">Actuate</button>
+        <button class="action" id="animate-rig" title="Smoothly cycle rig controls">Animate</button>
+        <button class="action" id="reset-rig" title="Return all rig controls to rest (0)">Reset</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span>Model Stats</span>
+        <span id="budget-badge"></span>
+      </div>
+      <div class="stats" id="stats-box">Loading...</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const banner = document.getElementById('status-banner');
+      const box = document.getElementById('stats-box');
+      if (window.location.protocol === 'file:') {
+        banner.className = 'visible error';
+        banner.innerHTML =
+          '<div class="banner-title">Local HTTP server required</div>' +
+          'Browsers block ES module imports over <code>file://</code>. Run in <code>Models/props-batch-1</code>:<br>' +
+          '<code>node serve.mjs</code> (or <code>npx --yes serve .</code>) and open <code>http://127.0.0.1:4174/preview.html</code>.';
+        box.innerHTML = 'Blocked on <code>file://</code>. Start <code>node serve.mjs</code>.';
+      } else {
+        setTimeout(() => {
+          if (!window.__PREVIEW_READY__) {
+            banner.className = 'visible error';
+            banner.innerHTML =
+              '<div class="banner-title">Preview viewer failed to initialize</div>' +
+              'Check DevTools console. On Windows, <code>python -m http.server</code> may serve <code>.mjs</code> as <code>text/plain</code>; use <code>node serve.mjs</code> instead.';
+            box.innerHTML = 'Viewer boot timed out.';
+          }
+        }, 5000);
+      }
+    })();
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const PROPS = [
+      {
+        slug: 'bonnet-mascot',
+        title: '1. Bonnet Mascots',
+        tier: 'Panel Hero',
+        unit: 'm',
+        getTriLimit: () => 500,
+      },
+      {
+        slug: 'sweet-jar',
+        title: '2. Sweet Jar',
+        tier: 'Fairway Prop',
+        unit: 'm',
+        expectedMaterials: 2,
+        getTriLimit: () => 600,
+      },
+      {
+        slug: 'teacup',
+        title: '3. Teacup & Saucer',
+        tier: 'Fairway Prop',
+        unit: 'm',
+        getTriLimit: () => 600,
+      },
+      {
+        slug: 'fishing-float',
+        title: '4. Fishing Float',
+        tier: 'Background',
+        unit: 'm',
+        getTriLimit: () => 200,
+      },
+      {
+        slug: 'prize-rosette',
+        title: '5. Prize Rosette',
+        tier: 'Fairway Prop',
+        unit: 'm',
+        getTriLimit: (opts) => (opts.form === 'board' ? 600 : 250),
+      },
+      {
+        slug: 'golf-pin',
+        title: '6. Golf Pin & Cup',
+        tier: 'Fairway Prop',
+        unit: 'u',
+        scaleNote: 'Course Units (ball 0.56u, cup 1.16u)',
+        getTriLimit: () => 400,
+      },
+      {
+        slug: 'golf-cart',
+        title: '7. Golf Cart',
+        tier: 'Vehicle',
+        unit: 'm',
+        getTriLimit: () => 1500,
+      },
+      {
+        slug: 'car-accessories',
+        title: '8. Car Accessories',
+        tier: 'Background',
+        unit: 'm',
+        getTriLimit: () => 300,
+        allowNegativeMinY: (opts) => opts.kind === 'mud-flap',
+      },
+      {
+        slug: 'companion-wear',
+        title: '9. Companion Wear',
+        tier: 'Background',
+        unit: 'm',
+        getTriLimit: () => 250,
+        allowNegativeMinY: () => true,
+      },
+      {
+        slug: 'gnome',
+        title: '10. Garden Gnome Cast',
+        tier: 'Fairway Prop',
+        unit: 'm',
+        getTriLimit: () => 700,
+      },
+      {
+        slug: 'fete-kit',
+        title: '11. Fête Kit',
+        tier: 'Mixed',
+        unit: 'm',
+        getTriLimit: (opts) => (opts.kind === 'entry-card' ? 100 : 600),
+      },
+      {
+        slug: 'bakes',
+        title: '12. Bakes',
+        tier: 'Fairway Prop',
+        unit: 'm',
+        getTriLimit: () => 500,
+      },
+      {
+        slug: 'ministry-props',
+        title: '13. Ministry & Post Props',
+        tier: 'Mixed',
+        unit: 'm',
+        getTriLimit: (opts) => {
+          const kind = opts.kind || 'rubber-stamp';
+          if (kind === 'rubber-stamp') return 400;
+          if (kind === 'envelope') return 100;
+          if (kind === 'postcard') return 60;
+          return 300;
+        },
+      },
+      {
+        slug: 'garden-oddities',
+        title: '14. Garden Oddities',
+        tier: 'Fairway Prop',
+        unit: 'm',
+        getTriLimit: () => 500,
+      },
+    ];
+
+    const CAMERA_PRESETS = {
+      hero: { azimuthDeg: 34, elevationDeg: 22, distFactor: 1.55 },
+      overhead: { azimuthDeg: 28, elevationDeg: 45, distFactor: 1.65 },
+      front: { azimuthDeg: 0, elevationDeg: 10, distFactor: 1.55 },
+      back: { azimuthDeg: 180, elevationDeg: 16, distFactor: 1.55 },
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const heroParam = urlParams.get('hero');
+    const modelParam = urlParams.get('model') || (heroParam && heroParam !== '1' ? heroParam : null);
+    const viewParam = urlParams.get('view');
+    const isHeroMode = Boolean(heroParam);
+    if (isHeroMode) {
+      document.body.classList.add('hero-mode');
+    }
+
+    // Scene & renderer matching Puttlandia house style (#EFECE6)
+    const container = document.getElementById('canvas-wrap');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#EFECE6');
+
+    const camera = new THREE.PerspectiveCamera(32, window.innerWidth / window.innerHeight, 0.01, 160);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.autoRotate = false;
+    controls.autoRotateSpeed = 1.6;
+
+    // Warm soft studio lighting matching house-style.png
+    const hemiLight = new THREE.HemisphereLight('#fffdf8', '#c8c0b4', 1.45);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight('#fff8eb', 1.65);
+    keyLight.position.set(4, 6.5, 4.5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.normalBias = 0.01;
+    keyLight.shadow.radius = 3.5;
+    scene.add(keyLight);
+    scene.add(keyLight.target);
+
+    const fillLight = new THREE.DirectionalLight('#eef2ff', 0.45);
+    fillLight.position.set(-4, 3, -3.5);
+    scene.add(fillLight);
+
+    // Shadow-catching ground plane
+    const groundGeo = new THREE.PlaneGeometry(40, 40);
+    groundGeo.rotateX(-Math.PI / 2);
+    const groundMat = new THREE.ShadowMaterial({ opacity: 0.17, color: '#211f1d' });
+    const ground = new THREE.Mesh(groundGeo, groundMat);
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // Inspector overlay group (named faces, anchors, origin marker)
+    const inspectorGroup = new THREE.Group();
+    inspectorGroup.visible = false;
+    scene.add(inspectorGroup);
+
+    const modelRoot = new THREE.Group();
+    scene.add(modelRoot);
+
+    // State
+    const moduleCache = new Map();
+    let currentIndex = 0;
+    let currentModule = null;
+    let currentAsset = null;
+    let currentOpts = {};
+    let currentPreset = CAMERA_PRESETS[viewParam] ? viewParam : 'hero';
+    let rigState = {};
+    let rigAnimating = false;
+    let rigAnimTime = 0;
+    let anchorEntries = []; // { name, obj, marker }
+    let namedFaceEntries = []; // { name, mesh, helperGroup }
+
+    // DOM elements
+    const bannerEl = document.getElementById('status-banner');
+    const scaleSubtitle = document.getElementById('scale-subtitle');
+    const modelSelect = document.getElementById('model-select');
+    const turntableToggle = document.getElementById('turntable-toggle');
+    const inspectorToggle = document.getElementById('inspector-toggle');
+    const inspectorLegend = document.getElementById('inspector-legend');
+    const actuateRigBtn = document.getElementById('actuate-rig');
+    const animateRigBtn = document.getElementById('animate-rig');
+    const resetRigBtn = document.getElementById('reset-rig');
+    const resetOptsBtn = document.getElementById('reset-opts');
+    const statsBox = document.getElementById('stats-box');
+    const budgetBadge = document.getElementById('budget-badge');
+
+    // Populate model dropdown
+    PROPS.forEach((p, idx) => {
+      const opt = document.createElement('option');
+      opt.value = p.slug;
+      opt.textContent = p.title;
+      modelSelect.appendChild(opt);
+      if (modelParam && p.slug === modelParam) {
+        currentIndex = idx;
+      }
+    });
+    modelSelect.selectedIndex = currentIndex;
+
+    if (urlParams.get('inspect') === '1') {
+      inspectorToggle.checked = true;
+      inspectorGroup.visible = true;
+      inspectorLegend.classList.add('visible');
+    }
+
+    function showBanner(title, htmlBody, isError = false, withRetry = false) {
+      bannerEl.className = isError ? 'visible error' : 'visible';
+      bannerEl.innerHTML =
+        `<div class="banner-title">${title}</div>` +
+        `<div>${htmlBody}</div>` +
+        (withRetry
+          ? '<div class="banner-actions"><button class="action" id="banner-retry-btn" style="flex:0 0 auto;padding:4px 12px;">Retry Load</button></div>'
+          : '');
+      const retryBtn = document.getElementById('banner-retry-btn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => loadProp(currentIndex, true));
+      }
+    }
+
+    function hideBanner() {
+      bannerEl.className = '';
+      bannerEl.innerHTML = '';
+    }
+
+    function isNamedFaceMesh(obj) {
+      if (!obj.isMesh || !obj.name) return false;
+      return (
+        obj.name.endsWith('-face') ||
+        obj.name.includes('-face-') ||
+        /^centre-face(-\d+)?$/.test(obj.name)
+      );
+    }
+
+    function collectAnchors(asset, rigObj) {
+      const found = [];
+      const rigKeys = new Set(Object.keys(rigObj || {}));
+      asset.traverse((obj) => {
+        if (obj === asset || obj.isMesh) return;
+        if (!obj.name) return;
+        const isEmptyNode = obj.children.length === 0 && !rigKeys.has(obj.name);
+        if (isEmptyNode) {
+          found.push({ name: obj.name, obj });
+        }
+      });
+      return found;
+    }
+
+    function clearInspectorGroup() {
+      while (inspectorGroup.children.length > 0) {
+        const child = inspectorGroup.children[0];
+        inspectorGroup.remove(child);
+        child.traverse((o) => {
+          if (o.geometry) o.geometry.dispose();
+          if (o.material) {
+            if (Array.isArray(o.material)) o.material.forEach((m) => m.dispose());
+            else o.material.dispose();
+          }
+        });
+      }
+      anchorEntries = [];
+      namedFaceEntries = [];
+    }
+
+    function rebuildInspectorVisuals() {
+      clearInspectorGroup();
+      if (!currentAsset) return;
+
+      const box = new THREE.Box3().setFromObject(currentAsset);
+      const size = new THREE.Vector3();
+      box.getSize(size);
+      const radius = Math.max(size.x, size.y, size.z, 0.05) * 0.5;
+      const markerScale = Math.max(0.005, Math.min(0.09, radius * 0.055));
+
+      // Origin axes/dot at (0, 0, 0)
+      const originDot = new THREE.Mesh(
+        new THREE.SphereGeometry(markerScale * 0.55, 10, 8),
+        new THREE.MeshBasicMaterial({ color: '#4f8f44', depthTest: false })
+      );
+      originDot.renderOrder = 998;
+      inspectorGroup.add(originDot);
+
+      const axes = new THREE.AxesHelper(Math.max(0.03, radius * 0.35));
+      axes.renderOrder = 997;
+      inspectorGroup.add(axes);
+
+      // Anchors
+      const rigObj = (currentModule && currentModule.rig) || {};
+      const foundAnchors = collectAnchors(currentAsset, rigObj);
+      const anchorGeo = new THREE.OctahedronGeometry(markerScale, 0);
+      for (const item of foundAnchors) {
+        const mat = new THREE.MeshBasicMaterial({
+          color: '#d62828',
+          depthTest: false,
+        });
+        const marker = new THREE.Mesh(anchorGeo.clone(), mat);
+        marker.renderOrder = 999;
+        item.obj.getWorldPosition(marker.position);
+        inspectorGroup.add(marker);
+        anchorEntries.push({ name: item.name, obj: item.obj, marker });
+      }
+      anchorGeo.dispose();
+
+      // Named faces
+      const faceMeshes = [];
+      currentAsset.traverse((obj) => {
+        if (isNamedFaceMesh(obj)) faceMeshes.push(obj);
+      });
+
+      const normalLen = Math.max(0.02, radius * 0.25);
+      for (const mesh of faceMeshes) {
+        const helperGroup = new THREE.Group();
+        const edgesGeo = new THREE.EdgesGeometry(mesh.geometry, 1);
+        const edgesMat = new THREE.LineBasicMaterial({ color: '#2a3f8f', depthTest: false });
+        const edges = new THREE.LineSegments(edgesGeo, edgesMat);
+        edges.renderOrder = 999;
+        helperGroup.add(edges);
+
+        // Compute local face center and normal from geometry
+        mesh.geometry.computeBoundingBox();
+        const fCenter = new THREE.Vector3();
+        mesh.geometry.boundingBox.getCenter(fCenter);
+        let fNormal = new THREE.Vector3(0, 0, 1);
+        const normAttr = mesh.geometry.attributes.normal;
+        if (normAttr && normAttr.count > 0) {
+          fNormal.fromBufferAttribute(normAttr, 0).normalize();
+        }
+        const arrowPts = [
+          fCenter.clone(),
+          fCenter.clone().addScaledVector(fNormal, normalLen),
+        ];
+        const arrowGeo = new THREE.BufferGeometry().setFromPoints(arrowPts);
+        const arrowMat = new THREE.LineBasicMaterial({ color: '#e1af0f', depthTest: false });
+        const arrow = new THREE.Line(arrowGeo, arrowMat);
+        arrow.renderOrder = 999;
+        helperGroup.add(arrow);
+
+        inspectorGroup.add(helperGroup);
+        namedFaceEntries.push({ name: mesh.name, mesh, helperGroup });
+      }
+
+      updateInspectorTransforms();
+    }
+
+    function updateInspectorTransforms() {
+      if (!currentAsset) return;
+      for (const e of anchorEntries) {
+        e.obj.getWorldPosition(e.marker.position);
+      }
+      for (const f of namedFaceEntries) {
+        f.mesh.updateWorldMatrix(true, false);
+        f.helperGroup.matrixAutoUpdate = false;
+        f.helperGroup.matrix.copy(f.mesh.matrixWorld);
+        f.helperGroup.matrixWorldNeedsUpdate = true;
+      }
+    }
+
+    function fitStudioToModel(box) {
+      const center = new THREE.Vector3();
+      const size = new THREE.Vector3();
+      box.getCenter(center);
+      box.getSize(size);
+      const radius = Math.max(size.x, size.y, size.z, 0.05) * 0.5;
+
+      // Ground plane sits at y = 0 unless the prop hangs below y = 0 (e.g. mud-flap, companion-wear)
+      ground.position.y = box.min.y < -0.002 ? box.min.y - 0.002 : 0;
+
+      // Adapt key light & shadow frustum to model scale for crisp shadows from 0.08m to 4.0m
+      const lightDist = Math.max(radius * 5.0, 0.8);
+      keyLight.position.set(
+        center.x + lightDist * 0.62,
+        center.y + lightDist * 1.0,
+        center.z + lightDist * 0.72
+      );
+      keyLight.target.position.copy(center);
+      keyLight.target.updateMatrixWorld();
+
+      const shadowHalf = Math.max(radius * 2.2, 0.12);
+      keyLight.shadow.camera.left = -shadowHalf;
+      keyLight.shadow.camera.right = shadowHalf;
+      keyLight.shadow.camera.top = shadowHalf;
+      keyLight.shadow.camera.bottom = -shadowHalf;
+      keyLight.shadow.camera.near = Math.max(0.05, lightDist * 0.1);
+      keyLight.shadow.camera.far = lightDist * 3.5;
+      keyLight.shadow.normalBias = Math.max(0.001, radius * 0.012);
+      keyLight.shadow.camera.updateProjectionMatrix();
+
+      fillLight.position.set(
+        center.x - lightDist * 0.6,
+        center.y + lightDist * 0.45,
+        center.z - lightDist * 0.55
+      );
+    }
+
+    function computeStats(group) {
+      let tris = 0;
+      const mats = new Set();
+      const namedFaces = [];
+      group.traverse((obj) => {
+        if (obj.isMesh) {
+          mats.add(obj.material);
+          const geo = obj.geometry;
+          const count = geo.index ? geo.index.count / 3 : geo.attributes.position.count / 3;
+          tris += Math.round(count);
+          if (isNamedFaceMesh(obj)) {
+            namedFaces.push(obj.name);
+          }
+        }
+      });
+      const box = new THREE.Box3().setFromObject(group);
+      const size = new THREE.Vector3();
+      box.getSize(size);
+      return {
+        tris,
+        materials: mats.size,
+        namedFaces,
+        anchors: anchorEntries.map((a) => a.name),
+        size,
+        minY: box.min.y,
+        box,
+      };
+    }
+
+    function applyCameraPreset(presetName) {
+      currentPreset = CAMERA_PRESETS[presetName] ? presetName : 'hero';
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === currentPreset);
+      });
+      const cfg = CAMERA_PRESETS[currentPreset];
+      const box = currentAsset
+        ? new THREE.Box3().setFromObject(currentAsset)
+        : new THREE.Box3(new THREE.Vector3(-0.2, 0, -0.2), new THREE.Vector3(0.2, 0.4, 0.2));
+      const center = new THREE.Vector3();
+      const size = new THREE.Vector3();
+      box.getCenter(center);
+      box.getSize(size);
+      const radius = Math.max(size.x, size.y, size.z, 0.04) * 0.5;
+      const az = THREE.MathUtils.degToRad(cfg.azimuthDeg);
+      const el = THREE.MathUtils.degToRad(cfg.elevationDeg);
+      const dist = (radius * cfg.distFactor) / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+
+      camera.near = Math.max(0.002, dist * 0.01);
+      camera.far = Math.max(40, dist * 25);
+      camera.updateProjectionMatrix();
+
+      camera.position.set(
+        center.x + dist * Math.cos(el) * Math.sin(az),
+        center.y + dist * Math.sin(el),
+        center.z + dist * Math.cos(el) * Math.cos(az)
+      );
+      controls.target.copy(center);
+      controls.update();
+    }
+
+    function applyRigValues() {
+      if (!currentAsset || !currentModule || !currentModule.rig) return;
+      for (const [partName, def] of Object.entries(currentModule.rig)) {
+        const grp = currentAsset.getObjectByName(partName);
+        if (!grp) continue;
+        const val = rigState[partName] ?? 0;
+        if (def.type === 'slide') {
+          grp.position[def.axis] = val;
+        } else {
+          grp.rotation[def.axis] = THREE.MathUtils.degToRad(val);
+        }
+      }
+      currentAsset.updateMatrixWorld(true);
+      updateInspectorTransforms();
+    }
+
+    function formatRigVal(val, def) {
+      const prop = PROPS[currentIndex];
+      const unit = prop.unit || 'm';
+      return def.type === 'slide' ? `${val.toFixed(3)}${unit}` : `${val.toFixed(0)}°`;
+    }
+
+    function refreshActiveRigRows() {
+      const rigObj = (currentModule && currentModule.rig) || {};
+      const rigSection = document.getElementById('rig-section');
+      const rigEntries = Object.entries(rigObj);
+      if (rigEntries.length === 0 || !currentAsset) {
+        rigSection.style.display = 'none';
+        return;
+      }
+      let activeCount = 0;
+      for (const [name] of rigEntries) {
+        const present = Boolean(currentAsset.getObjectByName(name));
+        if (present) activeCount++;
+        const row = document.getElementById(`rig-row-${name}`);
+        const slider = document.getElementById(`slider-${name}`);
+        if (row) {
+          row.classList.toggle('inactive-rig', !present);
+          row.style.display = present ? 'block' : 'none';
+        }
+        if (slider) slider.disabled = !present;
+      }
+      rigSection.style.display = activeCount > 0 ? 'block' : 'none';
+    }
+
+    function renderStats() {
+      const prop = PROPS[currentIndex];
+      if (!currentAsset) {
+        budgetBadge.innerHTML = '';
+        return;
+      }
+      const st = computeStats(currentAsset);
+      const triLimit = prop.getTriLimit(currentOpts);
+      const unit = prop.unit || 'm';
+      const ratio = st.tris / triLimit;
+      let badgeCls = 'badge-pass';
+      let badgeText = `${prop.tier} < ${triLimit}`;
+      if (st.tris >= triLimit) {
+        badgeCls = 'badge-over';
+        badgeText = `OVER ${triLimit}`;
+      } else if (ratio > 0.92) {
+        badgeCls = 'badge-warn';
+      }
+      budgetBadge.innerHTML = `<span class="badge ${badgeCls}">${badgeText}</span>`;
+
+      const expectedMats = prop.expectedMaterials || 1;
+      const matWarn =
+        st.materials !== expectedMats
+          ? ` <span style="color:#b63735">(expect ${expectedMats})</span>`
+          : '';
+
+      const allowNeg = prop.allowNegativeMinY && prop.allowNegativeMinY(currentOpts);
+      const minYWarn =
+        !allowNeg && Math.abs(st.minY) > 0.002
+          ? ' <span style="color:#b63735">(expect 0)</span>'
+          : '';
+
+      const faceSummary =
+        st.namedFaces.length > 0 ? st.namedFaces.join(', ') : 'none';
+      const anchorSummary =
+        st.anchors.length > 0 ? st.anchors.join(', ') : 'none';
+
+      statsBox.innerHTML =
+        `Triangles: <b>${st.tris}</b> / ${triLimit}<br>` +
+        `Materials: <b>${st.materials}</b>${matWarn}<br>` +
+        `Size: ${st.size.x.toFixed(3)}w &times; ${st.size.y.toFixed(3)}h &times; ${st.size.z.toFixed(3)}d ${unit}<br>` +
+        `Min Y: ${st.minY.toFixed(4)} ${unit}${minYWarn}<br>` +
+        `Faces (${st.namedFaces.length}): ${faceSummary}<br>` +
+        `Anchors (${st.anchors.length}): ${anchorSummary}`;
+    }
+
+    function rebuildModel(reframe = false) {
+      if (currentAsset) {
+        modelRoot.remove(currentAsset);
+        currentAsset = null;
+      }
+      if (!currentModule) return;
+
+      try {
+        const createFn = currentModule.createAsset || currentModule.default;
+        currentAsset = createFn(currentOpts);
+        currentAsset.traverse((obj) => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+          }
+        });
+        modelRoot.add(currentAsset);
+        currentAsset.updateMatrixWorld(true);
+
+        const box = new THREE.Box3().setFromObject(currentAsset);
+        fitStudioToModel(box);
+
+        refreshActiveRigRows();
+        rebuildInspectorVisuals();
+        applyRigValues();
+        if (reframe) {
+          applyCameraPreset(currentPreset);
+        }
+        renderStats();
+        hideBanner();
+      } catch (err) {
+        console.error(err);
+        const prop = PROPS[currentIndex];
+        showBanner(
+          `Error creating ${prop.slug}.mjs`,
+          `<code>${err.message}</code>`,
+          true,
+          true
+        );
+        statsBox.innerHTML = `Build error: ${err.message}`;
+        budgetBadge.innerHTML = '';
+      }
+    }
+
+    function setRigAnimating(active) {
+      rigAnimating = active;
+      animateRigBtn.classList.toggle('active', active);
+      animateRigBtn.textContent = active ? 'Stop' : 'Animate';
+    }
+
+    function inferNumberFormat(key, def) {
+      const isInt = key === 'count' || def.step === 1;
+      const step = def.step ?? (isInt ? 1 : (def.max - def.min <= 0.25 ? 0.005 : 0.05));
+      const fmt = (v) => {
+        if (isInt) return `${Math.round(v)}`;
+        if (key === 'fill') return `${Math.round(v * 100)}%`;
+        const prop = PROPS[currentIndex];
+        const unit = prop.unit || 'm';
+        const decimals = step < 0.01 ? 3 : 2;
+        return `${Number(v).toFixed(decimals)}${unit}`;
+      };
+      return { step, fmt, isInt };
+    }
+
+    function buildUIForModule() {
+      const rigObj = (currentModule && currentModule.rig) || {};
+      const paramsObj = (currentModule && currentModule.params) || {};
+
+      // Rig section
+      const rigEl = document.getElementById('rig-controls');
+      rigEl.innerHTML = '';
+      rigState = {};
+      setRigAnimating(false);
+      rigAnimTime = 0;
+
+      const rigEntries = Object.entries(rigObj);
+      for (const [name, def] of rigEntries) {
+        const [r0, r1] = def.range;
+        const min = Math.min(r0, r1);
+        const max = Math.max(r0, r1);
+        const restVal = 0 >= min && 0 <= max ? 0 : r0;
+        rigState[name] = restVal;
+
+        const kind = def.type || 'hinge';
+        const step = kind === 'slide' ? (Math.abs(r1 - r0) <= 0.05 ? 0.001 : 0.005) : 1;
+
+        const row = document.createElement('div');
+        row.className = 'control-row';
+        row.id = `rig-row-${name}`;
+        const label = document.createElement('label');
+        label.innerHTML =
+          `<span>${name} <span class="rig-tag">${kind} ${def.axis}</span></span>` +
+          `<span class="val" id="val-${name}">${formatRigVal(restVal, def)}</span>`;
+        const input = document.createElement('input');
+        input.type = 'range';
+        input.id = `slider-${name}`;
+        input.min = min;
+        input.max = max;
+        input.step = step;
+        input.value = restVal;
+        input.addEventListener('input', () => {
+          setRigAnimating(false);
+          rigState[name] = parseFloat(input.value);
+          const vEl = document.getElementById(`val-${name}`);
+          if (vEl) vEl.textContent = formatRigVal(rigState[name], def);
+          applyRigValues();
+        });
+        row.appendChild(label);
+        row.appendChild(input);
+        rigEl.appendChild(row);
+      }
+
+      // Params section
+      const paramSection = document.getElementById('param-section');
+      const paramEl = document.getElementById('param-controls');
+      const resetOptsRow = document.getElementById('reset-opts-row');
+      paramEl.innerHTML = '';
+      currentOpts = {};
+
+      const paramEntries = Object.entries(paramsObj);
+      paramSection.style.display = paramEntries.length > 0 ? 'block' : 'none';
+      resetOptsRow.style.display = paramEntries.length > 0 ? 'flex' : 'none';
+
+      const colorKeys = paramEntries.filter(([, d]) => d.type === 'color').map(([k]) => k);
+
+      // Order choices so kind/form/pose/stage/shape come before colorway
+      const choiceEntries = paramEntries
+        .filter(([, d]) => d.type === 'choice')
+        .sort(([a], [b]) => {
+          if (a === 'colorway') return 1;
+          if (b === 'colorway') return -1;
+          return 0;
+        });
+
+      // 1. Choice knobs (kind, form, pose, stage, shape, colorway)
+      for (const [key, def] of choiceEntries) {
+        const row = document.createElement('div');
+        row.className = 'control-row';
+        const lbl = document.createElement('label');
+        lbl.textContent = key.charAt(0).toUpperCase() + key.slice(1);
+        const sel = document.createElement('select');
+        sel.dataset.paramKey = key;
+        for (const opt of def.options || []) {
+          const o = document.createElement('option');
+          o.value = opt;
+          o.textContent = opt;
+          if (opt === def.default) o.selected = true;
+          sel.appendChild(o);
+        }
+        sel.addEventListener('change', () => {
+          if (key === 'colorway') {
+            for (const ck of colorKeys) delete currentOpts[ck];
+          }
+          currentOpts[key] = sel.value;
+          const shouldReframe = key === 'kind' || key === 'form' || key === 'stage';
+          rebuildModel(shouldReframe);
+        });
+        row.appendChild(lbl);
+        row.appendChild(sel);
+        paramEl.appendChild(row);
+      }
+
+      // 2. Number knobs (fill, width, radius, count)
+      for (const [key, def] of paramEntries) {
+        if (def.type !== 'number') continue;
+        const { step, fmt, isInt } = inferNumberFormat(key, def);
+        const row = document.createElement('div');
+        row.className = 'control-row';
+        const initVal = def.default ?? def.min ?? 0;
+        const lbl = document.createElement('label');
+        lbl.innerHTML =
+          `<span>${key.charAt(0).toUpperCase() + key.slice(1)}</span>` +
+          `<span class="val" id="param-val-${key}">${fmt(initVal)}</span>`;
+        const input = document.createElement('input');
+        input.type = 'range';
+        input.dataset.paramKey = key;
+        input.min = def.min;
+        input.max = def.max;
+        input.step = step;
+        input.value = initVal;
+        input.addEventListener('input', () => {
+          const num = isInt ? parseInt(input.value, 10) : parseFloat(input.value);
+          currentOpts[key] = num;
+          const vEl = document.getElementById(`param-val-${key}`);
+          if (vEl) vEl.textContent = fmt(num);
+          rebuildModel(false);
+        });
+        row.appendChild(lbl);
+        row.appendChild(input);
+        paramEl.appendChild(row);
+      }
+
+      // 3. Color slots
+      if (colorKeys.length > 0) {
+        const colorGrid = document.createElement('div');
+        colorGrid.className = 'color-grid';
+        for (const [key, def] of paramEntries) {
+          if (def.type !== 'color') continue;
+          const item = document.createElement('div');
+          item.className = 'color-item';
+          const span = document.createElement('span');
+          span.textContent = key;
+          const picker = document.createElement('input');
+          picker.type = 'color';
+          picker.dataset.paramKey = key;
+          picker.value = def.default || '#cccccc';
+          picker.addEventListener('input', () => {
+            currentOpts[key] = picker.value;
+            rebuildModel(false);
+          });
+          item.appendChild(span);
+          item.appendChild(picker);
+          colorGrid.appendChild(item);
+        }
+        paramEl.appendChild(colorGrid);
+      }
+    }
+
+    async function loadProp(index, forceReload = false) {
+      currentIndex = (index + PROPS.length) % PROPS.length;
+      modelSelect.selectedIndex = currentIndex;
+      const prop = PROPS[currentIndex];
+      const spec = `./${prop.slug}.mjs`;
+
+      scaleSubtitle.textContent = prop.scaleNote
+        ? `Puttlandia ${prop.scaleNote}`
+        : 'Puttlandia Real-World Scale (metres)';
+
+      if (currentAsset) {
+        modelRoot.remove(currentAsset);
+        currentAsset = null;
+      }
+      clearInspectorGroup();
+      currentModule = null;
+      statsBox.innerHTML = `Loading <code>${prop.slug}.mjs</code>...`;
+      budgetBadge.innerHTML = '';
+
+      try {
+        let mod;
+        if (!forceReload && moduleCache.has(prop.slug)) {
+          mod = moduleCache.get(prop.slug);
+        } else {
+          const url = forceReload ? `${spec}?t=${Date.now()}` : spec;
+          mod = await import(url);
+          moduleCache.set(prop.slug, mod);
+        }
+        currentModule = mod;
+        buildUIForModule();
+        rebuildModel(true);
+      } catch (err) {
+        console.warn(`Could not load ${spec}:`, err);
+        document.getElementById('rig-section').style.display = 'none';
+        document.getElementById('param-section').style.display = 'none';
+        showBanner(
+          `${prop.slug}.mjs not available yet`,
+          `Could not import <code>${spec}</code>. The module may still be building or has a syntax/import error.<br><span class="muted">${err.message}</span>`,
+          false,
+          true
+        );
+        statsBox.innerHTML = `Waiting for <code>${prop.slug}.mjs</code>`;
+      }
+    }
+
+    // Wire up UI events
+    modelSelect.addEventListener('change', () => loadProp(modelSelect.selectedIndex));
+    document.getElementById('prev-model').addEventListener('click', () => loadProp(currentIndex - 1));
+    document.getElementById('next-model').addEventListener('click', () => loadProp(currentIndex + 1));
+    document.getElementById('reload-model').addEventListener('click', () => loadProp(currentIndex, true));
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyCameraPreset(btn.dataset.preset));
+    });
+
+    turntableToggle.addEventListener('change', () => {
+      controls.autoRotate = turntableToggle.checked;
+    });
+
+    inspectorToggle.addEventListener('change', () => {
+      inspectorGroup.visible = inspectorToggle.checked;
+      inspectorLegend.classList.toggle('visible', inspectorToggle.checked);
+      updateInspectorTransforms();
+    });
+
+    actuateRigBtn.addEventListener('click', () => {
+      setRigAnimating(false);
+      if (!currentModule || !currentModule.rig) return;
+      for (const [name, def] of Object.entries(currentModule.rig)) {
+        const [, r1] = def.range;
+        const target = def.type === 'spin' ? 45 : r1;
+        rigState[name] = target;
+        const s = document.getElementById(`slider-${name}`);
+        if (s) s.value = target;
+        const v = document.getElementById(`val-${name}`);
+        if (v) v.textContent = formatRigVal(target, def);
+      }
+      applyRigValues();
+    });
+
+    animateRigBtn.addEventListener('click', () => {
+      setRigAnimating(!rigAnimating);
+    });
+
+    resetRigBtn.addEventListener('click', () => {
+      setRigAnimating(false);
+      rigAnimTime = 0;
+      if (!currentModule || !currentModule.rig) return;
+      for (const [name, def] of Object.entries(currentModule.rig)) {
+        const [r0, r1] = def.range;
+        const min = Math.min(r0, r1);
+        const max = Math.max(r0, r1);
+        const restVal = 0 >= min && 0 <= max ? 0 : r0;
+        rigState[name] = restVal;
+        const s = document.getElementById(`slider-${name}`);
+        if (s) s.value = restVal;
+        const v = document.getElementById(`val-${name}`);
+        if (v) v.textContent = formatRigVal(restVal, def);
+      }
+      applyRigValues();
+    });
+
+    resetOptsBtn.addEventListener('click', () => {
+      buildUIForModule();
+      rebuildModel(true);
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Expose programmatic API for automated verification / headless rendering
+    window.__PREVIEW_API__ = {
+      props: PROPS,
+      selectModel: async (slug) => {
+        const idx = PROPS.findIndex((p) => p.slug === slug);
+        if (idx >= 0) await loadProp(idx, true);
+      },
+      setCameraPreset: (preset) => applyCameraPreset(preset),
+      setRig: (values) => {
+        setRigAnimating(false);
+        Object.assign(rigState, values);
+        applyRigValues();
+      },
+      setOpts: (opts, reframe = false) => {
+        currentOpts = { ...opts };
+        rebuildModel(reframe);
+      },
+      getStats: () => (currentAsset ? computeStats(currentAsset) : null),
+    };
+
+    window.__PREVIEW_READY__ = true;
+    await loadProp(currentIndex);
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      if (rigAnimating && currentModule && currentModule.rig) {
+        rigAnimTime += dt;
+        for (const [name, def] of Object.entries(currentModule.rig)) {
+          const [r0, r1] = def.range;
+          let val;
+          if (def.type === 'spin') {
+            val = ((rigState[name] || 0) + dt * 90) % 360;
+          } else if (r0 < 0 && r1 > 0) {
+            const amp = Math.max(Math.abs(r0), Math.abs(r1));
+            val = Math.max(Math.min(r0, r1), Math.min(Math.max(r0, r1), Math.sin(rigAnimTime * 2.2) * amp));
+          } else {
+            const phase = 0.5 - 0.5 * Math.cos(rigAnimTime * 2.0);
+            val = r0 + (r1 - r0) * phase;
+          }
+          rigState[name] = val;
+          const s = document.getElementById(`slider-${name}`);
+          if (s) s.value = val;
+          const v = document.getElementById(`val-${name}`);
+          if (v) v.textContent = formatRigVal(val, def);
+        }
+        applyRigValues();
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

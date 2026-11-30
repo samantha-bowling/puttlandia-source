@@ -1,0 +1,68 @@
+// One per signed-in player: the account copy of their passport (docs/player-data.md).
+// Private: read only by its owner and admins, written only by its owner. No player ever reads another
+// player's record, because Base44 shows a record's creator email to whoever can read it.
+{
+  "name": "PlayerProfile",
+  "type": "object",
+  "properties": {
+    "name_parts": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "The passport name as positions in the word lists of src/lib/names.js: [adjective, noun]. Never text."
+    },
+    "save_json": {
+      "type": "string",
+      "description": "The player's save (src/lib/save.js), as JSON. Merged with each device's copy; never trusted without sanitizeSave."
+    },
+    "world_json": {
+      "type": "string",
+      "description": "The player's world progress (src/lib/world-progress.js), as JSON."
+    },
+    "balls": {
+      "type": "number",
+      "default": 0,
+      "description": "Lost balls returned, in all"
+    },
+    "save_version": {
+      "type": "number",
+      "default": 1
+    }
+  },
+  "required": [
+    "save_json"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

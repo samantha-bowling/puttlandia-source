@@ -1,0 +1,886 @@
+{
+ "shopWords": {
+  "ball_skin": [
+   "Dazzler",
+   "Twister",
+   "Charmer",
+   "Showstopper",
+   "Sparkler",
+   "Wobbler",
+   "Glimmer",
+   "Sensation",
+   "Spectacular",
+   "Special",
+   "Deluxe",
+   "Souvenir",
+   "Keepsake",
+   "Bonanza",
+   "Novelty",
+   "Masterpiece",
+   "Darling",
+   "Sweetheart",
+   "Jewel",
+   "Marvel",
+   "Dreamboat",
+   "Gem",
+   "Bauble",
+   "Roller",
+   "Rumbler"
+  ],
+  "trail": [
+   "Wake",
+   "Breeze",
+   "Streak",
+   "Ribbon",
+   "Swoosh",
+   "Sprinkle",
+   "Shimmer",
+   "Whisper",
+   "Doodle",
+   "Scribble",
+   "Squiggle",
+   "Flourish",
+   "Postscript",
+   "Afterglow",
+   "Footnote",
+   "Signature",
+   "Slipstream",
+   "Sparkle"
+  ],
+  "celebration": [
+   "Hullabaloo",
+   "Shindig",
+   "Hoedown",
+   "Kerfuffle",
+   "Jamboree",
+   "Fandango",
+   "Rumpus",
+   "Gala",
+   "Soiree",
+   "Hootenanny",
+   "Ballyhoo",
+   "Brouhaha",
+   "Commotion",
+   "Spectacle",
+   "Hubbub",
+   "Carnival",
+   "Block Party",
+   "Bash"
+  ],
+  "paint": [
+   "Gloss",
+   "Lacquer",
+   "Sheen",
+   "Glaze",
+   "Polish",
+   "Finish",
+   "Coat",
+   "Shade",
+   "Tint",
+   "Two-Tone",
+   "Wax",
+   "Shine"
+  ]
+ },
+ "themeWords": {
+  "general": [
+   "Classic",
+   "Original",
+   "Everyday",
+   "Weekend",
+   "Vacation",
+   "Sunday Best",
+   "Office Party",
+   "Lunch Break",
+   "Tea Time",
+   "Rainy Day",
+   "Lucky",
+   "Spare"
+  ],
+  "seaside": [
+   "Sandcastle",
+   "Seashell",
+   "Sea Glass",
+   "Deckchair",
+   "Lighthouse",
+   "Ice Pop",
+   "Sea Breeze",
+   "Pail and Shovel",
+   "Pier",
+   "Wading",
+   "Crab",
+   "Kelp"
+  ],
+  "woodland": [
+   "Mossy",
+   "Hollow Log",
+   "Campfire",
+   "Fern",
+   "Chipmunk",
+   "Mushroom",
+   "Birch",
+   "Bramble",
+   "Woodsmoke",
+   "Trail Map",
+   "Badger",
+   "Chestnut"
+  ],
+  "sweets": [
+   "Bonbon",
+   "Lollipop",
+   "Cotton Candy",
+   "Jelly Bean",
+   "Butterscotch",
+   "Sherbet",
+   "Jawbreaker",
+   "Caramel",
+   "Peppermint",
+   "Liquorice",
+   "Cupcake",
+   "Meringue"
+  ],
+  "farm": [
+   "Haybale",
+   "Scarecrow",
+   "Barn Dance",
+   "Butter Churn",
+   "Duck Pond",
+   "Apple Crate",
+   "Rubber Boot",
+   "Piglet",
+   "Corn Row",
+   "Market Day",
+   "Milk Pail",
+   "Gate Latch"
+  ],
+  "frost": [
+   "Snowglobe",
+   "Sled",
+   "Pom-Pom Hat",
+   "Snowflake",
+   "Fireside",
+   "Ice Rink",
+   "Woolly",
+   "Igloo",
+   "Penguin",
+   "Ice Carnival",
+   "Hot Water Bottle",
+   "Candy Cane"
+  ],
+  "desert": [
+   "Sun Hat",
+   "Cactus Flower",
+   "Sandstorm",
+   "Prospector",
+   "Saddle",
+   "Canteen",
+   "Coyote",
+   "Sunset",
+   "Postcard",
+   "Adobe",
+   "Lizard",
+   "Mesa"
+  ],
+  "night": [
+   "Nightlight",
+   "Firefly",
+   "Slipper",
+   "Owl Hoot",
+   "Stargazer",
+   "Bedtime",
+   "Cocoa Mug",
+   "Moth",
+   "Constellation",
+   "Night Owl",
+   "Lullaby",
+   "Hush"
+  ],
+  "city": [
+   "Taxi",
+   "Crosswalk",
+   "Corner Store",
+   "Rooftop",
+   "Subway",
+   "Billboard",
+   "Bus Stop",
+   "Skyline",
+   "Hot Dog Cart",
+   "Newsstand",
+   "Doorman",
+   "Elevator"
+  ],
+  "sky": [
+   "Kite",
+   "Pinwheel",
+   "Paper Plane",
+   "Cloud Nine",
+   "Rainbow",
+   "Breezy",
+   "Weathercock",
+   "Bluebird",
+   "Parachute",
+   "Blimp",
+   "Puffy",
+   "Windsock"
+  ],
+  "sport": [
+   "Pom Pom",
+   "Foam Finger",
+   "Mascot",
+   "Trophy Cabinet",
+   "Bench Warmer",
+   "Whistle",
+   "Home Stretch",
+   "Team Photo",
+   "Sweatband",
+   "Gym Bag",
+   "Fan Club",
+   "Victory Lap"
+  ],
+  "volcano": [
+   "Hot Sauce",
+   "Toasted",
+   "Marshmallow",
+   "Bonfire",
+   "Chilli",
+   "Steamy",
+   "Warm Hug",
+   "Kettle Whistle",
+   "Spicy",
+   "Toasty Toes",
+   "Sauna",
+   "Hot Pot"
+  ],
+  "garden": [
+   "Daisy Chain",
+   "Gnome Hat",
+   "Sunflower",
+   "Ladybug",
+   "Wheelbarrow",
+   "Bird Bath",
+   "Rose Bush",
+   "Topiary",
+   "Butterfly",
+   "Potting Shed",
+   "Honeybee",
+   "Lawn Party"
+  ],
+  "space": [
+   "Comet",
+   "Moon Boot",
+   "Stardust",
+   "Rocket Pop",
+   "Flying Saucer",
+   "Space Ice Cream",
+   "Astronaut",
+   "Nebula",
+   "Crater",
+   "Blast Off",
+   "Ring World",
+   "Starlight"
+  ],
+  "castle": [
+   "Jester",
+   "Banner",
+   "Crown Jewel",
+   "Royal Wave",
+   "Knight Light",
+   "Tower Bell",
+   "Feast Day",
+   "Minstrel",
+   "Gatehouse",
+   "Unicorn",
+   "Herald",
+   "Throne Room"
+  ],
+  "fondant-hills": [
+   "Bonbon",
+   "Lollipop",
+   "Cotton Candy",
+   "Jelly Bean",
+   "Butterscotch",
+   "Sherbet",
+   "Jawbreaker",
+   "Caramel",
+   "Peppermint",
+   "Liquorice",
+   "Cupcake",
+   "Meringue",
+   "Sugar Cube",
+   "Wafer",
+   "Powdered Sugar"
+  ],
+  "windmill-canton": [
+   "Clog",
+   "Tulip",
+   "Sail Cloth",
+   "Millstone",
+   "Flour Sack",
+   "Grain",
+   "Weather Vane",
+   "Cheese Wheel",
+   "Canal",
+   "Bicycle Bell",
+   "Cinder Block",
+   "Waterwheel"
+  ],
+  "pink-beak-atoll": [
+   "Flamingo",
+   "Lagoon",
+   "Coconut",
+   "Reef",
+   "Palm Frond",
+   "Snorkel",
+   "Seagrass",
+   "Sandbar",
+   "Tide Pool",
+   "Pink Lemonade",
+   "Beach Towel",
+   "Lounge Chair"
+  ],
+  "lunar-dairy": [
+   "Moo",
+   "Moonbeam",
+   "Milkshake",
+   "Cheese Moon",
+   "Cowbell",
+   "Cream",
+   "Silver Pail",
+   "Full Moon",
+   "Starlit Barn",
+   "Butter",
+   "Moon Calf",
+   "Crescent"
+  ],
+  "harvest": [
+   "Pumpkin Spice",
+   "Leaf Pile",
+   "Hay Ride",
+   "Cider",
+   "Acorn Cap",
+   "Harvest Moon",
+   "Wool Sweater",
+   "Caramel Apple",
+   "Crunchy Leaf",
+   "Corn Maze",
+   "Pie Crust",
+   "Wheelbarrow Ride"
+  ],
+  "frost-season": [
+   "Snowglobe",
+   "Sled",
+   "Pom-Pom Hat",
+   "Snowflake",
+   "Fireside",
+   "Ice Rink",
+   "Woolly",
+   "Igloo",
+   "Penguin",
+   "Ice Carnival",
+   "Hot Water Bottle",
+   "Candy Cane"
+  ],
+  "blossom": [
+   "Cherry Petal",
+   "Daffodil",
+   "Lamb",
+   "Raincoat",
+   "Puddle",
+   "Spring Clean",
+   "Picnic",
+   "Bunny Hop",
+   "Fresh Mown",
+   "Birdsong",
+   "Tadpole",
+   "Kite Day"
+  ],
+  "summer": [
+   "Ice Cream",
+   "Beach Ball",
+   "Sunscreen",
+   "Lemonade",
+   "Kiddie Pool",
+   "Flip Flop",
+   "Garden Hose",
+   "Watermelon",
+   "Heatwave",
+   "Sandal",
+   "Ice Cube",
+   "Hammock"
+  ],
+  "opening": [
+   "Ribbon Cutting",
+   "Bunting",
+   "Fountain",
+   "Bandstand",
+   "Town Square",
+   "Mailbox",
+   "Opening Day",
+   "Doorbell",
+   "Welcome Mat",
+   "Shop Window",
+   "Brass Band",
+   "Front Step"
+  ]
+ },
+ "palettes": {
+  "general": [
+   [
+    "#F8FAFC",
+    "#64748B"
+   ],
+   [
+    "#FDE68A",
+    "#B45309"
+   ],
+   [
+    "#C7D2FE",
+    "#4338CA"
+   ],
+   [
+    "#FECACA",
+    "#B91C1C"
+   ]
+  ],
+  "seaside": [
+   [
+    "#67E8F9",
+    "#0E7490"
+   ],
+   [
+    "#FEF3C7",
+    "#D97706"
+   ],
+   [
+    "#FDA4AF",
+    "#BE123C"
+   ],
+   [
+    "#1E3A8A",
+    "#93C5FD"
+   ]
+  ],
+  "woodland": [
+   [
+    "#C2410C",
+    "#FED7AA"
+   ],
+   [
+    "#92400E",
+    "#FCD34D"
+   ],
+   [
+    "#DC2626",
+    "#FEF3C7"
+   ],
+   [
+    "#78716C",
+    "#FAFAF9"
+   ]
+  ],
+  "sweets": [
+   [
+    "#E879F9",
+    "#86198F"
+   ],
+   [
+    "#C4B5FD",
+    "#6D28D9"
+   ],
+   [
+    "#FDE68A",
+    "#F472B6"
+   ],
+   [
+    "#A7F3D0",
+    "#DB2777"
+   ]
+  ],
+  "farm": [
+   [
+    "#FBBF24",
+    "#92400E"
+   ],
+   [
+    "#B91C1C",
+    "#FEF2F2"
+   ],
+   [
+    "#FDE68A",
+    "#65A30D"
+   ],
+   [
+    "#FEF3C7",
+    "#78350F"
+   ]
+  ],
+  "frost": [
+   [
+    "#E0F2FE",
+    "#0369A1"
+   ],
+   [
+    "#F1F5F9",
+    "#DC2626"
+   ],
+   [
+    "#312E81",
+    "#E0E7FF"
+   ],
+   [
+    "#CCFBF1",
+    "#0F766E"
+   ]
+  ],
+  "desert": [
+   [
+    "#FB923C",
+    "#7C2D12"
+   ],
+   [
+    "#FDE68A",
+    "#A16207"
+   ],
+   [
+    "#BE123C",
+    "#FED7AA"
+   ],
+   [
+    "#0D9488",
+    "#FDE68A"
+   ]
+  ],
+  "night": [
+   [
+    "#1E1B4B",
+    "#F0ABFC"
+   ],
+   [
+    "#4C1D95",
+    "#C4B5FD"
+   ],
+   [
+    "#0F172A",
+    "#38BDF8"
+   ],
+   [
+    "#FEF9C3",
+    "#1E1B4B"
+   ]
+  ],
+  "city": [
+   [
+    "#FACC15",
+    "#111827"
+   ],
+   [
+    "#E11D48",
+    "#FDE68A"
+   ],
+   [
+    "#22D3EE",
+    "#0F172A"
+   ],
+   [
+    "#9CA3AF",
+    "#FBBF24"
+   ]
+  ],
+  "sky": [
+   [
+    "#60A5FA",
+    "#FFFFFF"
+   ],
+   [
+    "#FCA5A5",
+    "#1D4ED8"
+   ],
+   [
+    "#FDE047",
+    "#0284C7"
+   ],
+   [
+    "#DDD6FE",
+    "#7C3AED"
+   ]
+  ],
+  "sport": [
+   [
+    "#EF4444",
+    "#FFFFFF"
+   ],
+   [
+    "#2563EB",
+    "#FACC15"
+   ],
+   [
+    "#7C3AED",
+    "#FFFFFF"
+   ],
+   [
+    "#F97316",
+    "#1E293B"
+   ]
+  ],
+  "volcano": [
+   [
+    "#DC2626",
+    "#FBBF24"
+   ],
+   [
+    "#9A3412",
+    "#FDE047"
+   ],
+   [
+    "#FDE047",
+    "#B91C1C"
+   ],
+   [
+    "#292524",
+    "#F97316"
+   ]
+  ],
+  "garden": [
+   [
+    "#F472B6",
+    "#166534"
+   ],
+   [
+    "#FDE047",
+    "#7C2D12"
+   ],
+   [
+    "#FB7185",
+    "#FEF9C3"
+   ],
+   [
+    "#C084FC",
+    "#FACC15"
+   ]
+  ],
+  "space": [
+   [
+    "#312E81",
+    "#F0ABFC"
+   ],
+   [
+    "#E2E8F0",
+    "#6366F1"
+   ],
+   [
+    "#0F172A",
+    "#A5F3FC"
+   ],
+   [
+    "#FDA4AF",
+    "#4C1D95"
+   ]
+  ],
+  "castle": [
+   [
+    "#7C3AED",
+    "#FDE047"
+   ],
+   [
+    "#B91C1C",
+    "#FEF3C7"
+   ],
+   [
+    "#1D4ED8",
+    "#E5E7EB"
+   ],
+   [
+    "#FEF3C7",
+    "#7C3AED"
+   ]
+  ],
+  "windmill-canton": [
+   [
+    "#F97316",
+    "#FFFFFF"
+   ],
+   [
+    "#FDE047",
+    "#1D4ED8"
+   ],
+   [
+    "#DC2626",
+    "#1D4ED8"
+   ],
+   [
+    "#BFDBFE",
+    "#F97316"
+   ]
+  ],
+  "pink-beak-atoll": [
+   [
+    "#5EEAD4",
+    "#0E7490"
+   ],
+   [
+    "#FB7185",
+    "#0F766E"
+   ],
+   [
+    "#FEF3C7",
+    "#EC4899"
+   ],
+   [
+    "#0891B2",
+    "#FBCFE8"
+   ]
+  ],
+  "lunar-dairy": [
+   [
+    "#A5B4FC",
+    "#1F1B4D"
+   ],
+   [
+    "#FEF9C3",
+    "#475569"
+   ],
+   [
+    "#1E1B4B",
+    "#FFF8E7"
+   ],
+   [
+    "#F5F5F4",
+    "#FBBF24"
+   ]
+  ],
+  "harvest": [
+   [
+    "#F59E0B",
+    "#7C2D12"
+   ],
+   [
+    "#EA580C",
+    "#FDE68A"
+   ],
+   [
+    "#B91C1C",
+    "#FBBF24"
+   ],
+   [
+    "#A16207",
+    "#FDE68A"
+   ]
+  ],
+  "frost-season": [
+   [
+    "#E0F2FE",
+    "#38BDF8"
+   ],
+   [
+    "#DC2626",
+    "#7F1D1D"
+   ],
+   [
+    "#1F2937",
+    "#F8FAFC"
+   ],
+   [
+    "#FFFFFF",
+    "#EF4444"
+   ]
+  ],
+  "blossom": [
+   [
+    "#FDA4AF",
+    "#9D174D"
+   ],
+   [
+    "#FACC15",
+    "#16A34A"
+   ],
+   [
+    "#7DD3FC",
+    "#1D4ED8"
+   ],
+   [
+    "#FAFAF9",
+    "#F9A8D4"
+   ]
+  ],
+  "summer": [
+   [
+    "#FDE68A",
+    "#0EA5E9"
+   ],
+   [
+    "#EF4444",
+    "#991B1B"
+   ],
+   [
+    "#FEF08A",
+    "#CA8A04"
+   ],
+   [
+    "#06B6D4",
+    "#F0ABFC"
+   ]
+  ],
+  "opening": [
+   [
+    "#FFC533",
+    "#CC2A5C"
+   ],
+   [
+    "#F0527A",
+    "#FFE9A8"
+   ],
+   [
+    "#7DD3FC",
+    "#FFFFFF"
+   ],
+   [
+    "#E5DCFF",
+    "#1F1B4D"
+   ]
+  ],
+  "penny": [
+   [
+    "#BDF0DC",
+    "#8AD9BB"
+   ],
+   [
+    "#FFE9A8",
+    "#D99700"
+   ],
+   [
+    "#CFE6FF",
+    "#4C7FD1"
+   ],
+   [
+    "#FFD0DB",
+    "#F0527A"
+   ],
+   [
+    "#E5DCFF",
+    "#8B7FD1"
+   ],
+   [
+    "#F3EDDC",
+    "#CFC6AE"
+   ]
+  ],
+  "fondant-hills": [
+   [
+    "#E879F9",
+    "#86198F"
+   ],
+   [
+    "#C4B5FD",
+    "#6D28D9"
+   ],
+   [
+    "#FDE68A",
+    "#F472B6"
+   ],
+   [
+    "#A7F3D0",
+    "#DB2777"
+   ]
+  ]
+ }
+}

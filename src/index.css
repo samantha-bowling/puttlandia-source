@@ -1,0 +1,873 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Puttlandia design tokens.
+  The game palette (ink, paper, gold, turf, pop and the tints) lives in tailwind.config.js. The four colours
+  below are variables so that high-contrast mode can swap them in one place. The shadcn/ui variables are
+  mapped onto the same palette, so the auth pages and any kit component match the game.
+*/
+@layer base {
+  :root {
+    --pl-ink: 31 27 77;
+    --pl-paper: 255 248 231;
+    --pl-dim: 90 86 128;
+    --pl-lip: 228 220 198;
+    --pl-news: 245 238 219;
+    --pl-letter: 255 253 246;
+    --pl-manila: 230 207 156;
+    --pl-manila-ink: 74 55 18;
+    --pl-baize: 46 107 90;
+    --pl-on-baize: 255 255 255;
+
+    --background: 43 100% 95%;
+    --foreground: 245 48% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 245 48% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 245 48% 20%;
+    --primary: 43 100% 60%;
+    --primary-foreground: 245 48% 20%;
+    --secondary: 44 45% 91%;
+    --secondary-foreground: 245 48% 20%;
+    --muted: 44 45% 91%;
+    --muted-foreground: 246 20% 42%;
+    --accent: 158 62% 84%;
+    --accent-foreground: 245 48% 20%;
+    --destructive: 345 84% 63%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 44 36% 84%;
+    --input: 44 36% 84%;
+    --ring: 245 48% 20%;
+    --radius: 1.125rem;
+    --font-display: 'DynaPuff', ui-rounded, system-ui, sans-serif;
+    --font-heading: var(--font-display);
+    --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+    /* The town's paper (docs/paper-look.md): the Gazette's type, its masthead, and handwriting on letters. */
+    --font-news: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-masthead: 'UnifrakturMaguntia', 'Newsreader', Georgia, serif;
+    --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+    --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+
+  /* Settings > High contrast: pure black on pure white, and every surface gets a hard edge. */
+  .high-contrast {
+    --pl-ink: 0 0 0;
+    --pl-paper: 255 255 255;
+    --pl-dim: 0 0 0;
+    --pl-lip: 0 0 0;
+    --pl-news: 255 255 255;
+    --pl-letter: 255 255 255;
+    --pl-manila: 255 255 255;
+    --pl-manila-ink: 0 0 0;
+    --pl-baize: 255 255 255;
+    --pl-on-baize: 0 0 0;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --muted-foreground: 0 0% 0%;
+    --border: 0 0% 0%;
+    --ring: 0 0% 0%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    /* A game, not a document: a long press never selects text or pops up the iOS magnifier or link menu
+       (mid-putt, mid-drive). Fields and anything marked .selectable still can. */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  input,
+  textarea,
+  select,
+  [contenteditable="true"],
+  .selectable {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+
+  /* No double-tap zoom on anything tappable or on the 3D views: taps answer at once and never zoom the page.
+     Pinch zoom still works for reading. */
+  button,
+  a,
+  [role="button"],
+  [role="switch"],
+  [role="radio"],
+  label,
+  canvas {
+    touch-action: manipulation;
+  }
+
+  body {
+    @apply bg-paper font-body font-medium text-ink antialiased selection:bg-gold selection:text-ink;
+    overscroll-behavior-y: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--pl-ink));
+    outline-offset: 2px;
+  }
+
+  /* A tap that opens a dialog moves focus to its main button; the ring is for keyboard players only
+     (src/lib/input-modality.js). */
+  html[data-input="pointer"] :focus-visible {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* House art for an ad slot (see src/lib/ads/adapters/house.js). */
+  .ad-house-label {
+    @apply block text-xs font-extrabold uppercase tracking-wide text-ink/60;
+  }
+  .ad-house-line {
+    @apply block font-display text-sm font-semibold text-ink;
+  }
+
+  /* Every button is a chunky key: a face, and a lip underneath that it sinks into when pressed. */
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 font-display text-ink;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+  .btn:active:not(:disabled):not([aria-disabled='true']) {
+    transform: translateY(3px);
+  }
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  .btn-primary {
+    @apply h-16 rounded-[22px] bg-gold px-6 text-2xl font-bold shadow-lip-gold;
+  }
+  .btn-primary:active:not(:disabled) {
+    box-shadow: 0 3px 0 #d99700;
+  }
+
+  .btn-secondary {
+    @apply h-[52px] rounded-[18px] bg-white px-5 text-lg font-semibold shadow-lip;
+  }
+  .btn-secondary:active:not(:disabled) {
+    box-shadow: 0 1px 0 rgb(var(--pl-lip));
+  }
+
+  .btn-ink {
+    @apply h-[52px] rounded-[18px] bg-ink px-5 text-lg font-semibold text-paper;
+  }
+
+  .btn-quiet {
+    @apply h-12 rounded-[18px] px-4 text-[17px] font-semibold text-dim;
+  }
+
+  .btn-icon {
+    @apply h-12 w-12 shrink-0 rounded-full bg-white shadow-lip;
+  }
+  .btn-icon:active:not(:disabled) {
+    box-shadow: 0 1px 0 rgb(var(--pl-lip));
+  }
+
+  .eyebrow {
+    @apply font-body text-xs font-extrabold uppercase tracking-[0.08em] text-dim;
+  }
+
+  .surface {
+    @apply rounded-[20px] bg-white;
+  }
+
+  .field {
+    @apply h-[52px] w-full rounded-[18px] border-0 bg-white px-4 text-base font-bold text-ink placeholder:font-medium placeholder:text-dim/70;
+    box-shadow: inset 0 0 0 2px rgb(var(--pl-lip));
+  }
+  .field:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 3px rgb(var(--pl-ink));
+  }
+
+  .high-contrast .surface,
+  .high-contrast .btn-secondary,
+  .high-contrast .btn-icon,
+  .high-contrast .post-fold,
+  .high-contrast .btn-primary {
+    outline: 2px solid #000;
+    outline-offset: -2px;
+  }
+}
+
+@layer utilities {
+  /* The wordmark: ink letters with a fat paper outline, so it reads over any part of the 3D scene. */
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1;
+    color: rgb(var(--pl-ink));
+    -webkit-text-stroke: 10px rgb(var(--pl-paper));
+    paint-order: stroke fill;
+  }
+
+  .safe-top {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/*
+  The loading curtain (src/components/game/LoadingCurtain.jsx): a paper sheet with a ball that rolls a bar to a cup,
+  a flagstick standing in the cup, and bunting along its lower edge. It is positioned from two variables, --tw (the
+  bar's width) and --p (how far along, 0 to 1), so every part moves with transforms and clip-paths only. The part
+  of the block above the bar (52px) is kept for the flag and the confetti and holds no text.
+*/
+@layer components {
+  .curtain-block {
+    --tw: min(280px, calc(100vw - 64px));
+    --p: 0;
+    position: relative;
+    width: var(--tw);
+    height: 100px;
+  }
+  @media (min-width: 768px) and (min-height: 701px) {
+    .curtain-block {
+      --tw: 360px;
+    }
+  }
+
+  .curtain-track,
+  .curtain-fill {
+    position: absolute;
+    left: 0;
+    top: 66px;
+    width: calc(var(--tw) - 17px);
+    height: 20px;
+    border-radius: 10px;
+  }
+  .curtain-track {
+    @apply bg-tint-mint;
+  }
+  .curtain-fill {
+    @apply bg-turf-dark;
+    clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0 round 10px);
+    transition: clip-path 300ms ease-out;
+  }
+
+  .curtain-cup {
+    @apply border-turf-dark bg-ink;
+    position: absolute;
+    left: calc(var(--tw) - 34px);
+    top: 59px;
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    border-width: 4px;
+  }
+  .curtain-ring {
+    @apply border-gold;
+    position: absolute;
+    left: calc(var(--tw) - 41px);
+    top: 52px;
+    width: 48px;
+    height: 48px;
+    border-radius: 9999px;
+    border-width: 3px;
+    opacity: 0;
+  }
+  .curtain-pole {
+    @apply bg-ink;
+    position: absolute;
+    left: calc(var(--tw) - 19px);
+    top: 26px;
+    width: 4px;
+    height: 50px;
+    border-radius: 2px;
+  }
+  .curtain-flag {
+    position: absolute;
+    left: calc(var(--tw) - 59px);
+    top: 26px;
+    transform-origin: 100% 50%;
+  }
+
+  .curtain-move {
+    position: absolute;
+    left: 4px;
+    top: 65px;
+    width: 22px;
+    height: 22px;
+    transform: translateX(calc(var(--p) * (var(--tw) - 32px)));
+    transition: transform 300ms ease-out;
+  }
+  .curtain-ball {
+    @apply shadow-lip-mint;
+    position: relative;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: #fff;
+  }
+  .curtain-dimples {
+    position: absolute;
+    inset: 0;
+    transform: rotate(calc(var(--p) * 1300deg));
+    transition: transform 300ms ease-out;
+  }
+  .curtain-dimples i {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 9999px;
+    background: rgb(var(--pl-dim) / 0.45);
+  }
+  .curtain-dimples i:nth-child(1) {
+    left: 6px;
+    top: 5px;
+  }
+  .curtain-dimples i:nth-child(2) {
+    left: 13px;
+    top: 8px;
+  }
+  .curtain-dimples i:nth-child(3) {
+    left: 8px;
+    top: 13px;
+  }
+
+  .curtain-bits {
+    position: absolute;
+    left: calc(var(--tw) - 17px);
+    top: 76px;
+    width: 0;
+    height: 0;
+  }
+  .curtain-bit {
+    position: absolute;
+    left: -4px;
+    top: -3px;
+    width: 8px;
+    height: 6px;
+    border-radius: 2px;
+    opacity: 0;
+  }
+
+  .curtain-bunting {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+  }
+
+  /* High contrast: pure black on white, with a hard edge on everything that is a shape. */
+  .high-contrast .curtain-track {
+    background: #fff;
+    outline: 2px solid #000;
+    outline-offset: -2px;
+  }
+  .high-contrast .curtain-ball {
+    box-shadow: none;
+    outline: 2px solid #000;
+    outline-offset: -2px;
+  }
+  .high-contrast .curtain-cup {
+    border-color: #000;
+  }
+  .high-contrast .curtain-bit {
+    background: #000;
+  }
+  .high-contrast .curtain-bunting path,
+  .high-contrast .curtain-flag path {
+    stroke: #000;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+}
+
+/* The celebration: the ball has 300ms to finish rolling, then drops in; the flag ripples; the burst follows. It
+   runs on into the lift, since it all rides on the curtain. */
+.is-celebrating .curtain-ball {
+  animation: curtain-drop 280ms ease-in 300ms both;
+}
+.is-celebrating .curtain-ring {
+  animation: curtain-ring 450ms ease-out 300ms both;
+}
+.is-celebrating .curtain-flag {
+  animation: curtain-flag 450ms ease-in-out 300ms both;
+}
+.is-celebrating .curtain-bit {
+  animation: curtain-burst 560ms ease-out 360ms both;
+}
+/* The curtain drifts up a little as the ball nears the cup (--rise, a share of its height, set by the
+   component), then lifts away from wherever the drift has got to: slowly, easing in and settling out. */
+.curtain-sheet {
+  transform: translateY(calc(var(--rise, 0) * -100%));
+  transition: transform 700ms cubic-bezier(0.3, 0, 0.3, 1);
+}
+.curtain-lifting {
+  animation: curtain-lift 900ms cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+
+@keyframes curtain-drop {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(2px, -14px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, 4px) scale(0.2);
+  }
+}
+@keyframes curtain-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  1% {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+@keyframes curtain-flag {
+  0% {
+    transform: scale(1, 1) skewY(0deg);
+  }
+  25% {
+    transform: scale(1.15, 1) skewY(-7deg);
+  }
+  55% {
+    transform: scale(0.85, 1) skewY(6deg);
+  }
+  80% {
+    transform: scale(1.08, 1) skewY(-3deg);
+  }
+  100% {
+    transform: scale(1, 1) skewY(0deg);
+  }
+}
+@keyframes curtain-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(0.4);
+  }
+  1% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(0.4);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px)) rotate(calc(var(--r) * 1deg)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px + 18px)) rotate(calc(var(--r) * 1.5deg)) scale(1);
+  }
+}
+@keyframes curtain-lift {
+  from {
+    transform: translateY(calc(var(--rise, 0) * -100%));
+  }
+  to {
+    transform: translateY(calc(-100% - 64px));
+  }
+}
+
+/* A hole in one: letterbox bars over the HUD while the ball drops, then the Ministry's stamp thumps down.
+   Under reduced motion both simply appear in their end state. */
+.ace-bar-top {
+  animation: ace-bar-top 260ms ease-out both;
+}
+.ace-bar-bottom {
+  animation: ace-bar-bottom 260ms ease-out both;
+}
+.ace-stamp {
+  animation: ace-stamp 420ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.ace-stamp-tick {
+  animation: ace-stamp-tick 420ms ease-out 220ms both;
+}
+/* The cinematic moments' title cards (src/design/cinema.jsx, docs/cinema.md): a broadcast lower-third slides in from
+   the left, a storybook heading rises and fades in. Each holds, then fades out on its own; under reduced motion both
+   simply appear. */
+.cinema-card-broadcast {
+  animation: cinema-broadcast 3s ease-out both;
+}
+.cinema-card-story {
+  animation: cinema-story 4.2s ease-out both;
+}
+.cinema-card-sign {
+  animation: cinema-story 2.5s ease-out both;
+}
+/* Calm camera: the cards just stand, and the moment takes them away when it is over (the shortened animation would
+   otherwise end on its faded-out last frame). */
+.reduced-motion .cinema-card-broadcast,
+.reduced-motion .cinema-card-story,
+.reduced-motion .cinema-card-sign {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema-card-broadcast,
+  .cinema-card-story,
+  .cinema-card-sign {
+    animation: none !important;
+  }
+}
+/* A chapter closed (src/rpg/ui/ChapterClose.jsx): a sheet of paper turns over the scene from the right, like a page
+   of the Census Book, before the book itself opens. Under reduced motion it is never drawn. */
+.cinema-page-turn {
+  transform-origin: left center;
+  animation: cinema-page-turn 600ms ease-in both;
+}
+@keyframes cinema-page-turn {
+  from {
+    transform: perspective(1600px) rotateY(-100deg);
+    opacity: 0.6;
+  }
+  to {
+    transform: perspective(1600px) rotateY(0deg);
+    opacity: 1;
+  }
+}
+@keyframes cinema-broadcast {
+  0% {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  10%,
+  85% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+@keyframes cinema-story {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  18%,
+  82% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+@keyframes ace-bar-top {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes ace-bar-bottom {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes ace-stamp {
+  0% {
+    opacity: 0;
+    transform: rotate(-24deg) scale(2.3);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(-9deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-11deg) scale(1);
+  }
+}
+@keyframes ace-stamp-tick {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(0) scaleX(0.3);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(22px) scaleX(1);
+  }
+}
+
+
+/* Settings > Calm camera also stills the interface. */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* The result sheet's tally (src/components/game/play/Tally.jsx; owner, 2026-11-16): a number bumps and glows gold as
+   it lands, a "+1" rises off the streak, each star pops in with a ring of rays, and an ace's crown is stamped down.
+   Plain CSS, so the Base44 preview cannot lose them. Calm (reduced motion) never adds these classes. */
+@keyframes tally-land {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgb(255 197 51 / 0); }
+  35% { transform: scale(1.12); box-shadow: 0 0 0 4px #ffc533, 0 6px 18px rgb(255 197 51 / 0.5); }
+  70% { transform: scale(0.97); box-shadow: 0 0 0 3px #ffc533, 0 6px 14px rgb(255 197 51 / 0.35); }
+  100% { transform: scale(1); box-shadow: 0 0 0 2px rgb(255 197 51 / 0.55); }
+}
+@keyframes tally-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@keyframes tally-float {
+  0% { opacity: 0; transform: translateY(8px) scale(0.6); }
+  20% { opacity: 1; transform: translateY(0) scale(1.1); }
+  70% { opacity: 1; transform: translateY(-6px) scale(1); }
+  100% { opacity: 0; transform: translateY(-16px) scale(1); }
+}
+@keyframes star-pop {
+  0% { opacity: 0; transform: scale(0.2) rotate(-40deg); }
+  55% { opacity: 1; transform: scale(1.3) rotate(10deg); }
+  80% { transform: scale(0.92) rotate(-3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes star-ray {
+  0% { opacity: 1; transform: translateY(-14px) scaleY(1); }
+  100% { opacity: 0; transform: translateY(-30px) scaleY(0.3); }
+}
+@keyframes star-ray-big {
+  0% { opacity: 1; transform: translateY(-14px) scaleY(1.2); }
+  100% { opacity: 0; transform: translateY(-40px) scaleY(0.3); }
+}
+@keyframes crown-stamp {
+  0% { opacity: 0; transform: scale(2.2) rotate(-18deg); }
+  60% { opacity: 1; transform: scale(0.9) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+.animate-tally-land { animation: tally-land 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.animate-tally-bump { animation: tally-bump 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.animate-tally-float { animation: tally-float 1.3s ease-out both; }
+.animate-star-pop { animation: star-pop 0.46s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.animate-star-ray { animation: star-ray 0.5s ease-out both; }
+.animate-star-ray-big { animation: star-ray-big 0.65s ease-out both; }
+.animate-crown-stamp { animation: crown-stamp 0.4s cubic-bezier(0.3, 0.7, 0.3, 1.1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* The design tokens' size, corner and layer classes, written out as well as generated from tailwind.config.js. The Base44
+   preview was seen drawing them square and unsized, so they are spelled out here and cannot go missing. A test holds
+   these values to src/design/tokens.js. Each is wrapped in :where(), which gives it no weight: Tailwind's own class
+   (in its proper place in the utilities) decides whenever it is there, and this copy only shows if it is missing. */
+@layer utilities {
+  :where(.text-fine) {
+    font-size: 12px;
+  }
+  :where(.text-note) {
+    font-size: 13px;
+  }
+  :where(.text-read) {
+    font-size: 15px;
+  }
+  :where(.text-speech) {
+    font-size: 16px;
+  }
+  :where(.text-label) {
+    font-size: 17px;
+  }
+  :where(.text-name) {
+    font-size: 19px;
+  }
+  :where(.text-head) {
+    font-size: 22px;
+  }
+  :where(.text-key) {
+    font-size: 24px;
+  }
+  :where(.text-title) {
+    font-size: 28px;
+  }
+  :where(.text-page) {
+    font-size: 30px;
+  }
+  :where(.rounded-tile) {
+    border-radius: 14px;
+  }
+  :where(.rounded-control) {
+    border-radius: 18px;
+  }
+  :where(.rounded-card) {
+    border-radius: 20px;
+  }
+  :where(.rounded-key) {
+    border-radius: 22px;
+  }
+  :where(.rounded-sheet) {
+    border-radius: 32px;
+  }
+  :where(.rounded-paper) {
+    border-radius: 4px;
+  }
+  :where(.rounded-t-sheet) {
+    border-top-left-radius: 32px;
+    border-top-right-radius: 32px;
+  }
+  :where(.z-pin) {
+    z-index: 9;
+  }
+  :where(.z-sign) {
+    z-index: 10;
+  }
+  :where(.z-bubble) {
+    z-index: 11;
+  }
+  :where(.z-hud) {
+    z-index: 20;
+  }
+  :where(.z-tap) {
+    z-index: 25;
+  }
+  :where(.z-cover) {
+    z-index: 30;
+  }
+  :where(.z-scrim) {
+    z-index: 40;
+  }
+  :where(.z-dialog) {
+    z-index: 50;
+  }
+  /* A dialog opened from inside another: a story drive's start slip over a business's scene. */
+  :where(.z-stack) {
+    z-index: 55;
+  }
+  /* Above every dialog: only the reload notice (src/components/game/NewerSaveNotice.jsx). */
+  :where(.z-alert) {
+    z-index: 60;
+  }
+  /* A building sign shrunk to a pin drops a layer (SceneSign, src/design/scene.jsx). */
+  :where(.data-\[pin\=true\]\:z-pin[data-pin="true"]) {
+    z-index: 9;
+  }
+}
+
+/* The town's paper (docs/paper-look.md). Colours here are the tokens in src/design/tokens.js; newsprint and letter
+   paper are variables, so high contrast turns them white. */
+@layer components {
+  /* An airmail envelope's striped edge: pink and blue diagonals on letter paper. */
+  .airmail {
+    background: repeating-linear-gradient(135deg, theme('colors.pop.DEFAULT') 0 10px, rgb(var(--pl-letter)) 10px 18px, theme('colors.airmail') 18px 28px, rgb(var(--pl-letter)) 28px 36px);
+  }
+  /* Writing paper: a faint ruled line every 28px, under text set at that line height. */
+  .ruled {
+    background-image: repeating-linear-gradient(to bottom, transparent 0 27px, theme('colors.ruled') 27px 28px);
+    line-height: 28px;
+  }
+  /* A stamp's perforated edge, drawn inside its colour. */
+  .stamp {
+    outline: 2px dashed rgb(var(--pl-letter));
+    outline-offset: -5px;
+  }
+  /* The first letter of the Gazette's first story, two lines tall. */
+  .drop-cap::first-letter {
+    float: left;
+    margin: 4px 6px 0 0;
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 0.8;
+  }
+  .high-contrast .airmail {
+    background: rgb(var(--pl-ink));
+  }
+}
+
+
+/* New visitor or returning (src/lib/visitor.js): before the save is read, the main menu is sent twice and the mark the
+   page head puts on <html> hides one. With no mark (the script could not run), the returning menu shows, as before.
+   Outside the layers, so no utility class can show what this hides. */
+html[data-visitor="new"] .only-returning,
+html[data-visitor="returning"] .only-new,
+html:not([data-visitor]) .only-new {
+  display: none;
+}
+
+/* Milestone 6, step 6.9: the companions' papers (src/rpg/ui/Certificate.jsx, Register.jsx). The embosser crimps (a
+   press and release), the seal's matrix comes down and lifts, the rosette is pinned on, the scroll unrolls. Only with
+   motion allowed (motion-safe: in the classes); calm mode shows each at its end frame. */
+@keyframes crimp {
+  0% { transform: scale(1.08); filter: brightness(1.4); }
+  45% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+@keyframes seal {
+  0% { transform: translateY(-14px) scale(1.15); opacity: 0.4; }
+  55% { transform: translateY(0) scale(0.92); opacity: 1; }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes pin-on {
+  0% { transform: rotate(-24deg) scale(1.2); }
+  70% { transform: rotate(6deg) scale(0.98); }
+  100% { transform: rotate(-4deg) scale(1); }
+}
+@keyframes unroll {
+  0% { clip-path: inset(0 0 100% 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+/* Milestone 4's promotion fanfare (src/rpg/ui/Promotion.jsx): the gold seal comes down onto the passport and presses
+   in, a glint across it; the Commission's wax seal cracks as it is broken. Only with motion allowed (motion-safe: in
+   the classes); calm mode shows the end frame. */
+@keyframes seal-press {
+  0% { transform: translate(-60px, -120px) rotate(-22deg) scale(1.9); opacity: 0; }
+  45% { opacity: 1; }
+  70% { transform: translate(0, 0) rotate(2deg) scale(0.9); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+@keyframes seal-glint {
+  0%, 60% { opacity: 0; transform: translateX(-30px) rotate(25deg); }
+  80% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateX(40px) rotate(25deg); }
+}
+@keyframes title-glow {
+  0%, 55% { background-color: transparent; }
+  75% { background-color: #fff1b8; }
+  100% { background-color: #fff1b8; }
+}

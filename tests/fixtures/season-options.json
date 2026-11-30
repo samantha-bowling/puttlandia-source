@@ -1,0 +1,882 @@
+{
+ "checked": "2026-11-28",
+ "source": "https://polyfork.dev/cdn/<id>-params.json",
+ "models": {
+  "apple-tree-ef0ba0": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "oak-tree-50ee7c": {
+   "colorway": {
+    "default": "summer-oak",
+    "options": [
+     "summer-oak",
+     "autumn-oak",
+     "blossom-oak",
+     "dead-oak"
+    ]
+   },
+   "leaf": {
+    "type": "color"
+   },
+   "leafHi": {
+    "type": "color"
+   }
+  },
+  "birch-tree-181b33": {
+   "colorway": {
+    "default": "summer-birch",
+    "options": [
+     "summer-birch",
+     "spring-birch",
+     "deep-summer",
+     "autumn-birch"
+    ]
+   }
+  },
+  "cherry-blossom-tree-3f7ab7": {
+   "colorway": {
+    "default": "sakura",
+    "options": [
+     "sakura",
+     "pale-blossom",
+     "summer-green",
+     "autumn-gold"
+    ]
+   }
+  },
+  "maple-tree-65fa12": {
+   "colorway": {
+    "default": "turning-maple",
+    "options": [
+     "turning-maple",
+     "summer-green",
+     "autumn-gold",
+     "deep-crimson",
+     "winter-bare"
+    ]
+   }
+  },
+  "young-pine-0d7695": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "summer",
+     "snow"
+    ]
+   }
+  },
+  "round-bush-cd2ac0": {
+   "colorway": {
+    "default": "summer-bush",
+    "options": [
+     "summer-bush",
+     "deep-shade",
+     "spring-flush",
+     "autumn-turn"
+    ]
+   }
+  },
+  "columnar-evergreen-shrub-35a00b": {
+   "colorway": {
+    "default": "nursery-green",
+    "options": [
+     "nursery-green",
+     "dark-cedar",
+     "spring-flush",
+     "golden-tip"
+    ]
+   }
+  },
+  "trimmed-foundation-shrub-616ce0": {
+   "colorway": {
+    "default": "boxwood-green",
+    "options": [
+     "boxwood-green",
+     "dark-yew",
+     "spring-flush",
+     "gravel-bed"
+    ]
+   }
+  },
+  "watering-can-b22758": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "heavy-timber-picnic-table-1ac060": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "wheelbarrow-0f8406": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "potting-bench-3a85ec": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "compost-heap-dfec38": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "hammock-on-posts-7d5c47": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "greenhouse-53ab6d": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "lakeside-swing-tree-02c084": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "string-light-run-01ba14": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "garden-rock-7f5d60": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "camp-notice-board-c0be42": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "plum-tree-565179": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "ornamental-front-yard-tree-c6781a": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "cherry-tree-a710a9": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "japanese-maple-d2fb29": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "broad-canopy-shade-tree-e7c4a2": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "orchard-apple-tree-b21f85": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "bare",
+     "blossom",
+     "summer",
+     "fruiting"
+    ]
+   }
+  },
+  "fruit-tree-4bb1af": {
+   "colorway": {
+    "default": "orchard-summer",
+    "options": [
+     "orchard-summer",
+     "high-summer",
+     "autumn-gold",
+     "spring-bloom"
+    ]
+   },
+   "stage": {
+    "default": "fruit",
+    "options": [
+     "bare",
+     "blossom",
+     "fruit"
+    ]
+   }
+  },
+  "broadleaf-oak-997c22": {
+   "colorway": {
+    "default": "summer-oak",
+    "options": [
+     "summer-oak",
+     "spring-oak",
+     "deep-forest",
+     "autumn-oak"
+    ]
+   }
+  },
+  "lineside-tree-97e02a": {
+   "colorway": {
+    "default": "summer",
+    "options": [
+     "summer",
+     "spring",
+     "autumn"
+    ]
+   }
+  },
+  "tall-pine-tree-ab4108": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "summer",
+     "snow"
+    ]
+   }
+  },
+  "campground-pine-stand-0bf4f2": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "azalea-bush-7bb14d": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "leafy-bush-d37bba": {
+   "colorway": {
+    "default": "summer-green",
+    "options": [
+     "summer-green",
+     "spring-flush",
+     "autumn-turn",
+     "seafoam-hedge"
+    ]
+   }
+  },
+  "tamarisk-bush-ba4337": {
+   "colorway": {
+    "default": "dune-tamarisk",
+    "options": [
+     "dune-tamarisk",
+     "sea-grey",
+     "high-summer",
+     "autumn-turn"
+    ]
+   }
+  },
+  "fern-plant-1559b8": {
+   "colorway": {
+    "default": "forest-green",
+    "options": [
+     "forest-green",
+     "deep-shade",
+     "spring-flush",
+     "autumn-bracken"
+    ]
+   }
+  },
+  "bamboo-stalk-e4d362": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "cattail-reed-6abbb3": {
+   "colorway": {
+    "default": "summer-green",
+    "options": [
+     "summer-green",
+     "spring-shoot",
+     "autumn-sedge",
+     "dry-marsh"
+    ]
+   }
+  },
+  "reed-bed-bbbefb": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "lily-pads-b0c5d0": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "managed-withy-coppice-5b7759": {
+   "season": {
+    "default": "spring",
+    "options": [
+     "winter",
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   }
+  },
+  "lineside-cow-parsley-4a8bfd": {
+   "season": {
+    "default": "flowering",
+    "options": [
+     "flowering",
+     "gone-over"
+    ]
+   }
+  },
+  "a-frame-cabin-6cb550": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "andon-floor-lantern-b1b7ea": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "bangasa-paper-umbrella-402f7b": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "basket-of-produce-7420cf": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "beehive-2e70bf": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "camp-canoe-c65d2a": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "canoe-rack-c8126e": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "canvas-wall-tent-de8a04": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "clothes-line-ee47e4": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "compact-tractor-35b84b": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "cordwood-pile-b5229b": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "creek-footbridge-d35cf7": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "dome-tent-9ee59d": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "firewood-stack-810f49": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "folding-camp-chair-2fc7d1": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "gabled-farmhouse-c7534f": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "grain-silo-58ca67": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "hay-bale-079e8c": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "lake-dock-run-f5380e": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "lake-rowing-skiff-4916e7": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "machiya-townhouse-8ef64e": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "milk-churn-895735": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "open-front-teahouse-c7dd18": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "porch-log-cabin-d2f3ef": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "propped-fishing-rod-072978": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "red-barn-d41683": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "roadside-farm-stand-e218ca": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "scarecrow-334079": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "signpost-0bf523": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "sleeping-bag-730d7d": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "split-log-bench-289780": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "stone-ring-campfire-8a0c6f": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "stream-water-wheel-ea2d68": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "swim-raft-6aefb5": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "timber-wash-house-c7e7d5": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "tool-shed-f61f49": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "trailhead-sign-aa29e1": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  },
+  "windpump-tower-1633a9": {
+   "season": {
+    "default": "summer",
+    "options": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   }
+  }
+ }
+}

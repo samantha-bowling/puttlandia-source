@@ -1,0 +1,53 @@
+{
+  "name": "ProvinceDraft",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The province's name in the layout"
+    },
+    "province_id": {
+      "type": "string",
+      "description": "The layout's id"
+    },
+    "layout_json": {
+      "type": "string",
+      "description": "The owner's Province Builder draft: exactly the exported layout file (src/lib/province-builder/format.js). Admin only; nothing in the game reads it"
+    },
+    "errors": {
+      "type": "number",
+      "default": 0,
+      "description": "How many checks failed when it was saved"
+    },
+    "format_version": {
+      "type": "number",
+      "default": 1
+    }
+  },
+  "required": [
+    "name",
+    "layout_json"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
