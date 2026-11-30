@@ -26,10 +26,11 @@ export const INTRO_FILES = {
 };
 // Where the films are played from (owner, 2026-11-30). Base44 serves public/ without a length and without ranges, and
 // Safari (and so every browser on an iPhone) will not play a video served that way. So the films come from jsDelivr,
-// which serves the same two files from the public source snapshot with both. Pinned to a commit, which the snapshot's
-// branch intro-files keeps: the same bytes as public/intro here, checked when it was set. TO CHANGE THE FILM: replace the
-// files here, publish them to puttlandia-source (a new commit on intro-files), and pin that commit below.
-export const INTRO_HOST = "https://cdn.jsdelivr.net/gh/samantha-bowling/puttlandia-source@7a3312a219f0464228077130e3dd0fab805bc1ca/public";
+// which serves the same two files from the public source snapshot (puttlandia-source) with both. Pinned to a commit
+// on the snapshot's main, which only ever gains commits, so the pin never goes away: the same bytes as public/intro
+// here, checked by hash when it was set. TO CHANGE THE FILM: replace the files here, publish a new snapshot, and pin
+// the snapshot's new commit below.
+export const INTRO_HOST = "https://cdn.jsdelivr.net/gh/samantha-bowling/puttlandia-source@bdcb20a582099c37c9168d51a5e58455c3ac1188/public";
 export const introSrc = (shape) => `${INTRO_HOST}${INTRO_FILES[shape]}`;
 export const INTRO_ASPECT = { wide: 16 / 9, tall: 9 / 16 };
 // The most either file may weigh (the owner's target is 2 to 3 MB a file).
