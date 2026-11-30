@@ -1,0 +1,23 @@
+{
+ "_note": "The Duckway's two bank stops as first drawn (2026-11-23, the owner's bank stops): park, seat and cast. They keep their ids when the boating work reshapes the river; their places move only with that change's own, approved re-record. Moved once with the boating network's winding Duckway (2026-11-23, approved). Moved again 2026-11-24 (owner): the Duckway's spring drawn back clear of the lane, so the upper bank stop sits by the new spring. Moved again 2026-11-27 (owner: bridges review): lanes kept clear of the water, so the bank stops move with the lanes they park on.",
+ "banks": [
+  [
+   "duckway-bank-lower",
+   -220.88,
+   -124.01,
+   -204.54,
+   -118.64,
+   -191.43,
+   -114.34
+  ],
+  [
+   "duckway-bank-upper",
+   164.66,
+   -231.01,
+   160.92,
+   -218.88,
+   158.63,
+   -211.42
+  ]
+ ]
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shaped hole viewer (dev only)</title>
+<script type="importmap">{"imports":{"three":"/vendor/three-0.180.0/three.module.min.js","three/addons/":"https://unpkg.com/three@0.180.0/examples/jsm/"}}</script>
+<style>html,body{margin:0;height:100%;background:#111}#v{width:100vw;height:100vh}</style>
+</head>
+<body>
+<div id="v"></div>
+<script type="module">
+// Dev-only viewer for shaped holes (qa/view/dump.qa.js writes the holes). ?i=<index>&camera=overview|follow|orbit
+import * as THREE from "three";
+import { createGolfEngine } from "/src/game/engine.js";
+const params = new URLSearchParams(location.search);
+const holes = await (await fetch(params.get("file") || "/zz-shaped-holes.json")).json();
+const hole = holes[Number(params.get("i") || 0)];
+const engine = createGolfEngine({ THREE, container: document.getElementById("v"), hole, camera: params.get("camera") || "follow", quality: "detailed" });
+window.engine = engine;
+window.hole = hole;
+document.title = `${hole.seed} ${hole.shape}`;
+</script>
+</body>
+</html>

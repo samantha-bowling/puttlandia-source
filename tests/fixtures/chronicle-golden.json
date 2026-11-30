@@ -1,0 +1,606 @@
+{
+ "town": [
+  "lodging-1#13 Horace Ridgeway lake-angler-1c4740 masculine 28",
+  "lodging-3#10 Ezra Popplewell farmer-304a43 masculine 50",
+  "lodging-5#9 Kofi Teasdale farmer-304a43 masculine 52",
+  "lodging-6#11 Hana Spoke tradesman-1707b9 feminine 68",
+  "lodging-7#8 Lorna Lindqvist backpacker-f56207 feminine 30",
+  "lodging-8#10 Septimus Mallory townswoman-5aa87f masculine 39",
+  "lodging-9#10 Lionel Pocklington hiker-3d1a41 masculine 64",
+  "lodging-10#11 Jasper Honeycutt villager-40255c masculine 45",
+  "loop-lane-1#2 Aiko Brambleby hiker-3d1a41 feminine 73",
+  "flat-post#3 Ramon Quill townswoman-5aa87f masculine 52",
+  "flat-proshop#2 Dmitri Bautista townswoman-5aa87f masculine 71",
+  "flat-gazette#2 Lorna Pennyfeather cafe-customer-ca7e8e feminine 57",
+  "flat-clubhouse#3 Aiko Mallory holidaymaker-in-a-sun-2ba5e5 feminine 70",
+  "flat-workshop#5 Florence Lumley villager-40255c feminine 75",
+  "flat-garage#2 Rufus Oddie villager-40255c masculine 68",
+  "flat-records#3 Isadora Santos townswoman-5aa87f feminine 66"
+ ],
+ "papers": {
+  "2026-11-02": {
+   "comings": [
+    "Lorna Lindqvist has left a room at the Lodging House for a life on the coast. The kettle has been left for the next tenant."
+   ],
+   "around": [
+    "Hana Spoke's teaspoon collection has a new star: a spoon with a tiny windmill on it.",
+    "Ezra Popplewell found a golf ball in the fountain and handed it in. It was the fountain's."
+   ],
+   "memoriam": []
+  },
+  "2026-11-03": {
+   "comings": [],
+   "around": [
+    "Ramon Quill waltzed the whole Big Loop for charity. The snail was lapped twice.",
+    "Ezra Popplewell waltzed the whole Big Loop for charity. The snail was lapped twice."
+   ],
+   "memoriam": []
+  },
+  "2026-11-04": {
+   "comings": [],
+   "around": [
+    "Septimus Mallory is 40 today and has asked the Gazette not to mention it.",
+    "Aiko Mallory has eaten the Clubhouse's pie of the day thirty days running and is to receive a certificate.",
+    "Lorna Pennyfeather is painting the giant duck, one canvas a week. It is a very patient duck.",
+    "Dmitri Bautista has a new hat. It is a very large hat. Please give way on the Big Loop."
+   ],
+   "memoriam": []
+  },
+  "2026-11-05": {
+   "comings": [],
+   "around": [
+    "Dmitri Bautista has written to the Gazette about the windmill. The windmill has not replied.",
+    "Aiko Brambleby's first jar of honey has been sold to the Clubhouse for one pie."
+   ],
+   "memoriam": []
+  },
+  "2026-11-06": {
+   "comings": [
+    "Welcome to Nell Featherstone, who comes from a town with no golf at all and has moved into a room at the Lodging House. Luggage: considerable.",
+    "Septimus Mallory has left a room at the Lodging House after one town year. The Ministry has kept the forwarding address in a drawer.",
+    "Ramon Quill has packed up the apartment above the Post Office and gone travelling. Postcards are expected."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2026-11-07": {
+   "comings": [
+    "Lionel Pocklington has moved out of a room at the Lodging House. Forwarding address: somewhere with fewer windmills.",
+    "Lorna Pennyfeather has left the apartment above the Gazette after 5 town years. The Ministry has kept the forwarding address in a drawer."
+   ],
+   "around": [
+    "Horace Ridgeway has written to the Gazette about the windmill. The windmill has not replied."
+   ],
+   "memoriam": []
+  },
+  "2026-11-08": {
+   "comings": [
+    "A newcomer: Isadora Gooseberry, from somewhere with more hills, now of a room at the Lodging House. Residents are asked to point out the duck."
+   ],
+   "around": [
+    "Jasper Honeycutt has eaten the Clubhouse's pie of the day thirty days running and is to receive a certificate."
+   ],
+   "memoriam": []
+  },
+  "2026-11-09": {
+   "comings": [
+    "A newcomer: Bartholomew Santos, from Windmill Canton, now of a room at the Lodging House. Residents are asked to point out the duck."
+   ],
+   "around": [
+    "Ezra Popplewell has written to the Gazette about the windmill. The windmill has not replied."
+   ],
+   "memoriam": []
+  },
+  "2026-11-10": {
+   "comings": [
+    "Kofi Teasdale has packed up a room at the Lodging House and gone travelling. Postcards are expected.",
+    "Jasper Honeycutt has left a room at the Lodging House after one town year. The Ministry has kept the forwarding address in a drawer."
+   ],
+   "around": [
+    "Dmitri Bautista is keeping bees. The bees are reported to be thriving and well behaved."
+   ],
+   "memoriam": []
+  },
+  "2026-11-11": {
+   "comings": [
+    "Charlie Vane moved into a room at the Lodging House this week, having come from the Lunar Dairy. Neighbours report a lot of waving."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2026-11-12": {
+   "comings": [
+    "Thea Haddad moved into a room at the Lodging House this week, having come from the Fondant Hills. Neighbours report a lot of waving."
+   ],
+   "around": [
+    "Florence Lumley now owns three hundred teaspoons, and only a few of them are from the Clubhouse."
+   ],
+   "memoriam": []
+  },
+  "2026-11-14": {
+   "comings": [
+    "Horace Ridgeway has left a room at the Lodging House after one town year. The Ministry has kept the forwarding address in a drawer.",
+    "Ezra Popplewell has packed up a room at the Lodging House and gone travelling. Postcards are expected."
+   ],
+   "around": [
+    "Isadora Gooseberry has eaten the Clubhouse's pie of the day thirty days running and is to receive a certificate."
+   ],
+   "memoriam": []
+  },
+  "2026-11-15": {
+   "comings": [
+    "Jo Abara has moved into a room at the Lodging House, from somewhere with more hills. The Ministry has filed the paperwork under 'Settling In'.",
+    "Charlie Puddlecombe has moved into the apartment above the Starter's Booth, from the coast. The Ministry has filed the paperwork under 'Settling In'."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2026-11-16": {
+   "comings": [],
+   "around": [
+    "Jo Abara has named a star after the giant duck. The star has not been told."
+   ],
+   "memoriam": []
+  },
+  "2026-11-18": {
+   "comings": [],
+   "around": [
+    "Bartholomew Santos has adopted a goose. Or the goose has adopted Bartholomew. Inquiries continue.",
+    "Dmitri Bautista has painted their front door a colour the Ministry is still trying to name."
+   ],
+   "memoriam": []
+  },
+  "2026-11-19": {
+   "comings": [
+    "Ezra Tumbridge moved into a room at the Lodging House this week, having come from somewhere with more hills. Neighbours report a lot of waving.",
+    "Marisol Umber has moved into the apartment above the Gazette, from the Fondant Hills. The Ministry has filed the paperwork under 'Settling In'."
+   ],
+   "around": [
+    "Bartholomew Santos's pumpkin is now larger than Bartholomew's wheelbarrow. A second wheelbarrow has been ordered."
+   ],
+   "memoriam": []
+  },
+  "2026-11-20": {
+   "comings": [
+    "Hana Wobbleton moved into a room at the Lodging House this week, having come from a town with no golf at all. Neighbours report a lot of waving."
+   ],
+   "around": [
+    "Ezra Tumbridge bowled a perfect end on Sunday and has not stopped mentioning it.",
+    "Charlie Puddlecombe baked a cake shaped like the giant golf ball. It was gone in under a minute.",
+    "Aiko Mallory has taken up ballroom dancing and is looking for a partner who can keep up."
+   ],
+   "memoriam": []
+  },
+  "2026-11-21": {
+   "comings": [],
+   "around": [
+    "Aiko Brambleby is in a long-running staring contest with the giant gnome. The gnome is ahead.",
+    "Hana Wobbleton waltzed the whole Big Loop for charity. The snail was lapped twice.",
+    "Bartholomew Santos's pumpkin is now larger than Bartholomew's wheelbarrow. A second wheelbarrow has been ordered."
+   ],
+   "memoriam": []
+  },
+  "2026-11-22": {
+   "comings": [
+    "Welcome to Gideon Popplewell, who comes from just up the road and has moved into a room at the Lodging House. Luggage: considerable."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2026-11-24": {
+   "comings": [],
+   "around": [
+    "Thea Haddad threw a coin in the fountain and wished for a hole in one. The Ministry cannot comment."
+   ],
+   "memoriam": []
+  },
+  "2026-11-25": {
+   "comings": [],
+   "around": [
+    "Ezra Tumbridge bowled a perfect end on Sunday and has not stopped mentioning it."
+   ],
+   "memoriam": []
+  },
+  "2026-11-26": {
+   "comings": [
+    "A newcomer: Wilf Underhill, from Windmill Canton, now of the apartment above the Post Office. Residents are asked to point out the duck."
+   ],
+   "around": [
+    "Charlie Puddlecombe has written to the Gazette about the windmill. The windmill has not replied."
+   ],
+   "memoriam": []
+  },
+  "2026-11-28": {
+   "comings": [],
+   "around": [
+    "Charlie Vane got lost on the Big Loop, which is a circle. A search party found Charlie by the pineapple."
+   ],
+   "memoriam": []
+  },
+  "2026-11-29": {
+   "comings": [],
+   "around": [
+    "Charlie Vane is 70 today and has asked the Gazette not to mention it.",
+    "Jo Abara has bought a telescope and reports that the moon is still there.",
+    "Wilf Underhill has finished a five-thousand-piece jigsaw of the fountain, bar one piece. The piece is believed to be in the fountain."
+   ],
+   "memoriam": []
+  },
+  "2026-11-30": {
+   "comings": [],
+   "around": [
+    "Isadora Santos has taken up ballroom dancing and is looking for a partner who can keep up."
+   ],
+   "memoriam": []
+  },
+  "2026-12-01": {
+   "comings": [],
+   "around": [
+    "Gideon Popplewell's racing pigeon came home from Windmill Canton in record time, then left again."
+   ],
+   "memoriam": []
+  },
+  "2026-12-02": {
+   "comings": [
+    "Hana Spoke has moved out of a room at the Lodging House. Forwarding address: somewhere with fewer windmills."
+   ],
+   "around": [
+    "Ezra Tumbridge has painted their front door a colour the Ministry is still trying to name.",
+    "Isadora Gooseberry has made a teapot. It does not pour, but it is a very handsome teapot."
+   ],
+   "memoriam": []
+  },
+  "2026-12-03": {
+   "comings": [],
+   "around": [
+    "Hana Wobbleton found a golf ball in the fountain and handed it in. It was the fountain's."
+   ],
+   "memoriam": []
+  },
+  "2026-12-04": {
+   "comings": [],
+   "around": [
+    "Rufus Oddie has adopted a goose. Or the goose has adopted Rufus. Inquiries continue.",
+    "Florence Lumley's teaspoon collection has a new star: a spoon with a tiny windmill on it."
+   ],
+   "memoriam": []
+  },
+  "2026-12-05": {
+   "comings": [
+    "Welcome to Beatrix Inchbald, who comes from somewhere with more hills and has moved into a room at the Lodging House. Luggage: considerable."
+   ],
+   "around": [
+    "Marisol Umber is in a long-running staring contest with the giant gnome. The gnome is ahead.",
+    "Bartholomew Santos took second in the pumpkin show and has asked for a recount. There is no recount."
+   ],
+   "memoriam": []
+  },
+  "2026-12-06": {
+   "comings": [],
+   "around": [
+    "Jo Abara threw a coin in the fountain and wished for a hole in one. The Ministry cannot comment."
+   ],
+   "memoriam": []
+  },
+  "2026-12-08": {
+   "comings": [
+    "Thea Haddad has moved out of a room at the Lodging House. Forwarding address: somewhere with fewer windmills."
+   ],
+   "around": [
+    "Isadora Gooseberry has made a teapot. It does not pour, but it is a very handsome teapot."
+   ],
+   "memoriam": []
+  },
+  "2026-12-09": {
+   "comings": [],
+   "around": [
+    "Charlie Vane flew a kite shaped like a flamingo over the Green. The flamingos were not consulted."
+   ],
+   "memoriam": []
+  },
+  "2026-12-11": {
+   "comings": [
+    "Aiko Brambleby has handed back the keys to No. 1 Loop Lane and gone to live with a sister in the provinces. The sister has been warned."
+   ],
+   "around": [
+    "Marisol Umber's scones have been described by the Clubhouse as 'competition'. The Clubhouse is not pleased.",
+    "Gideon Popplewell has a new hat. It is a very large hat. Please give way on the Big Loop."
+   ],
+   "memoriam": []
+  },
+  "2026-12-12": {
+   "comings": [
+    "Thea Eggleston has moved into a room at the Lodging House, from the coast. The Ministry has filed the paperwork under 'Settling In'.",
+    "Nell Featherstone has left a room at the Lodging House after one town year. The Ministry has kept the forwarding address in a drawer.",
+    "Hana Wobbleton has moved out of a room at the Lodging House. Forwarding address: somewhere with fewer windmills."
+   ],
+   "around": [
+    "Ezra Tumbridge has lost an umbrella somewhere on the Big Loop. It is green, with a duck handle."
+   ],
+   "memoriam": []
+  },
+  "2026-12-13": {
+   "comings": [
+    "Charlie Vane has handed back the keys to a room at the Lodging House and gone to live with a sister in the provinces. The sister has been warned."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2026-12-15": {
+   "comings": [
+    "Prudence Bautista has moved into a room at the Lodging House, from Windmill Canton. The Ministry has filed the paperwork under 'Settling In'."
+   ],
+   "around": [
+    "Isadora Santos got lost on the Big Loop, which is a circle. A search party found Isadora by the pineapple."
+   ],
+   "memoriam": []
+  },
+  "2026-12-16": {
+   "comings": [],
+   "around": [
+    "Prudence Bautista's teaspoon collection has a new star: a spoon with a tiny windmill on it."
+   ],
+   "memoriam": []
+  },
+  "2026-12-17": {
+   "comings": [
+    "Isadora Santos has moved out of the apartment above the Records Office. Forwarding address: somewhere with fewer windmills."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2026-12-19": {
+   "comings": [
+    "A newcomer: Otis Ridgeway, from Windmill Canton, now of a room at the Lodging House. Residents are asked to point out the duck.",
+    "Isadora Gooseberry has left a room at the Lodging House for a life on the coast. The kettle has been left for the next tenant."
+   ],
+   "around": [
+    "Beatrix Inchbald is in a long-running staring contest with the giant gnome. The gnome is ahead."
+   ],
+   "memoriam": []
+  },
+  "2026-12-20": {
+   "comings": [],
+   "around": [
+    "Many happy returns to Rufus Oddie, 70 today, who asked for no fuss and a cake shaped like a putter.",
+    "Beatrix Inchbald has lost an umbrella somewhere on the Big Loop. It is green, with a duck handle.",
+    "Rufus Oddie has trained a pigeon to deliver the Gazette. It delivers it to the pond."
+   ],
+   "memoriam": []
+  },
+  "2026-12-22": {
+   "comings": [
+    "A newcomer: Ezra Santos, from just up the road, now of a room at the Lodging House. Residents are asked to point out the duck."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2026-12-23": {
+   "comings": [
+    "A newcomer: Xanthe Zander, from the Fondant Hills, now of No. 1 Loop Lane. Residents are asked to point out the duck.",
+    "Ezra Tumbridge has moved out of a room at the Lodging House. Forwarding address: somewhere with fewer windmills."
+   ],
+   "around": [
+    "Dmitri Bautista is keeping bees. The bees are reported to be thriving and well behaved."
+   ],
+   "memoriam": []
+  },
+  "2026-12-25": {
+   "comings": [
+    "Bartholomew Santos has left a room at the Lodging House for a life on the coast. The kettle has been left for the next tenant."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2026-12-26": {
+   "comings": [
+    "Ignatius Rumbelow has moved into a room at the Lodging House, from the Fondant Hills. The Ministry has filed the paperwork under 'Settling In'."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2026-12-28": {
+   "comings": [
+    "Welcome to Gwendolyn Tumbridge, who comes from a town with no golf at all and has moved into the apartment above the Records Office. Luggage: considerable.",
+    "Prudence Bautista has packed up a room at the Lodging House and gone travelling. Postcards are expected.",
+    "Gideon Popplewell has left a room at the Lodging House after one town year. The Ministry has kept the forwarding address in a drawer."
+   ],
+   "around": [
+    "Otis Ridgeway has named a star after the giant duck. The star has not been told.",
+    "Dmitri Bautista threw a coin in the fountain and wished for a hole in one. The Ministry cannot comment."
+   ],
+   "memoriam": []
+  },
+  "2026-12-29": {
+   "comings": [],
+   "around": [
+    "Rufus Oddie has a new hat. It is a very large hat. Please give way on the Big Loop."
+   ],
+   "memoriam": []
+  },
+  "2026-12-30": {
+   "comings": [
+    "Bertie Honeycutt moved into a room at the Lodging House this week, having come from Pink-Beak Atoll. Neighbours report a lot of waving.",
+    "Jo Abara has packed up a room at the Lodging House and gone travelling. Postcards are expected."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2026-12-31": {
+   "comings": [],
+   "around": [
+    "Ignatius Rumbelow got lost on the Big Loop, which is a circle. A search party found Ignatius by the pineapple."
+   ],
+   "memoriam": []
+  },
+  "2027-01-01": {
+   "comings": [
+    "A newcomer: Priya Ferreira, from Pink-Beak Atoll, now of a room at the Lodging House. Residents are asked to point out the duck."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2027-01-02": {
+   "comings": [
+    "A newcomer: Isadora Inchbald, from just up the road, now of a room at the Lodging House. Residents are asked to point out the duck."
+   ],
+   "around": [
+    "Wilf Underhill has a new hat. It is a very large hat. Please give way on the Big Loop."
+   ],
+   "memoriam": []
+  },
+  "2027-01-03": {
+   "comings": [
+    "Lionel Mallory moved into a room at the Lodging House this week, having come from a town with no golf at all. Neighbours report a lot of waving."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2027-01-04": {
+   "comings": [],
+   "around": [
+    "Aiko Mallory has written to the Gazette about the windmill. The windmill has not replied."
+   ],
+   "memoriam": []
+  },
+  "2027-01-06": {
+   "comings": [
+    "Rufus Oddie, 70, has left the apartment above the Garage to live nearer the grandchildren, who are said to be very good at mini golf."
+   ],
+   "around": [
+    "Charlie Puddlecombe has adopted a goose. Or the goose has adopted Charlie. Inquiries continue.",
+    "Gwendolyn Tumbridge is in a long-running staring contest with the giant gnome. The gnome is ahead."
+   ],
+   "memoriam": []
+  },
+  "2027-01-07": {
+   "comings": [],
+   "around": [
+    "Ezra Santos has painted their front door a colour the Ministry is still trying to name."
+   ],
+   "memoriam": []
+  },
+  "2027-01-08": {
+   "comings": [],
+   "around": [
+    "Marisol Umber's scones have been described by the Clubhouse as 'competition'. The Clubhouse is not pleased."
+   ],
+   "memoriam": []
+  },
+  "2027-01-09": {
+   "comings": [
+    "A newcomer: Rufus Fairweather, from Pink-Beak Atoll, now of a room at the Lodging House. Residents are asked to point out the duck."
+   ],
+   "around": [
+    "Isadora Inchbald has written to the Gazette about the windmill. The windmill has not replied.",
+    "Dmitri Bautista's first jar of honey has been sold to the Clubhouse for one pie."
+   ],
+   "memoriam": []
+  },
+  "2027-01-11": {
+   "comings": [
+    "Dmitri Bautista, 73, has left the apartment above the Pro Shop to live nearer the grandchildren, who are said to be very good at mini golf."
+   ],
+   "around": [
+    "Ezra Santos has a new hat. It is a very large hat. Please give way on the Big Loop.",
+    "Charlie Puddlecombe has a new hat. It is a very large hat. Please give way on the Big Loop."
+   ],
+   "memoriam": []
+  },
+  "2027-01-14": {
+   "comings": [
+    "Beatrix Inchbald has left a room at the Lodging House after one town year. The Ministry has kept the forwarding address in a drawer."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2027-01-16": {
+   "comings": [
+    "Lionel Mallory has moved out of a room at the Lodging House. Forwarding address: somewhere with fewer windmills."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2027-01-19": {
+   "comings": [],
+   "around": [
+    "Xanthe Zander reports a heron on the duck pond. The heron has not confirmed.",
+    "Priya Ferreira has adopted a goose. Or the goose has adopted Priya. Inquiries continue."
+   ],
+   "memoriam": []
+  },
+  "2027-01-21": {
+   "comings": [
+    "Welcome to Felix Larkspur, who comes from Windmill Canton and has moved into the apartment above the Pro Shop. Luggage: considerable."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2027-01-22": {
+   "comings": [
+    "Bertie Tumbridge has moved into a room at the Lodging House, from Pink-Beak Atoll. The Ministry has filed the paperwork under 'Settling In'."
+   ],
+   "around": [
+    "Otis Ridgeway has lost an umbrella somewhere on the Big Loop. It is green, with a duck handle."
+   ],
+   "memoriam": []
+  },
+  "2027-01-23": {
+   "comings": [
+    "Otis Ridgeway has left a room at the Lodging House for a life on the coast. The kettle has been left for the next tenant."
+   ],
+   "around": [
+    "Rufus Fairweather has adopted a goose. Or the goose has adopted Rufus. Inquiries continue."
+   ],
+   "memoriam": []
+  },
+  "2027-01-24": {
+   "comings": [],
+   "around": [
+    "Priya Ferreira found a golf ball in the fountain and handed it in. It was the fountain's.",
+    "Marisol Umber baked a cake shaped like the giant golf ball. It was gone in under a minute."
+   ],
+   "memoriam": []
+  },
+  "2027-01-25": {
+   "comings": [
+    "Welcome to Stanley Kettlewell, who comes from the Lunar Dairy and has moved into a room at the Lodging House. Luggage: considerable.",
+    "Thea Eggleston has packed up a room at the Lodging House and gone travelling. Postcards are expected.",
+    "Wilf Underhill has left the apartment above the Post Office for a life on the coast. The kettle has been left for the next tenant."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2027-01-26": {
+   "comings": [
+    "Welcome to Ida Pocklington, who comes from Pink-Beak Atoll and has moved into the apartment above the Garage. Luggage: considerable.",
+    "Ezra Santos has left a room at the Lodging House for a life on the coast. The kettle has been left for the next tenant."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2027-01-27": {
+   "comings": [],
+   "around": [
+    "Aiko Mallory waltzed the whole Big Loop for charity. The snail was lapped twice."
+   ],
+   "memoriam": []
+  },
+  "2027-01-28": {
+   "comings": [
+    "Beatrix Zander has moved into a room at the Lodging House, from Windmill Canton. The Ministry has filed the paperwork under 'Settling In'."
+   ],
+   "around": [],
+   "memoriam": []
+  },
+  "2027-01-29": {
+   "comings": [
+    "Jo Applegarth moved into the apartment above the Post Office this week, having come from the Fondant Hills. Neighbours report a lot of waving."
+   ],
+   "around": [
+    "Ignatius Rumbelow is 60 today and has asked the Gazette not to mention it."
+   ],
+   "memoriam": []
+  }
+ }
+}

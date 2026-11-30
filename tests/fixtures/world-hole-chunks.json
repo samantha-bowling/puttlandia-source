@@ -1,0 +1,261 @@
+{
+ "_note": "Every world hole's terrain chunk [cx, cz], recorded from main on 2026-11-10 before the founding provinces took their districts' room on the map. A hole's chunk is the ground it is played on: it must never change. Never re-record; add new provinces' holes only.",
+ "chunks": {
+  "fondant-hills:0": [
+   -3,
+   -3
+  ],
+  "fondant-hills:1": [
+   -4,
+   -4
+  ],
+  "fondant-hills:2": [
+   -3,
+   -4
+  ],
+  "fondant-hills:boss": [
+   -4,
+   -3
+  ],
+  "windmill-canton:0": [
+   1,
+   -2
+  ],
+  "windmill-canton:1": [
+   3,
+   -4
+  ],
+  "windmill-canton:2": [
+   3,
+   -2
+  ],
+  "windmill-canton:boss": [
+   1,
+   -4
+  ],
+  "pink-beak-atoll:0": [
+   -4,
+   -1
+  ],
+  "pink-beak-atoll:1": [
+   -3,
+   0
+  ],
+  "pink-beak-atoll:2": [
+   -4,
+   0
+  ],
+  "pink-beak-atoll:boss": [
+   -3,
+   -1
+  ],
+  "lunar-dairy:0": [
+   3,
+   -1
+  ],
+  "lunar-dairy:1": [
+   1,
+   0
+  ],
+  "lunar-dairy:2": [
+   1,
+   -1
+  ],
+  "lunar-dairy:boss": [
+   3,
+   0
+  ],
+  "harvest-fair-2026:0": [
+   0,
+   -3
+  ],
+  "harvest-fair-2026:1": [
+   -1,
+   -4
+  ],
+  "harvest-fair-2026:2": [
+   0,
+   -4
+  ],
+  "harvest-fair-2026:boss": [
+   -1,
+   -3
+  ],
+  "cinder-parish:0": [
+   -4,
+   1
+  ],
+  "cinder-parish:1": [
+   -2,
+   3
+  ],
+  "cinder-parish:2": [
+   -4,
+   3
+  ],
+  "cinder-parish:boss": [
+   -2,
+   1
+  ],
+  "marshmallow-lakes:0": [
+   -1,
+   1
+  ],
+  "marshmallow-lakes:1": [
+   0,
+   1
+  ],
+  "marshmallow-lakes:2": [
+   -1,
+   3
+  ],
+  "marshmallow-lakes:boss": [
+   0,
+   3
+  ],
+  "soggy-bottom:0": [
+   3,
+   3
+  ],
+  "soggy-bottom:1": [
+   2,
+   2
+  ],
+  "soggy-bottom:2": [
+   3,
+   2
+  ],
+  "soggy-bottom:boss": [
+   2,
+   3
+  ],
+  "tumbleweed-territory:0": [
+   0,
+   -5
+  ],
+  "tumbleweed-territory:1": [
+   -1,
+   -7
+  ],
+  "tumbleweed-territory:2": [
+   0,
+   -7
+  ],
+  "tumbleweed-territory:boss": [
+   -1,
+   -5
+  ],
+  "far-shore:0": [
+   1,
+   -7
+  ],
+  "far-shore:1": [
+   3,
+   -5
+  ],
+  "far-shore:2": [
+   1,
+   -5
+  ],
+  "far-shore:boss": [
+   3,
+   -7
+  ],
+  "midnight-shire:0": [
+   4,
+   -5
+  ],
+  "midnight-shire:1": [
+   6,
+   -7
+  ],
+  "midnight-shire:2": [
+   6,
+   -5
+  ],
+  "midnight-shire:boss": [
+   4,
+   -7
+  ],
+  "blossom-prefecture:0": [
+   4,
+   -2
+  ],
+  "blossom-prefecture:1": [
+   4,
+   -4
+  ],
+  "blossom-prefecture:2": [
+   6,
+   -2
+  ],
+  "blossom-prefecture:boss": [
+   6,
+   -4
+  ],
+  "tall-timbers:0": [
+   6,
+   -1
+  ],
+  "tall-timbers:1": [
+   6,
+   0
+  ],
+  "tall-timbers:2": [
+   4,
+   0
+  ],
+  "tall-timbers:boss": [
+   4,
+   -1
+  ],
+  "upper-air:0": [
+   6,
+   3
+  ],
+  "upper-air:1": [
+   4,
+   3
+  ],
+  "upper-air:2": [
+   4,
+   1
+  ],
+  "upper-air:boss": [
+   6,
+   1
+  ],
+  "grand-bleachers:0": [
+   6,
+   4
+  ],
+  "grand-bleachers:1": [
+   4,
+   6
+  ],
+  "grand-bleachers:2": [
+   4,
+   4
+  ],
+  "grand-bleachers:boss": [
+   6,
+   6
+  ],
+  "chrome-commons:0": [
+   1,
+   4
+  ],
+  "chrome-commons:1": [
+   3,
+   4
+  ],
+  "chrome-commons:2": [
+   3,
+   6
+  ],
+  "chrome-commons:boss": [
+   1,
+   6
+  ]
+ }
+}

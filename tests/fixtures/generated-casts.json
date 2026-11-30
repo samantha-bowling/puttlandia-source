@@ -1,0 +1,618 @@
+{
+  "cinder-parish": [
+    {
+      "id": "keeper-kiosk",
+      "role": "keeper",
+      "asset": "lake-angler-1c4740",
+      "name": "Hyacinth Spoke",
+      "voice": "optimist",
+      "x": 7.4,
+      "z": 0.6
+    },
+    {
+      "id": "greeter",
+      "role": "greeter",
+      "asset": "holidaymaker-in-a-sun-2ba5e5",
+      "name": "Wilf Kettlewell",
+      "voice": "pedant",
+      "x": 2.2,
+      "z": 4.6
+    },
+    {
+      "id": "custodian",
+      "role": "custodian",
+      "asset": "townswoman-5aa87f",
+      "name": "Noor Nakamura",
+      "voice": "optimist",
+      "x": -5.8,
+      "z": -9
+    },
+    {
+      "id": "local-1",
+      "role": "local",
+      "asset": "backpacker-f56207",
+      "name": "Cyril Nutley",
+      "voice": "worrier",
+      "x": -9.5,
+      "z": 3.5
+    },
+    {
+      "id": "local-2",
+      "role": "local",
+      "asset": "backpacker-f56207",
+      "name": "Monty Gooseberry",
+      "voice": "optimist",
+      "x": 9,
+      "z": 11.5
+    },
+    {
+      "id": "local-3",
+      "role": "local",
+      "asset": "passenger-ac425a",
+      "name": "Leopold Pennyfeather",
+      "voice": "gossip",
+      "x": -11,
+      "z": -6
+    }
+  ],
+  "marshmallow-lakes": [
+    {
+      "id": "keeper-kiosk",
+      "role": "keeper",
+      "asset": "suburban-resident-a9db9c",
+      "name": "Bertie Oakshott",
+      "voice": "pedant",
+      "x": 7.4,
+      "z": 0.6
+    },
+    {
+      "id": "greeter",
+      "role": "greeter",
+      "asset": "tradesman-1707b9",
+      "name": "Henrietta Loveday",
+      "voice": "worrier",
+      "x": 2.2,
+      "z": 4.6
+    },
+    {
+      "id": "custodian",
+      "role": "custodian",
+      "asset": "hiker-3d1a41",
+      "name": "Clementine Grebe",
+      "voice": "oversharer",
+      "x": -6.3,
+      "z": -9
+    },
+    {
+      "id": "local-1",
+      "role": "local",
+      "asset": "passenger-ac425a",
+      "name": "Beatrix Yapp",
+      "voice": "worrier",
+      "x": -9.5,
+      "z": 3.5
+    },
+    {
+      "id": "local-2",
+      "role": "local",
+      "asset": "suburban-resident-a9db9c",
+      "name": "Wallace Spoke",
+      "voice": "gossip",
+      "x": 9,
+      "z": 11.5
+    },
+    {
+      "id": "local-3",
+      "role": "local",
+      "asset": "lake-angler-1c4740",
+      "name": "Felix Zander",
+      "voice": "pedant",
+      "x": -11,
+      "z": -6
+    }
+  ],
+  "soggy-bottom": [
+    {
+      "id": "keeper-kiosk",
+      "role": "keeper",
+      "asset": "cafe-customer-ca7e8e",
+      "name": "Priya Ashdown",
+      "voice": "gossip",
+      "x": 7.4,
+      "z": 0.6
+    },
+    {
+      "id": "greeter",
+      "role": "greeter",
+      "asset": "backpacker-f56207",
+      "name": "Amara Castellano",
+      "voice": "worrier",
+      "x": 2.2,
+      "z": 4.6
+    },
+    {
+      "id": "custodian",
+      "role": "custodian",
+      "asset": "townswoman-5aa87f",
+      "name": "Gwendolyn Puddlecombe",
+      "voice": "pedant",
+      "x": -6.3,
+      "z": -9
+    },
+    {
+      "id": "local-1",
+      "role": "local",
+      "asset": "townswoman-5aa87f",
+      "name": "Philippa Zander",
+      "voice": "pedant",
+      "x": -9.5,
+      "z": 3.5
+    },
+    {
+      "id": "local-2",
+      "role": "local",
+      "asset": "villager-40255c",
+      "name": "Lionel Grebe",
+      "voice": "pedant",
+      "x": 9,
+      "z": 11.5
+    },
+    {
+      "id": "local-3",
+      "role": "local",
+      "asset": "backpacker-f56207",
+      "name": "Ines Underhill",
+      "voice": "deadpan",
+      "x": -11,
+      "z": -6
+    }
+  ],
+  "tumbleweed-territory": [
+    {
+      "id": "keeper-kiosk",
+      "role": "keeper",
+      "asset": "passenger-ac425a",
+      "name": "Bertie Lindgren",
+      "voice": "gossip",
+      "x": 7.4,
+      "z": 0.6
+    },
+    {
+      "id": "greeter",
+      "role": "greeter",
+      "asset": "passenger-ac425a",
+      "name": "Quentin Elderberry",
+      "voice": "worrier",
+      "x": 2.2,
+      "z": 4.6
+    },
+    {
+      "id": "custodian",
+      "role": "custodian",
+      "asset": "cafe-customer-ca7e8e",
+      "name": "Ezra Eggleston",
+      "voice": "optimist",
+      "x": -4.1,
+      "z": -9
+    },
+    {
+      "id": "local-1",
+      "role": "local",
+      "asset": "townswoman-5aa87f",
+      "name": "Mei Lindgren",
+      "voice": "optimist",
+      "x": -9.5,
+      "z": 3.5
+    },
+    {
+      "id": "local-2",
+      "role": "local",
+      "asset": "hiker-3d1a41",
+      "name": "Cyril Yapp",
+      "voice": "optimist",
+      "x": 9,
+      "z": 11.5
+    },
+    {
+      "id": "local-3",
+      "role": "local",
+      "asset": "passenger-ac425a",
+      "name": "Septimus Ferreira",
+      "voice": "oversharer",
+      "x": -11,
+      "z": -6
+    }
+  ],
+  "far-shore": [
+    {
+      "id": "keeper-kiosk",
+      "role": "keeper",
+      "asset": "cafe-customer-ca7e8e",
+      "name": "Augustus Scrimshaw",
+      "voice": "oversharer",
+      "x": 7.4,
+      "z": 0.6
+    },
+    {
+      "id": "greeter",
+      "role": "greeter",
+      "asset": "backpacker-f56207",
+      "name": "Lourdes Eggleston",
+      "voice": "deadpan",
+      "x": 2.2,
+      "z": 4.6
+    },
+    {
+      "id": "custodian",
+      "role": "custodian",
+      "asset": "farmer-304a43",
+      "name": "Esme Underhill",
+      "voice": "worrier",
+      "x": -7.9,
+      "z": -9
+    },
+    {
+      "id": "local-1",
+      "role": "local",
+      "asset": "hiker-3d1a41",
+      "name": "Tamsin Oakshott",
+      "voice": "pedant",
+      "x": -9.5,
+      "z": 3.5
+    },
+    {
+      "id": "local-2",
+      "role": "local",
+      "asset": "cafe-customer-ca7e8e",
+      "name": "Lorna Kowalski",
+      "voice": "worrier",
+      "x": 9,
+      "z": 11.5
+    },
+    {
+      "id": "local-3",
+      "role": "local",
+      "asset": "farmer-304a43",
+      "name": "Delphine Scrimshaw",
+      "voice": "worrier",
+      "x": -11,
+      "z": -6
+    }
+  ],
+  "midnight-shire": [
+    {
+      "id": "keeper-kiosk",
+      "role": "keeper",
+      "asset": "lake-angler-1c4740",
+      "name": "Prudence Teasdale",
+      "voice": "worrier",
+      "x": 7.4,
+      "z": 0.6
+    },
+    {
+      "id": "greeter",
+      "role": "greeter",
+      "asset": "farmer-304a43",
+      "name": "Lavinia Larkspur",
+      "voice": "pedant",
+      "x": 2.2,
+      "z": 4.6
+    },
+    {
+      "id": "custodian",
+      "role": "custodian",
+      "asset": "backpacker-f56207",
+      "name": "Ottilie Lumley",
+      "voice": "gossip",
+      "x": -5.6,
+      "z": -9
+    },
+    {
+      "id": "local-1",
+      "role": "local",
+      "asset": "suburban-resident-a9db9c",
+      "name": "Beatrix Oakshott",
+      "voice": "deadpan",
+      "x": -9.5,
+      "z": 3.5
+    },
+    {
+      "id": "local-2",
+      "role": "local",
+      "asset": "townswoman-5aa87f",
+      "name": "Philippa Quayle",
+      "voice": "gossip",
+      "x": 9,
+      "z": 11.5
+    },
+    {
+      "id": "local-3",
+      "role": "local",
+      "asset": "tradesman-1707b9",
+      "name": "Sunil Castellano",
+      "voice": "pedant",
+      "x": -11,
+      "z": -6
+    }
+  ],
+  "blossom-prefecture": [
+    {
+      "id": "keeper-kiosk",
+      "role": "keeper",
+      "asset": "lake-angler-1c4740",
+      "name": "Vera Thistlewood",
+      "voice": "pedant",
+      "x": 7.4,
+      "z": 0.6
+    },
+    {
+      "id": "greeter",
+      "role": "greeter",
+      "asset": "passenger-ac425a",
+      "name": "Mavis Nutley",
+      "voice": "oversharer",
+      "x": 2.2,
+      "z": 4.6
+    },
+    {
+      "id": "custodian",
+      "role": "custodian",
+      "asset": "suburban-resident-a9db9c",
+      "name": "Henrietta Birdwhistle",
+      "voice": "gossip",
+      "x": -4.2,
+      "z": -9
+    },
+    {
+      "id": "local-1",
+      "role": "local",
+      "asset": "hiker-3d1a41",
+      "name": "Lupe Gooseberry",
+      "voice": "optimist",
+      "x": -9.5,
+      "z": 3.5
+    },
+    {
+      "id": "local-2",
+      "role": "local",
+      "asset": "townswoman-5aa87f",
+      "name": "Yusuf Tidy",
+      "voice": "pedant",
+      "x": 9,
+      "z": 11.5
+    },
+    {
+      "id": "local-3",
+      "role": "local",
+      "asset": "passenger-ac425a",
+      "name": "Ernest Fairweather",
+      "voice": "optimist",
+      "x": -11,
+      "z": -6
+    }
+  ],
+  "tall-timbers": [
+    {
+      "id": "keeper-kiosk",
+      "role": "keeper",
+      "asset": "villager-40255c",
+      "name": "Clive Vane",
+      "voice": "optimist",
+      "x": 7.4,
+      "z": 0.6
+    },
+    {
+      "id": "greeter",
+      "role": "greeter",
+      "asset": "backpacker-f56207",
+      "name": "Lorna Yapp",
+      "voice": "optimist",
+      "x": 2.2,
+      "z": 4.6
+    },
+    {
+      "id": "custodian",
+      "role": "custodian",
+      "asset": "passenger-ac425a",
+      "name": "Archibald Novak",
+      "voice": "pedant",
+      "x": -6.5,
+      "z": -9
+    },
+    {
+      "id": "local-1",
+      "role": "local",
+      "asset": "townswoman-5aa87f",
+      "name": "Isadora Rossi",
+      "voice": "worrier",
+      "x": -9.5,
+      "z": 3.5
+    },
+    {
+      "id": "local-2",
+      "role": "local",
+      "asset": "villager-40255c",
+      "name": "Florence Scrimshaw",
+      "voice": "pedant",
+      "x": 9,
+      "z": 11.5
+    },
+    {
+      "id": "local-3",
+      "role": "local",
+      "asset": "backpacker-f56207",
+      "name": "Marisol Jessop",
+      "voice": "worrier",
+      "x": -11,
+      "z": -6
+    }
+  ],
+  "upper-air": [
+    {
+      "id": "keeper-kiosk",
+      "role": "keeper",
+      "asset": "hiker-3d1a41",
+      "name": "Philippa Gooseberry",
+      "voice": "oversharer",
+      "x": 7.4,
+      "z": 0.6
+    },
+    {
+      "id": "greeter",
+      "role": "greeter",
+      "asset": "tradesman-1707b9",
+      "name": "Ingrid Lindqvist",
+      "voice": "optimist",
+      "x": 2.2,
+      "z": 4.6
+    },
+    {
+      "id": "custodian",
+      "role": "custodian",
+      "asset": "farmer-304a43",
+      "name": "Kenji Popplewell",
+      "voice": "deadpan",
+      "x": -4.2,
+      "z": -9
+    },
+    {
+      "id": "local-1",
+      "role": "local",
+      "asset": "lake-angler-1c4740",
+      "name": "Horace Moreau",
+      "voice": "worrier",
+      "x": -9.5,
+      "z": 3.5
+    },
+    {
+      "id": "local-2",
+      "role": "local",
+      "asset": "villager-40255c",
+      "name": "Marguerite Okafor",
+      "voice": "oversharer",
+      "x": 9,
+      "z": 11.5
+    },
+    {
+      "id": "local-3",
+      "role": "local",
+      "asset": "lake-angler-1c4740",
+      "name": "Pip Ivanova",
+      "voice": "gossip",
+      "x": -11,
+      "z": -6
+    }
+  ],
+  "grand-bleachers": [
+    {
+      "id": "keeper-kiosk",
+      "role": "keeper",
+      "asset": "cafe-customer-ca7e8e",
+      "name": "Lourdes Nakamura",
+      "voice": "deadpan",
+      "x": 7.4,
+      "z": 0.6
+    },
+    {
+      "id": "greeter",
+      "role": "greeter",
+      "asset": "tradesman-1707b9",
+      "name": "Marisol Sato",
+      "voice": "deadpan",
+      "x": 2.2,
+      "z": 4.6
+    },
+    {
+      "id": "custodian",
+      "role": "custodian",
+      "asset": "passenger-ac425a",
+      "name": "Philippa Vane",
+      "voice": "gossip",
+      "x": -5.8,
+      "z": -9
+    },
+    {
+      "id": "local-1",
+      "role": "local",
+      "asset": "backpacker-f56207",
+      "name": "Dmitri Dubois",
+      "voice": "deadpan",
+      "x": -9.5,
+      "z": 3.5
+    },
+    {
+      "id": "local-2",
+      "role": "local",
+      "asset": "cafe-customer-ca7e8e",
+      "name": "Bartholomew Lumley",
+      "voice": "pedant",
+      "x": 9,
+      "z": 11.5
+    },
+    {
+      "id": "local-3",
+      "role": "local",
+      "asset": "tradesman-1707b9",
+      "name": "Augustus Quayle",
+      "voice": "worrier",
+      "x": -11,
+      "z": -6
+    }
+  ],
+  "chrome-commons": [
+    {
+      "id": "keeper-kiosk",
+      "role": "keeper",
+      "asset": "lake-angler-1c4740",
+      "name": "Zeb Castellano",
+      "voice": "deadpan",
+      "x": 7.4,
+      "z": 0.6
+    },
+    {
+      "id": "greeter",
+      "role": "greeter",
+      "asset": "hiker-3d1a41",
+      "name": "Gwendolyn Patel",
+      "voice": "worrier",
+      "x": 2.2,
+      "z": 4.6
+    },
+    {
+      "id": "custodian",
+      "role": "custodian",
+      "asset": "backpacker-f56207",
+      "name": "Wallace Tidy",
+      "voice": "gossip",
+      "x": -4.6,
+      "z": -9
+    },
+    {
+      "id": "local-1",
+      "role": "local",
+      "asset": "townswoman-5aa87f",
+      "name": "Delphine Oddie",
+      "voice": "gossip",
+      "x": -9.5,
+      "z": 3.5
+    },
+    {
+      "id": "local-2",
+      "role": "local",
+      "asset": "hiker-3d1a41",
+      "name": "Lourdes Lumley",
+      "voice": "worrier",
+      "x": 9,
+      "z": 11.5
+    },
+    {
+      "id": "local-3",
+      "role": "local",
+      "asset": "villager-40255c",
+      "name": "Desmond Ivanova",
+      "voice": "gossip",
+      "x": -11,
+      "z": -6
+    }
+  ]
+}

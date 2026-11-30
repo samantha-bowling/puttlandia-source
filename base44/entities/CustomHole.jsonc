@@ -1,0 +1,82 @@
+// RETIRED. Nothing in the game reads or writes this any more: players never read each other's records
+// (docs/player-data.md). Kept, closed to everyone but admins, so old rows can be looked at. Do not bring it back.
+{
+  "name": "CustomHole",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "string"
+    },
+    "par": {
+      "type": "number",
+      "default": 3
+    },
+    "theme_id": {
+      "type": "string",
+      "default": "candyland-duchy"
+    },
+    "width": {
+      "type": "number",
+      "default": 7.5
+    },
+    "length": {
+      "type": "number",
+      "default": 18
+    },
+    "obstacles_json": {
+      "type": "string",
+      "description": "JSON array of placed obstacles"
+    },
+    "rating_sum": {
+      "type": "number",
+      "default": 0,
+      "description": "Kept by the author's game, from HoleRating"
+    },
+    "rating_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Kept by the author's game, from HoleRating"
+    },
+    "avg_rating": {
+      "type": "number",
+      "default": 0
+    },
+    "creator_name_parts": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "The author's passport name: [adjective, noun] in src/lib/names.js"
+    }
+  },
+  "required": [
+    "title",
+    "par",
+    "obstacles_json"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

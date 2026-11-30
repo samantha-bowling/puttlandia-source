@@ -1,0 +1,72 @@
+// The owner's small marks on the desk at /surveyor (docs/owners-desk.md): a letter or a hole read, fixed or noted, a
+// citizen candidate and what was decided, a province's temperament overrides, when Polyfork was last asked, the
+// month's message as sent, a place's look approved or needing work (by the fingerprint of its data), and the feedback loop's themes (letters grouped by the owner, by letter id), work orders as copied, and each month's credits as the owner typed them (docs/feedback-loop.md); with Ministry Permits (milestone 6) the ballot's result and next question, a volume's milestones, and companion candidates; with milestone 7 a province's chapter in progress (its rounds and the owner's hero lines, key the terrain's asset id, status draft or done). Admin only, with exactly TerrainCandidate's rules. Players never read it, and it holds no
+// player's words or name. A letter is marked by its id, and a theme lists its letters' ids and where they were
+// written (a screen or a hole's layout): a player chooses those, so they are never copied into a work order, which names
+// letters only by references (eight hex digits).
+{
+  "name": "DeskMark",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": [
+        "letter",
+        "hole",
+        "citizen",
+        "cast",
+        "scan",
+        "sent",
+        "look",
+        "theme",
+        "order",
+        "credits",
+        "ballot",
+        "story",
+        "companion",
+        "chapter",
+        "voice",
+        "homegarden"
+      ],
+      "description": "What is marked"
+    },
+    "key": {
+      "type": "string",
+      "description": "Which one: a letter's id, a layout, a Polyfork asset id, a month, a place, a theme (t-xxxxxxxx), a work order (WO-YYYY-MM-NN), a volume (volume:<id>) or a person's key (a voice: keeper:post, local:<province>:<id>). One row per kind and key"
+    },
+    "status": {
+      "type": "string",
+      "description": "read, fixed or noted (letters and holes); pending, approved or declined (citizens, companions and Home & Garden candidates); approved or needs (looks and voices); a tray, or empty for the desk's own proposal (themes); chosen or drafted (ballots); production (story); draft or done (chapters, done being passed for press); done otherwise"
+    },
+    "data_json": {
+      "type": "string",
+      "description": "What goes with the mark, as JSON: never trusted without cleaning (src/lib/desk.js, readMark)"
+    }
+  },
+  "required": [
+    "kind",
+    "key"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

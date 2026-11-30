@@ -1,0 +1,56 @@
+// RETIRED. Nothing in the game reads or writes this any more (docs/player-data.md). Kept, closed to
+// everyone but admins, so old rows can be looked at in the dashboard. Do not bring it back.
+{
+  "name": "SurpriseEvent",
+  "type": "object",
+  "properties": {
+    "event_key": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "modifier": {
+      "type": "string"
+    },
+    "coin_multiplier": {
+      "type": "number",
+      "default": 2.0
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "event_key",
+    "title",
+    "description",
+    "modifier"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,5391 @@
+{
+  "tall-timbers": {
+    "part": 4,
+    "chapter": {
+      "id": "chapter-tall-timbers",
+      "kind": "chapter",
+      "title": "chdTitle_misunderstanding2",
+      "start": "letter",
+      "giver": "local:tall-timbers:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "tall-timbers"
+      },
+      "cast": {
+        "greeter": "local:tall-timbers:greeter",
+        "custodian": "local:tall-timbers:custodian",
+        "troubled": "local:tall-timbers:local-2",
+        "other": "local:tall-timbers:local-1",
+        "province": "tall-timbers",
+        "custom": "ch4Custom",
+        "oddity": "chdAlm_woodland_oddity2",
+        "pride": "chdAlm_woodland_pride2",
+        "saying": "chdAlm_woodland_saying2"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 4,
+      "page": [
+        {
+          "key": "chdCard_arrive_road_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "tall-timbers"
+          },
+          "docket": "chdCard_arrive_road_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:tall-timbers:greeter"
+          },
+          "to": "local:tall-timbers:greeter",
+          "say": "ch4Line_greeter",
+          "docket": "chdCard_meet_list_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "tall-timbers",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:tall-timbers:custodian",
+              "key": "chdCard_meet_list_2"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_list_3"
+            },
+            {
+              "who": "local:tall-timbers:custodian",
+              "key": "chdCard_meet_list_4"
+            }
+          ],
+          "docket": "chdCard_meet_list_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "tall-timbers",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_fold_0"
+            },
+            {
+              "who": "fold",
+              "key": "chdCard_custom_fold_1"
+            },
+            {
+              "who": "local:tall-timbers:custodian",
+              "key": "chdCard_custom_fold_2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "keep",
+              "key": "chdCard_custom_fold_3",
+              "reply": "chdCard_custom_fold_4"
+            },
+            {
+              "id": "fold",
+              "key": "chdCard_custom_fold_5",
+              "reply": "chdCard_custom_fold_6"
+            }
+          ],
+          "docket": "chdCard_custom_fold_7"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "tall-timbers",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "local:tall-timbers:local-2",
+              "key": "chdCard_trouble_mixup_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_mixup_1"
+            }
+          ],
+          "docket": "chdCard_trouble_mixup_2"
+        },
+        {
+          "id": "hear",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:tall-timbers:local-1"
+          },
+          "to": "local:tall-timbers:local-1",
+          "say": "chdRes_mediate_0",
+          "docket": "chdRes_mediate_1"
+        },
+        {
+          "id": "side",
+          "at": {
+            "district": "tall-timbers",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "local:tall-timbers:local-2",
+              "key": "chdRes_mediate_2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "one",
+              "key": "chdRes_mediate_3",
+              "reply": "chdRes_mediate_4"
+            },
+            {
+              "id": "both",
+              "key": "chdRes_mediate_5",
+              "reply": "chdRes_mediate_6"
+            }
+          ],
+          "docket": "chdRes_mediate_7"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "tall-timbers",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:tall-timbers:local-2",
+              "key": "chdCard_counted_thanks_0"
+            },
+            {
+              "who": "local:tall-timbers:custodian",
+              "key": "chdCard_counted_thanks_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace4",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace4"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_thanks_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:tall-timbers",
+        "page": [
+          {
+            "key": "chdCard_counted_thanks_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-tall-timbers",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:tall-timbers:local-3",
+      "requires": {
+        "done": [
+          "chapter-tall-timbers"
+        ]
+      },
+      "cast": {
+        "champion": "local:tall-timbers:local-3",
+        "since": "1991",
+        "province": "tall-timbers"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "tall-timbers",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_steady_hands0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_steady_hands1"
+            },
+            {
+              "who": "local:tall-timbers:local-3",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-tall-timbers",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:tall-timbers:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "tall-timbers"
+      },
+      "cast": {
+        "delegate": "local:tall-timbers:greeter",
+        "province": "tall-timbers"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:tall-timbers:greeter",
+              "key": "chdWelcome2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:tall-timbers:greeter",
+              "key": "chdWelcome2_mischief"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {
+      "ch4Custom": "The woodpile is judged each autumn for neatness, and the winner keeps the axe handle for a year.",
+      "ch4Line_greeter": "I'll give you the tour. That's the tour. The rest of it is Archibald Novak."
+    }
+  },
+  "cinder-parish": {
+    "part": 1,
+    "chapter": {
+      "id": "chapter-cinder-parish",
+      "kind": "chapter",
+      "title": "chdTitle_stuck0",
+      "start": "letter",
+      "giver": "local:cinder-parish:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "cinder-parish"
+      },
+      "cast": {
+        "greeter": "local:cinder-parish:greeter",
+        "custodian": "local:cinder-parish:custodian",
+        "troubled": "local:cinder-parish:local-1",
+        "other": "local:cinder-parish:local-2",
+        "province": "cinder-parish",
+        "custom": "chdAlm_volcano_custom4",
+        "oddity": "chdAlm_volcano_oddity2",
+        "pride": "chdAlm_volcano_pride1",
+        "saying": "chdAlm_volcano_saying2"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 1,
+      "page": [
+        {
+          "key": "chdCard_arrive_road_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "cinder-parish"
+          },
+          "docket": "chdCard_arrive_road_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:cinder-parish:greeter"
+          },
+          "to": "local:cinder-parish:greeter",
+          "say": "chdCard_meet_list_0",
+          "docket": "chdCard_meet_list_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "cinder-parish",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "local:cinder-parish:custodian",
+              "key": "chdCard_meet_list_2"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_list_3"
+            },
+            {
+              "who": "local:cinder-parish:custodian",
+              "key": "chdCard_meet_list_4"
+            }
+          ],
+          "docket": "chdCard_meet_list_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "cinder-parish",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_join_0"
+            },
+            {
+              "who": "local:cinder-parish:custodian",
+              "key": "chdCard_custom_join_1"
+            }
+          ],
+          "choices": [
+            {
+              "id": "join",
+              "key": "chdCard_custom_join_2",
+              "reply": "chdCard_custom_join_3"
+            },
+            {
+              "id": "coats",
+              "key": "chdCard_custom_join_4",
+              "reply": "chdCard_custom_join_5"
+            }
+          ],
+          "docket": "chdCard_custom_join_6"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "cinder-parish",
+            "spot": "bathhouse"
+          },
+          "scene": [
+            {
+              "who": "local:cinder-parish:local-1",
+              "key": "chdCard_trouble_stuck_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_stuck_1"
+            }
+          ],
+          "docket": "chdCard_trouble_stuck_2"
+        },
+        {
+          "id": "fetch",
+          "when": {
+            "fact": "town.visited",
+            "building": "workshop"
+          },
+          "docket": "chdRes_fix_0"
+        },
+        {
+          "id": "bring",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:cinder-parish:local-1"
+          },
+          "to": "local:cinder-parish:local-1",
+          "say": "chdRes_fix_1",
+          "docket": "chdRes_fix_2"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "cinder-parish",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "local:cinder-parish:local-1",
+              "key": "chdCard_counted_thanks_0"
+            },
+            {
+              "who": "local:cinder-parish:custodian",
+              "key": "chdCard_counted_thanks_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace0",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace0"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_thanks_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:cinder-parish",
+        "page": [
+          {
+            "key": "chdCard_counted_thanks_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-cinder-parish",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:cinder-parish:custodian",
+      "requires": {
+        "done": [
+          "chapter-cinder-parish"
+        ]
+      },
+      "cast": {
+        "champion": "local:cinder-parish:custodian",
+        "since": "1991",
+        "province": "cinder-parish"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "cinder-parish",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_lucky_bounce0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_lucky_bounce1"
+            },
+            {
+              "who": "local:cinder-parish:custodian",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-cinder-parish",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:cinder-parish:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "cinder-parish"
+      },
+      "cast": {
+        "delegate": "local:cinder-parish:greeter",
+        "province": "cinder-parish"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:cinder-parish:greeter",
+              "key": "chdWelcome2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:cinder-parish:greeter",
+              "key": "chdWelcome2_sunny"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {}
+  },
+  "tumbleweed-territory": {
+    "part": 2,
+    "chapter": {
+      "id": "chapter-tumbleweed-territory",
+      "kind": "chapter",
+      "title": "chdTitle_dispute0",
+      "start": "letter",
+      "giver": "local:tumbleweed-territory:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "tumbleweed-territory"
+      },
+      "cast": {
+        "greeter": "local:tumbleweed-territory:greeter",
+        "custodian": "local:tumbleweed-territory:custodian",
+        "troubled": "local:tumbleweed-territory:local-1",
+        "other": "local:tumbleweed-territory:local-2",
+        "province": "tumbleweed-territory",
+        "custom": "chdAlm_desert_custom4",
+        "oddity": "chdAlm_desert_oddity2",
+        "pride": "chdAlm_desert_pride1",
+        "saying": "chdAlm_desert_saying0"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 2,
+      "page": [
+        {
+          "key": "chdCard_arrive_sign_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "tumbleweed-territory"
+          },
+          "docket": "chdCard_arrive_sign_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:tumbleweed-territory:greeter"
+          },
+          "to": "local:tumbleweed-territory:greeter",
+          "say": "chdCard_meet_tea_0",
+          "docket": "chdCard_meet_tea_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "tumbleweed-territory",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "local:tumbleweed-territory:custodian",
+              "key": "chdCard_meet_tea_2"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_tea_3"
+            },
+            {
+              "who": "local:tumbleweed-territory:custodian",
+              "key": "chdCard_meet_tea_4"
+            }
+          ],
+          "docket": "chdCard_meet_tea_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "tumbleweed-territory",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_count_0"
+            },
+            {
+              "who": "local:tumbleweed-territory:custodian",
+              "key": "chdCard_custom_count_1"
+            }
+          ],
+          "choices": [
+            {
+              "id": "tally",
+              "key": "chdCard_custom_count_2",
+              "reply": "chdCard_custom_count_3"
+            },
+            {
+              "id": "cheer",
+              "key": "chdCard_custom_count_4",
+              "reply": "chdCard_custom_count_5"
+            }
+          ],
+          "docket": "chdCard_custom_count_6"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "tumbleweed-territory",
+            "spot": "water-tower"
+          },
+          "scene": [
+            {
+              "who": "local:tumbleweed-territory:local-1",
+              "key": "chdCard_trouble_dispute_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_dispute_1"
+            }
+          ],
+          "docket": "chdCard_trouble_dispute_2"
+        },
+        {
+          "id": "perform",
+          "at": {
+            "district": "tumbleweed-territory",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "local:tumbleweed-territory:local-1",
+              "key": "chdRes_perform_0"
+            }
+          ],
+          "choices": [
+            {
+              "id": "say",
+              "key": "chdRes_perform_1",
+              "reply": "chdRes_perform_2"
+            },
+            {
+              "id": "hum",
+              "key": "chdRes_perform_3",
+              "reply": "chdRes_perform_4"
+            }
+          ],
+          "docket": "chdRes_perform_5"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "tumbleweed-territory",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "local:tumbleweed-territory:greeter",
+              "key": "chdCard_counted_cheer_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_counted_cheer_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace6",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace6"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_cheer_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:tumbleweed-territory",
+        "page": [
+          {
+            "key": "chdCard_counted_cheer_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-tumbleweed-territory",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:tumbleweed-territory:local-2",
+      "requires": {
+        "done": [
+          "chapter-tumbleweed-territory"
+        ]
+      },
+      "cast": {
+        "champion": "local:tumbleweed-territory:local-2",
+        "since": "1985",
+        "province": "tumbleweed-territory"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "tumbleweed-territory",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_late_finish0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_late_finish1"
+            },
+            {
+              "who": "local:tumbleweed-territory:local-2",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-tumbleweed-territory",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:tumbleweed-territory:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "tumbleweed-territory"
+      },
+      "cast": {
+        "delegate": "local:tumbleweed-territory:greeter",
+        "province": "tumbleweed-territory"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:tumbleweed-territory:greeter",
+              "key": "chdWelcome0"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:tumbleweed-territory:greeter",
+              "key": "chdWelcome0_sunny"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {}
+  },
+  "upper-air": {
+    "part": 3,
+    "chapter": {
+      "id": "chapter-upper-air",
+      "kind": "chapter",
+      "title": "chdTitle_lost2",
+      "start": "letter",
+      "giver": "local:upper-air:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "upper-air"
+      },
+      "cast": {
+        "greeter": "local:upper-air:greeter",
+        "custodian": "local:upper-air:custodian",
+        "troubled": "local:upper-air:local-1",
+        "other": "local:upper-air:local-2",
+        "province": "upper-air",
+        "custom": "chdAlm_sky_custom1",
+        "oddity": "chdAlm_sky_oddity0",
+        "pride": "chdAlm_sky_pride0",
+        "saying": "chdAlm_sky_saying1"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 3,
+      "page": [
+        {
+          "key": "chdCard_arrive_late_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "upper-air"
+          },
+          "docket": "chdCard_arrive_late_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:upper-air:greeter"
+          },
+          "to": "local:upper-air:greeter",
+          "say": "chdCard_meet_tour_0",
+          "docket": "chdCard_meet_tour_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "upper-air",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "local:upper-air:custodian",
+              "key": "chdCard_meet_tour_2"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_tour_3"
+            },
+            {
+              "who": "local:upper-air:custodian",
+              "key": "chdCard_meet_tour_4"
+            }
+          ],
+          "docket": "chdCard_meet_tour_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "upper-air",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_ask_0"
+            },
+            {
+              "who": "local:upper-air:custodian",
+              "key": "chdCard_custom_ask_1"
+            }
+          ],
+          "choices": [
+            {
+              "id": "why",
+              "key": "chdCard_custom_ask_2",
+              "reply": "chdCard_custom_ask_3"
+            },
+            {
+              "id": "how",
+              "key": "chdCard_custom_ask_4",
+              "reply": "chdCard_custom_ask_5"
+            }
+          ],
+          "docket": "chdCard_custom_ask_6"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "upper-air",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:upper-air:local-1",
+              "key": "chdCard_trouble_lost_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_lost_1"
+            }
+          ],
+          "docket": "chdCard_trouble_lost_2"
+        },
+        {
+          "id": "carry",
+          "when": {
+            "fact": "pastime.finished",
+            "pastime": [
+              "deliveries",
+              "deliveries-again"
+            ]
+          },
+          "docket": "chdRes_deliver_0"
+        },
+        {
+          "id": "bring",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:upper-air:local-1"
+          },
+          "to": "local:upper-air:local-1",
+          "say": "chdRes_deliver_1",
+          "docket": "chdRes_deliver_2"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "upper-air",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_counted_quiet_0"
+            },
+            {
+              "who": "local:upper-air:custodian",
+              "key": "chdCard_counted_quiet_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace5",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace5"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_quiet_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:upper-air",
+        "page": [
+          {
+            "key": "chdCard_counted_quiet_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-upper-air",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:upper-air:custodian",
+      "requires": {
+        "done": [
+          "chapter-upper-air"
+        ]
+      },
+      "cast": {
+        "champion": "local:upper-air:custodian",
+        "since": "1958",
+        "province": "upper-air"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "upper-air",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_first_try0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_first_try1"
+            },
+            {
+              "who": "local:upper-air:custodian",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-upper-air",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:upper-air:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "upper-air"
+      },
+      "cast": {
+        "delegate": "local:upper-air:greeter",
+        "province": "upper-air"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:upper-air:greeter",
+              "key": "chdWelcome2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:upper-air:greeter",
+              "key": "chdWelcome2_shy"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {}
+  },
+  "chrome-commons": {
+    "part": 5,
+    "chapter": {
+      "id": "chapter-chrome-commons",
+      "kind": "chapter",
+      "title": "chdTitle_stuck1",
+      "start": "letter",
+      "giver": "local:chrome-commons:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "chrome-commons"
+      },
+      "cast": {
+        "greeter": "local:chrome-commons:greeter",
+        "custodian": "local:chrome-commons:custodian",
+        "troubled": "local:chrome-commons:local-1",
+        "other": "local:chrome-commons:local-2",
+        "province": "chrome-commons",
+        "custom": "chdAlm_city_custom0",
+        "oddity": "chdAlm_city_oddity2",
+        "pride": "chdAlm_city_pride2",
+        "saying": "chdAlm_city_saying2"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 5,
+      "page": [
+        {
+          "key": "chdCard_arrive_sign_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "chrome-commons"
+          },
+          "docket": "chdCard_arrive_sign_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:chrome-commons:greeter"
+          },
+          "to": "local:chrome-commons:greeter",
+          "say": "chdCard_meet_tea_0",
+          "docket": "chdCard_meet_tea_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "chrome-commons",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:chrome-commons:custodian",
+              "key": "chdCard_meet_tea_2"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_tea_3"
+            },
+            {
+              "who": "local:chrome-commons:custodian",
+              "key": "chdCard_meet_tea_4"
+            }
+          ],
+          "docket": "chdCard_meet_tea_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "chrome-commons",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_count_0"
+            },
+            {
+              "who": "local:chrome-commons:custodian",
+              "key": "chdCard_custom_count_1"
+            }
+          ],
+          "choices": [
+            {
+              "id": "tally",
+              "key": "chdCard_custom_count_2",
+              "reply": "chdCard_custom_count_3"
+            },
+            {
+              "id": "cheer",
+              "key": "chdCard_custom_count_4",
+              "reply": "chdCard_custom_count_5"
+            }
+          ],
+          "docket": "chdCard_custom_count_6"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "chrome-commons",
+            "spot": "vertical-farm"
+          },
+          "scene": [
+            {
+              "who": "local:chrome-commons:local-1",
+              "key": "chdCard_trouble_stuck_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_stuck_1"
+            }
+          ],
+          "docket": "chdCard_trouble_stuck_2"
+        },
+        {
+          "id": "fetch",
+          "when": {
+            "fact": "town.visited",
+            "building": "workshop"
+          },
+          "docket": "chdRes_fix_0"
+        },
+        {
+          "id": "bring",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:chrome-commons:local-1"
+          },
+          "to": "local:chrome-commons:local-1",
+          "say": "chdRes_fix_1",
+          "docket": "chdRes_fix_2"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "chrome-commons",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:chrome-commons:greeter",
+              "key": "chdCard_counted_cheer_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_counted_cheer_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace6",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace6"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_cheer_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:chrome-commons",
+        "page": [
+          {
+            "key": "chdCard_counted_cheer_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-chrome-commons",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:chrome-commons:local-3",
+      "requires": {
+        "done": [
+          "chapter-chrome-commons"
+        ]
+      },
+      "cast": {
+        "champion": "local:chrome-commons:local-3",
+        "since": "1971",
+        "province": "chrome-commons"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "chrome-commons",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_rain_or_shine0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_rain_or_shine1"
+            },
+            {
+              "who": "local:chrome-commons:local-3",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-chrome-commons",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:chrome-commons:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "chrome-commons"
+      },
+      "cast": {
+        "delegate": "local:chrome-commons:greeter",
+        "province": "chrome-commons"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:chrome-commons:greeter",
+              "key": "chdWelcome1"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:chrome-commons:greeter",
+              "key": "chdWelcome1_sunny"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {}
+  },
+  "grand-bleachers": {
+    "part": 6,
+    "chapter": {
+      "id": "chapter-grand-bleachers",
+      "kind": "chapter",
+      "title": "chdTitle_dispute2",
+      "start": "letter",
+      "giver": "local:grand-bleachers:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "grand-bleachers"
+      },
+      "cast": {
+        "greeter": "local:grand-bleachers:greeter",
+        "custodian": "local:grand-bleachers:custodian",
+        "troubled": "local:grand-bleachers:local-1",
+        "other": "local:grand-bleachers:local-2",
+        "province": "grand-bleachers",
+        "custom": "chdAlm_sport_custom2",
+        "oddity": "chdAlm_sport_oddity0",
+        "pride": "chdAlm_sport_pride0",
+        "saying": "chdAlm_sport_saying1"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 6,
+      "page": [
+        {
+          "key": "chdCard_arrive_late_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "grand-bleachers"
+          },
+          "docket": "chdCard_arrive_late_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:grand-bleachers:greeter"
+          },
+          "to": "local:grand-bleachers:greeter",
+          "say": "chdCard_meet_tour_0",
+          "docket": "chdCard_meet_tour_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "grand-bleachers",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:grand-bleachers:custodian",
+              "key": "chdCard_meet_tour_2"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_tour_3"
+            },
+            {
+              "who": "local:grand-bleachers:custodian",
+              "key": "chdCard_meet_tour_4"
+            }
+          ],
+          "docket": "chdCard_meet_tour_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "grand-bleachers",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_ask_0"
+            },
+            {
+              "who": "local:grand-bleachers:custodian",
+              "key": "chdCard_custom_ask_1"
+            }
+          ],
+          "choices": [
+            {
+              "id": "why",
+              "key": "chdCard_custom_ask_2",
+              "reply": "chdCard_custom_ask_3"
+            },
+            {
+              "id": "how",
+              "key": "chdCard_custom_ask_4",
+              "reply": "chdCard_custom_ask_5"
+            }
+          ],
+          "docket": "chdCard_custom_ask_6"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "grand-bleachers",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:grand-bleachers:local-1",
+              "key": "chdCard_trouble_dispute_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_dispute_1"
+            }
+          ],
+          "docket": "chdCard_trouble_dispute_2"
+        },
+        {
+          "id": "hear",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:grand-bleachers:local-2"
+          },
+          "to": "local:grand-bleachers:local-2",
+          "say": "chdRes_mediate_0",
+          "docket": "chdRes_mediate_1"
+        },
+        {
+          "id": "side",
+          "at": {
+            "district": "grand-bleachers",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:grand-bleachers:local-1",
+              "key": "chdRes_mediate_2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "one",
+              "key": "chdRes_mediate_3",
+              "reply": "chdRes_mediate_4"
+            },
+            {
+              "id": "both",
+              "key": "chdRes_mediate_5",
+              "reply": "chdRes_mediate_6"
+            }
+          ],
+          "docket": "chdRes_mediate_7"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "grand-bleachers",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_counted_quiet_0"
+            },
+            {
+              "who": "local:grand-bleachers:custodian",
+              "key": "chdCard_counted_quiet_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace0",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace0"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_quiet_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:grand-bleachers",
+        "page": [
+          {
+            "key": "chdCard_counted_quiet_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-grand-bleachers",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:grand-bleachers:custodian",
+      "requires": {
+        "done": [
+          "chapter-grand-bleachers"
+        ]
+      },
+      "cast": {
+        "champion": "local:grand-bleachers:custodian",
+        "since": "1996",
+        "province": "grand-bleachers"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "grand-bleachers",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_steady_hands0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_steady_hands1"
+            },
+            {
+              "who": "local:grand-bleachers:custodian",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-grand-bleachers",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:grand-bleachers:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "grand-bleachers"
+      },
+      "cast": {
+        "delegate": "local:grand-bleachers:greeter",
+        "province": "grand-bleachers"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:grand-bleachers:greeter",
+              "key": "chdWelcome2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:grand-bleachers:greeter",
+              "key": "chdWelcome2_sunny"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {}
+  },
+  "far-shore": {
+    "part": 7,
+    "chapter": {
+      "id": "chapter-far-shore",
+      "kind": "chapter",
+      "title": "chdTitle_lost2",
+      "start": "letter",
+      "giver": "local:far-shore:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "far-shore"
+      },
+      "cast": {
+        "greeter": "local:far-shore:greeter",
+        "custodian": "local:far-shore:custodian",
+        "troubled": "local:far-shore:local-1",
+        "other": "local:far-shore:local-2",
+        "province": "far-shore",
+        "custom": "chdAlm_seaside_custom2",
+        "oddity": "chdAlm_seaside_oddity0",
+        "pride": "chdAlm_seaside_pride2",
+        "saying": "chdAlm_seaside_saying1"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 7,
+      "page": [
+        {
+          "key": "chdCard_arrive_road_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "far-shore"
+          },
+          "docket": "chdCard_arrive_road_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:far-shore:greeter"
+          },
+          "to": "local:far-shore:greeter",
+          "say": "chdCard_meet_list_0",
+          "docket": "chdCard_meet_list_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "far-shore",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "local:far-shore:custodian",
+              "key": "chdCard_meet_list_2"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_list_3"
+            },
+            {
+              "who": "local:far-shore:custodian",
+              "key": "chdCard_meet_list_4"
+            }
+          ],
+          "docket": "chdCard_meet_list_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "far-shore",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_join_0"
+            },
+            {
+              "who": "local:far-shore:custodian",
+              "key": "chdCard_custom_join_1"
+            }
+          ],
+          "choices": [
+            {
+              "id": "join",
+              "key": "chdCard_custom_join_2",
+              "reply": "chdCard_custom_join_3"
+            },
+            {
+              "id": "coats",
+              "key": "chdCard_custom_join_4",
+              "reply": "chdCard_custom_join_5"
+            }
+          ],
+          "docket": "chdCard_custom_join_6"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "far-shore",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:far-shore:local-1",
+              "key": "chdCard_trouble_lost_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_lost_1"
+            }
+          ],
+          "docket": "chdCard_trouble_lost_2"
+        },
+        {
+          "id": "carry",
+          "when": {
+            "fact": "pastime.finished",
+            "pastime": [
+              "deliveries",
+              "deliveries-again"
+            ]
+          },
+          "docket": "chdRes_deliver_0"
+        },
+        {
+          "id": "bring",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:far-shore:local-1"
+          },
+          "to": "local:far-shore:local-1",
+          "say": "chdRes_deliver_1",
+          "docket": "chdRes_deliver_2"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "far-shore",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "local:far-shore:local-1",
+              "key": "chdCard_counted_thanks_0"
+            },
+            {
+              "who": "local:far-shore:custodian",
+              "key": "chdCard_counted_thanks_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace0",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace0"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_thanks_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:far-shore",
+        "page": [
+          {
+            "key": "chdCard_counted_thanks_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-far-shore",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:far-shore:local-3",
+      "requires": {
+        "done": [
+          "chapter-far-shore"
+        ]
+      },
+      "cast": {
+        "champion": "local:far-shore:local-3",
+        "since": "1986",
+        "province": "far-shore"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "far-shore",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_rain_or_shine0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_rain_or_shine1"
+            },
+            {
+              "who": "local:far-shore:local-3",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-far-shore",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:far-shore:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "far-shore"
+      },
+      "cast": {
+        "delegate": "local:far-shore:greeter",
+        "province": "far-shore"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:far-shore:greeter",
+              "key": "chdWelcome0"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:far-shore:greeter",
+              "key": "chdWelcome0_mischief"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {}
+  },
+  "blossom-prefecture": {
+    "part": 8,
+    "chapter": {
+      "id": "chapter-blossom-prefecture",
+      "kind": "chapter",
+      "title": "chdTitle_short0",
+      "start": "letter",
+      "giver": "local:blossom-prefecture:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "blossom-prefecture"
+      },
+      "cast": {
+        "greeter": "local:blossom-prefecture:greeter",
+        "custodian": "local:blossom-prefecture:custodian",
+        "troubled": "local:blossom-prefecture:local-1",
+        "other": "local:blossom-prefecture:local-2",
+        "province": "blossom-prefecture",
+        "custom": "chdAlm_garden_custom0",
+        "oddity": "chdAlm_garden_oddity2",
+        "pride": "chdAlm_garden_pride2",
+        "saying": "chdAlm_garden_saying1"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 8,
+      "page": [
+        {
+          "key": "chdCard_arrive_sign_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "blossom-prefecture"
+          },
+          "docket": "chdCard_arrive_sign_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:blossom-prefecture:greeter"
+          },
+          "to": "local:blossom-prefecture:greeter",
+          "say": "chdCard_meet_tea_0",
+          "docket": "chdCard_meet_tea_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "blossom-prefecture",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:blossom-prefecture:custodian",
+              "key": "chdCard_meet_tea_2"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_tea_3"
+            },
+            {
+              "who": "local:blossom-prefecture:custodian",
+              "key": "chdCard_meet_tea_4"
+            }
+          ],
+          "docket": "chdCard_meet_tea_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "blossom-prefecture",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_fold_0"
+            },
+            {
+              "who": "fold",
+              "key": "chdCard_custom_fold_1"
+            },
+            {
+              "who": "local:blossom-prefecture:custodian",
+              "key": "chdCard_custom_fold_2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "keep",
+              "key": "chdCard_custom_fold_3",
+              "reply": "chdCard_custom_fold_4"
+            },
+            {
+              "id": "fold",
+              "key": "chdCard_custom_fold_5",
+              "reply": "chdCard_custom_fold_6"
+            }
+          ],
+          "docket": "chdCard_custom_fold_7"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "blossom-prefecture",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:blossom-prefecture:local-1",
+              "key": "chdCard_trouble_short_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_short_1"
+            }
+          ],
+          "docket": "chdCard_trouble_short_2"
+        },
+        {
+          "id": "ask",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:blossom-prefecture:local-2"
+          },
+          "to": "local:blossom-prefecture:local-2",
+          "say": "chdRes_find_0",
+          "docket": "chdRes_find_1"
+        },
+        {
+          "id": "find",
+          "at": {
+            "district": "blossom-prefecture",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdRes_find_2"
+            },
+            {
+              "who": "local:blossom-prefecture:local-1",
+              "key": "chdRes_find_3"
+            }
+          ],
+          "docket": "chdRes_find_4"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "blossom-prefecture",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:blossom-prefecture:greeter",
+              "key": "chdCard_counted_cheer_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_counted_cheer_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace7",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace7"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_cheer_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:blossom-prefecture",
+        "page": [
+          {
+            "key": "chdCard_counted_cheer_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-blossom-prefecture",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:blossom-prefecture:local-3",
+      "requires": {
+        "done": [
+          "chapter-blossom-prefecture"
+        ]
+      },
+      "cast": {
+        "champion": "local:blossom-prefecture:local-3",
+        "since": "1960",
+        "province": "blossom-prefecture"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "blossom-prefecture",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_steady_hands0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_steady_hands1"
+            },
+            {
+              "who": "local:blossom-prefecture:local-3",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-blossom-prefecture",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:blossom-prefecture:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "blossom-prefecture"
+      },
+      "cast": {
+        "delegate": "local:blossom-prefecture:greeter",
+        "province": "blossom-prefecture"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:blossom-prefecture:greeter",
+              "key": "chdWelcome0"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:blossom-prefecture:greeter",
+              "key": "chdWelcome0_prickly"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {}
+  },
+  "marshmallow-lakes": {
+    "part": 9,
+    "chapter": {
+      "id": "chapter-marshmallow-lakes",
+      "kind": "chapter",
+      "title": "chdTitle_stuck2",
+      "start": "letter",
+      "giver": "local:marshmallow-lakes:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "marshmallow-lakes"
+      },
+      "cast": {
+        "greeter": "local:marshmallow-lakes:greeter",
+        "custodian": "local:marshmallow-lakes:custodian",
+        "troubled": "local:marshmallow-lakes:local-1",
+        "other": "local:marshmallow-lakes:local-2",
+        "province": "marshmallow-lakes",
+        "custom": "chdAlm_woodland_custom0",
+        "oddity": "chdAlm_woodland_oddity2",
+        "pride": "chdAlm_woodland_pride1",
+        "saying": "chdAlm_woodland_saying0"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 9,
+      "page": [
+        {
+          "key": "chdCard_arrive_late_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "marshmallow-lakes"
+          },
+          "docket": "chdCard_arrive_late_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:marshmallow-lakes:greeter"
+          },
+          "to": "local:marshmallow-lakes:greeter",
+          "say": "chdCard_meet_tour_0",
+          "docket": "chdCard_meet_tour_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "marshmallow-lakes",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "local:marshmallow-lakes:custodian",
+              "key": "chdCard_meet_tour_2"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_tour_3"
+            },
+            {
+              "who": "local:marshmallow-lakes:custodian",
+              "key": "chdCard_meet_tour_4"
+            }
+          ],
+          "docket": "chdCard_meet_tour_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "marshmallow-lakes",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_count_0"
+            },
+            {
+              "who": "local:marshmallow-lakes:custodian",
+              "key": "chdCard_custom_count_1"
+            }
+          ],
+          "choices": [
+            {
+              "id": "tally",
+              "key": "chdCard_custom_count_2",
+              "reply": "chdCard_custom_count_3"
+            },
+            {
+              "id": "cheer",
+              "key": "chdCard_custom_count_4",
+              "reply": "chdCard_custom_count_5"
+            }
+          ],
+          "docket": "chdCard_custom_count_6"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "marshmallow-lakes",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:marshmallow-lakes:local-1",
+              "key": "chdCard_trouble_stuck_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_stuck_1"
+            }
+          ],
+          "docket": "chdCard_trouble_stuck_2"
+        },
+        {
+          "id": "fetch",
+          "when": {
+            "fact": "town.visited",
+            "building": "workshop"
+          },
+          "docket": "chdRes_fix_0"
+        },
+        {
+          "id": "bring",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:marshmallow-lakes:local-1"
+          },
+          "to": "local:marshmallow-lakes:local-1",
+          "say": "chdRes_fix_1",
+          "docket": "chdRes_fix_2"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "marshmallow-lakes",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_counted_quiet_0"
+            },
+            {
+              "who": "local:marshmallow-lakes:custodian",
+              "key": "chdCard_counted_quiet_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace2",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace2"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_quiet_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:marshmallow-lakes",
+        "page": [
+          {
+            "key": "chdCard_counted_quiet_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-marshmallow-lakes",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:marshmallow-lakes:local-2",
+      "requires": {
+        "done": [
+          "chapter-marshmallow-lakes"
+        ]
+      },
+      "cast": {
+        "champion": "local:marshmallow-lakes:local-2",
+        "since": "1970",
+        "province": "marshmallow-lakes"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "marshmallow-lakes",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_lucky_bounce0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_lucky_bounce1"
+            },
+            {
+              "who": "local:marshmallow-lakes:local-2",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-marshmallow-lakes",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:marshmallow-lakes:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "marshmallow-lakes"
+      },
+      "cast": {
+        "delegate": "local:marshmallow-lakes:greeter",
+        "province": "marshmallow-lakes"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:marshmallow-lakes:greeter",
+              "key": "chdWelcome1"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:marshmallow-lakes:greeter",
+              "key": "chdWelcome1_prickly"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {}
+  },
+  "soggy-bottom": {
+    "part": 10,
+    "chapter": {
+      "id": "chapter-soggy-bottom",
+      "kind": "chapter",
+      "title": "chdTitle_misunderstanding0",
+      "start": "letter",
+      "giver": "local:soggy-bottom:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "soggy-bottom"
+      },
+      "cast": {
+        "greeter": "local:soggy-bottom:greeter",
+        "custodian": "local:soggy-bottom:custodian",
+        "troubled": "local:soggy-bottom:local-3",
+        "other": "local:soggy-bottom:local-1",
+        "province": "soggy-bottom",
+        "custom": "chdAlm_seaside_custom1",
+        "oddity": "chdAlm_seaside_oddity0",
+        "pride": "chdAlm_seaside_pride1",
+        "saying": "chdAlm_seaside_saying1"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 10,
+      "page": [
+        {
+          "key": "chdCard_arrive_road_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "soggy-bottom"
+          },
+          "docket": "chdCard_arrive_road_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:soggy-bottom:greeter"
+          },
+          "to": "local:soggy-bottom:greeter",
+          "say": "chdCard_meet_list_0",
+          "docket": "chdCard_meet_list_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "soggy-bottom",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:soggy-bottom:custodian",
+              "key": "chdCard_meet_list_2"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_list_3"
+            },
+            {
+              "who": "local:soggy-bottom:custodian",
+              "key": "chdCard_meet_list_4"
+            }
+          ],
+          "docket": "chdCard_meet_list_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "soggy-bottom",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_ask_0"
+            },
+            {
+              "who": "local:soggy-bottom:custodian",
+              "key": "chdCard_custom_ask_1"
+            }
+          ],
+          "choices": [
+            {
+              "id": "why",
+              "key": "chdCard_custom_ask_2",
+              "reply": "chdCard_custom_ask_3"
+            },
+            {
+              "id": "how",
+              "key": "chdCard_custom_ask_4",
+              "reply": "chdCard_custom_ask_5"
+            }
+          ],
+          "docket": "chdCard_custom_ask_6"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "soggy-bottom",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:soggy-bottom:local-3",
+              "key": "chdCard_trouble_mixup_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_mixup_1"
+            }
+          ],
+          "docket": "chdCard_trouble_mixup_2"
+        },
+        {
+          "id": "hear",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:soggy-bottom:local-1"
+          },
+          "to": "local:soggy-bottom:local-1",
+          "say": "chdRes_mediate_0",
+          "docket": "chdRes_mediate_1"
+        },
+        {
+          "id": "side",
+          "at": {
+            "district": "soggy-bottom",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:soggy-bottom:local-3",
+              "key": "chdRes_mediate_2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "one",
+              "key": "chdRes_mediate_3",
+              "reply": "chdRes_mediate_4"
+            },
+            {
+              "id": "both",
+              "key": "chdRes_mediate_5",
+              "reply": "chdRes_mediate_6"
+            }
+          ],
+          "docket": "chdRes_mediate_7"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "soggy-bottom",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:soggy-bottom:local-3",
+              "key": "chdCard_counted_thanks_0"
+            },
+            {
+              "who": "local:soggy-bottom:custodian",
+              "key": "chdCard_counted_thanks_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace10",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace10"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_thanks_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:soggy-bottom",
+        "page": [
+          {
+            "key": "chdCard_counted_thanks_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-soggy-bottom",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:soggy-bottom:custodian",
+      "requires": {
+        "done": [
+          "chapter-soggy-bottom"
+        ]
+      },
+      "cast": {
+        "champion": "local:soggy-bottom:custodian",
+        "since": "1970",
+        "province": "soggy-bottom"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "soggy-bottom",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_late_finish0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_late_finish1"
+            },
+            {
+              "who": "local:soggy-bottom:custodian",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-soggy-bottom",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:soggy-bottom:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "soggy-bottom"
+      },
+      "cast": {
+        "delegate": "local:soggy-bottom:greeter",
+        "province": "soggy-bottom"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:soggy-bottom:greeter",
+              "key": "chdWelcome2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:soggy-bottom:greeter",
+              "key": "chdWelcome2_prickly"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {}
+  },
+  "midnight-shire": {
+    "part": 11,
+    "chapter": {
+      "id": "chapter-midnight-shire",
+      "kind": "chapter",
+      "title": "chdTitle_dispute1",
+      "start": "letter",
+      "giver": "local:midnight-shire:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "midnight-shire"
+      },
+      "cast": {
+        "greeter": "local:midnight-shire:greeter",
+        "custodian": "local:midnight-shire:custodian",
+        "troubled": "local:midnight-shire:local-1",
+        "other": "local:midnight-shire:local-2",
+        "province": "midnight-shire",
+        "custom": "chdAlm_night_custom5",
+        "oddity": "chdAlm_night_oddity2",
+        "pride": "chdAlm_night_pride0",
+        "saying": "chdAlm_night_saying1"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 11,
+      "page": [
+        {
+          "key": "chdCard_arrive_sign_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "midnight-shire"
+          },
+          "docket": "chdCard_arrive_sign_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:midnight-shire:greeter"
+          },
+          "to": "local:midnight-shire:greeter",
+          "say": "chdCard_meet_tea_0",
+          "docket": "chdCard_meet_tea_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "midnight-shire",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:midnight-shire:custodian",
+              "key": "chdCard_meet_tea_2"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_tea_3"
+            },
+            {
+              "who": "local:midnight-shire:custodian",
+              "key": "chdCard_meet_tea_4"
+            }
+          ],
+          "docket": "chdCard_meet_tea_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "midnight-shire",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_fold_0"
+            },
+            {
+              "who": "fold",
+              "key": "chdCard_custom_fold_1"
+            },
+            {
+              "who": "local:midnight-shire:custodian",
+              "key": "chdCard_custom_fold_2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "keep",
+              "key": "chdCard_custom_fold_3",
+              "reply": "chdCard_custom_fold_4"
+            },
+            {
+              "id": "fold",
+              "key": "chdCard_custom_fold_5",
+              "reply": "chdCard_custom_fold_6"
+            }
+          ],
+          "docket": "chdCard_custom_fold_7"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "midnight-shire",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:midnight-shire:local-1",
+              "key": "chdCard_trouble_dispute_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_dispute_1"
+            }
+          ],
+          "docket": "chdCard_trouble_dispute_2"
+        },
+        {
+          "id": "perform",
+          "at": {
+            "district": "midnight-shire",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:midnight-shire:local-1",
+              "key": "chdRes_perform_0"
+            }
+          ],
+          "choices": [
+            {
+              "id": "say",
+              "key": "chdRes_perform_1",
+              "reply": "chdRes_perform_2"
+            },
+            {
+              "id": "hum",
+              "key": "chdRes_perform_3",
+              "reply": "chdRes_perform_4"
+            }
+          ],
+          "docket": "chdRes_perform_5"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "midnight-shire",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:midnight-shire:greeter",
+              "key": "chdCard_counted_cheer_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_counted_cheer_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace10",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace10"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_cheer_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:midnight-shire",
+        "page": [
+          {
+            "key": "chdCard_counted_cheer_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-midnight-shire",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:midnight-shire:custodian",
+      "requires": {
+        "done": [
+          "chapter-midnight-shire"
+        ]
+      },
+      "cast": {
+        "champion": "local:midnight-shire:custodian",
+        "since": "1999",
+        "province": "midnight-shire"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "midnight-shire",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_rain_or_shine0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_rain_or_shine1"
+            },
+            {
+              "who": "local:midnight-shire:custodian",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-midnight-shire",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:midnight-shire:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "midnight-shire"
+      },
+      "cast": {
+        "delegate": "local:midnight-shire:greeter",
+        "province": "midnight-shire"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:midnight-shire:greeter",
+              "key": "chdWelcome2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:midnight-shire:greeter",
+              "key": "chdWelcome2_mischief"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {}
+  },
+  "x-airport-terrain-0871f3": {
+    "part": 12,
+    "chapter": {
+      "id": "chapter-x-airport-terrain-0871f3",
+      "kind": "chapter",
+      "title": "chdTitle_lost0",
+      "start": "letter",
+      "giver": "local:x-airport-terrain-0871f3:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "x-airport-terrain-0871f3"
+      },
+      "cast": {
+        "greeter": "local:x-airport-terrain-0871f3:greeter",
+        "custodian": "local:x-airport-terrain-0871f3:custodian",
+        "troubled": "local:x-airport-terrain-0871f3:local-2",
+        "other": "local:x-airport-terrain-0871f3:local-1",
+        "province": "x-airport-terrain-0871f3",
+        "custom": "ch12Custom",
+        "oddity": "chdAlm_sky_oddity2",
+        "pride": "chdAlm_sky_pride1",
+        "saying": "chdAlm_sky_saying0"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 12,
+      "page": [
+        {
+          "key": "chdCard_arrive_late_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "x-airport-terrain-0871f3"
+          },
+          "docket": "chdCard_arrive_late_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:x-airport-terrain-0871f3:greeter"
+          },
+          "to": "local:x-airport-terrain-0871f3:greeter",
+          "say": "ch12Line_greeter",
+          "docket": "chdCard_meet_tour_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "x-airport-terrain-0871f3",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "local:x-airport-terrain-0871f3:custodian",
+              "key": "ch12Line_custodian"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_tour_3"
+            },
+            {
+              "who": "local:x-airport-terrain-0871f3:custodian",
+              "key": "chdCard_meet_tour_4"
+            }
+          ],
+          "docket": "chdCard_meet_tour_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "x-airport-terrain-0871f3",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_count_0"
+            },
+            {
+              "who": "local:x-airport-terrain-0871f3:custodian",
+              "key": "chdCard_custom_count_1"
+            }
+          ],
+          "choices": [
+            {
+              "id": "tally",
+              "key": "chdCard_custom_count_2",
+              "reply": "chdCard_custom_count_3"
+            },
+            {
+              "id": "cheer",
+              "key": "chdCard_custom_count_4",
+              "reply": "chdCard_custom_count_5"
+            }
+          ],
+          "docket": "chdCard_custom_count_6"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "x-airport-terrain-0871f3",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:x-airport-terrain-0871f3:local-2",
+              "key": "ch12Line_troubled"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_lost_1"
+            }
+          ],
+          "docket": "chdCard_trouble_lost_2"
+        },
+        {
+          "id": "ask",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:x-airport-terrain-0871f3:local-1"
+          },
+          "to": "local:x-airport-terrain-0871f3:local-1",
+          "say": "ch12Line_other",
+          "docket": "chdRes_find_1"
+        },
+        {
+          "id": "find",
+          "at": {
+            "district": "x-airport-terrain-0871f3",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdRes_find_2"
+            },
+            {
+              "who": "local:x-airport-terrain-0871f3:local-2",
+              "key": "chdRes_find_3"
+            }
+          ],
+          "docket": "chdRes_find_4"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "x-airport-terrain-0871f3",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_counted_quiet_0"
+            },
+            {
+              "who": "local:x-airport-terrain-0871f3:custodian",
+              "key": "chdCard_counted_quiet_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace2",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace2"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_quiet_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:x-airport-terrain-0871f3",
+        "page": [
+          {
+            "key": "chdCard_counted_quiet_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-x-airport-terrain-0871f3",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:x-airport-terrain-0871f3:local-3",
+      "requires": {
+        "done": [
+          "chapter-x-airport-terrain-0871f3"
+        ]
+      },
+      "cast": {
+        "champion": "local:x-airport-terrain-0871f3:local-3",
+        "since": "1976",
+        "province": "x-airport-terrain-0871f3"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "x-airport-terrain-0871f3",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_first_try0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_first_try1"
+            },
+            {
+              "who": "local:x-airport-terrain-0871f3:local-3",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-x-airport-terrain-0871f3",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:x-airport-terrain-0871f3:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "x-airport-terrain-0871f3"
+      },
+      "cast": {
+        "delegate": "local:x-airport-terrain-0871f3:greeter",
+        "province": "x-airport-terrain-0871f3"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:x-airport-terrain-0871f3:greeter",
+              "key": "chdWelcome0"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:x-airport-terrain-0871f3:greeter",
+              "key": "chdWelcome0_mischief"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {
+      "ch12Custom": "Every bag that comes round the carousel gets a round of applause, whoever it belongs to.",
+      "ch12Line_greeter": "Bit more, bit more, and stop. Lovely parking. The rest of it is Lupe Varley, by the carousel.",
+      "ch12Line_custodian": "We have a saying here. Every bag comes round eventually.",
+      "ch12Line_troubled": "My boarding pass was here this morning. I've had it for years, still deciding where to go. Now it isn't.",
+      "ch12Line_other": "Exits are here, here and behind you. I saw it go past the Departures Board. On its own. Don't ask."
+    }
+  },
+  "x-chronos-hearth-terrain-764465": {
+    "part": 13,
+    "chapter": {
+      "id": "chapter-x-chronos-hearth-terrain-764465",
+      "kind": "chapter",
+      "title": "chdTitle_stuck2",
+      "start": "letter",
+      "giver": "local:x-chronos-hearth-terrain-764465:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "x-chronos-hearth-terrain-764465"
+      },
+      "cast": {
+        "greeter": "local:x-chronos-hearth-terrain-764465:greeter",
+        "custodian": "local:x-chronos-hearth-terrain-764465:custodian",
+        "troubled": "local:x-chronos-hearth-terrain-764465:local-2",
+        "other": "local:x-chronos-hearth-terrain-764465:local-1",
+        "province": "x-chronos-hearth-terrain-764465",
+        "custom": "ch13Custom",
+        "oddity": "chdAlm_general_oddity1",
+        "pride": "chdAlm_general_pride0",
+        "saying": "chdAlm_general_saying0"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 13,
+      "page": [
+        {
+          "key": "chdCard_arrive_road_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "x-chronos-hearth-terrain-764465"
+          },
+          "docket": "chdCard_arrive_road_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:x-chronos-hearth-terrain-764465:greeter"
+          },
+          "to": "local:x-chronos-hearth-terrain-764465:greeter",
+          "say": "ch13Line_greeter",
+          "docket": "chdCard_meet_list_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "x-chronos-hearth-terrain-764465",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "local:x-chronos-hearth-terrain-764465:custodian",
+              "key": "ch13Line_custodian"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_list_3"
+            },
+            {
+              "who": "local:x-chronos-hearth-terrain-764465:custodian",
+              "key": "chdCard_meet_list_4"
+            }
+          ],
+          "docket": "chdCard_meet_list_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "x-chronos-hearth-terrain-764465",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_ask_0"
+            },
+            {
+              "who": "local:x-chronos-hearth-terrain-764465:custodian",
+              "key": "chdCard_custom_ask_1"
+            }
+          ],
+          "choices": [
+            {
+              "id": "why",
+              "key": "chdCard_custom_ask_2",
+              "reply": "chdCard_custom_ask_3"
+            },
+            {
+              "id": "how",
+              "key": "chdCard_custom_ask_4",
+              "reply": "chdCard_custom_ask_5"
+            }
+          ],
+          "docket": "chdCard_custom_ask_6"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "x-chronos-hearth-terrain-764465",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:x-chronos-hearth-terrain-764465:local-2",
+              "key": "ch13Line_troubled"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_stuck_1"
+            }
+          ],
+          "docket": "chdCard_trouble_stuck_2"
+        },
+        {
+          "id": "fetch",
+          "when": {
+            "fact": "town.visited",
+            "building": "workshop"
+          },
+          "docket": "chdRes_fix_0"
+        },
+        {
+          "id": "bring",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:x-chronos-hearth-terrain-764465:local-2"
+          },
+          "to": "local:x-chronos-hearth-terrain-764465:local-2",
+          "say": "chdRes_fix_1",
+          "docket": "chdRes_fix_2"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "x-chronos-hearth-terrain-764465",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "local:x-chronos-hearth-terrain-764465:local-2",
+              "key": "chdCard_counted_thanks_0"
+            },
+            {
+              "who": "local:x-chronos-hearth-terrain-764465:custodian",
+              "key": "chdCard_counted_thanks_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace7",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace7"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_thanks_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:x-chronos-hearth-terrain-764465",
+        "page": [
+          {
+            "key": "chdCard_counted_thanks_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-x-chronos-hearth-terrain-764465",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:x-chronos-hearth-terrain-764465:custodian",
+      "requires": {
+        "done": [
+          "chapter-x-chronos-hearth-terrain-764465"
+        ]
+      },
+      "cast": {
+        "champion": "local:x-chronos-hearth-terrain-764465:custodian",
+        "since": "1990",
+        "province": "x-chronos-hearth-terrain-764465"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "x-chronos-hearth-terrain-764465",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_rain_or_shine0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_rain_or_shine1"
+            },
+            {
+              "who": "local:x-chronos-hearth-terrain-764465:custodian",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-x-chronos-hearth-terrain-764465",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:x-chronos-hearth-terrain-764465:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "x-chronos-hearth-terrain-764465"
+      },
+      "cast": {
+        "delegate": "local:x-chronos-hearth-terrain-764465:greeter",
+        "province": "x-chronos-hearth-terrain-764465"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:x-chronos-hearth-terrain-764465:greeter",
+              "key": "chdWelcome2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:x-chronos-hearth-terrain-764465:greeter",
+              "key": "chdWelcome2_sunny"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {
+      "ch13Custom": "Nobody says \"tomorrow\". The word is kept in a jar on the mantel, for emergencies.",
+      "ch13Line_greeter": "Welcome back. As far as anyone here can tell, you arrived yesterday. Start with Dmitri Burrows.",
+      "ch13Line_custodian": "Ah. The Ministry. You will want to see the sundial. I wind it every morning. It does not help.",
+      "ch13Line_troubled": "It's stuck. I've fixed it four times, a different Tuesday each time. I blame the weather."
+    }
+  },
+  "x-christmas-village-terrain-662c58": {
+    "part": 14,
+    "chapter": {
+      "id": "chapter-x-christmas-village-terrain-662c58",
+      "kind": "chapter",
+      "title": "chdTitle_short2",
+      "start": "letter",
+      "giver": "local:x-christmas-village-terrain-662c58:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "x-christmas-village-terrain-662c58"
+      },
+      "cast": {
+        "greeter": "local:x-christmas-village-terrain-662c58:greeter",
+        "custodian": "local:x-christmas-village-terrain-662c58:custodian",
+        "troubled": "local:x-christmas-village-terrain-662c58:local-2",
+        "other": "local:x-christmas-village-terrain-662c58:local-1",
+        "province": "x-christmas-village-terrain-662c58",
+        "custom": "ch14Custom",
+        "oddity": "chdAlm_frost_oddity2",
+        "pride": "chdAlm_frost_pride2",
+        "saying": "chdAlm_frost_saying1"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 14,
+      "page": [
+        {
+          "key": "chdCard_arrive_sign_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "x-christmas-village-terrain-662c58"
+          },
+          "docket": "chdCard_arrive_sign_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:x-christmas-village-terrain-662c58:greeter"
+          },
+          "to": "local:x-christmas-village-terrain-662c58:greeter",
+          "say": "ch14Line_greeter",
+          "docket": "chdCard_meet_tea_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "x-christmas-village-terrain-662c58",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:x-christmas-village-terrain-662c58:custodian",
+              "key": "ch14Line_custodian"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_tea_3"
+            },
+            {
+              "who": "local:x-christmas-village-terrain-662c58:custodian",
+              "key": "chdCard_meet_tea_4"
+            }
+          ],
+          "docket": "chdCard_meet_tea_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "x-christmas-village-terrain-662c58",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_join_0"
+            },
+            {
+              "who": "local:x-christmas-village-terrain-662c58:custodian",
+              "key": "chdCard_custom_join_1"
+            }
+          ],
+          "choices": [
+            {
+              "id": "join",
+              "key": "chdCard_custom_join_2",
+              "reply": "chdCard_custom_join_3"
+            },
+            {
+              "id": "coats",
+              "key": "chdCard_custom_join_4",
+              "reply": "chdCard_custom_join_5"
+            }
+          ],
+          "docket": "chdCard_custom_join_6"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "x-christmas-village-terrain-662c58",
+            "spot": "green"
+          },
+          "scene": [
+            {
+              "who": "local:x-christmas-village-terrain-662c58:local-2",
+              "key": "ch14Line_troubled"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_short_1"
+            }
+          ],
+          "docket": "chdCard_trouble_short_2"
+        },
+        {
+          "id": "gather",
+          "all": [
+            {
+              "fact": "town.talked",
+              "person": "local:x-christmas-village-terrain-662c58:greeter"
+            },
+            {
+              "fact": "town.talked",
+              "person": "local:x-christmas-village-terrain-662c58:custodian"
+            },
+            {
+              "fact": "town.talked",
+              "person": "local:x-christmas-village-terrain-662c58:local-1"
+            }
+          ],
+          "dockets": [
+            "chdRes_gather_0",
+            "chdRes_gather_1",
+            "chdRes_gather_2"
+          ],
+          "docket": "chdRes_gather_3"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "x-christmas-village-terrain-662c58",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:x-christmas-village-terrain-662c58:greeter",
+              "key": "chdCard_counted_cheer_0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_counted_cheer_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace0",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace0"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_cheer_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:x-christmas-village-terrain-662c58",
+        "page": [
+          {
+            "key": "chdCard_counted_cheer_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-x-christmas-village-terrain-662c58",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:x-christmas-village-terrain-662c58:local-1",
+      "requires": {
+        "done": [
+          "chapter-x-christmas-village-terrain-662c58"
+        ]
+      },
+      "cast": {
+        "champion": "local:x-christmas-village-terrain-662c58:local-1",
+        "since": "1977",
+        "province": "x-christmas-village-terrain-662c58"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "x-christmas-village-terrain-662c58",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_first_try0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_first_try1"
+            },
+            {
+              "who": "local:x-christmas-village-terrain-662c58:local-1",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-x-christmas-village-terrain-662c58",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:x-christmas-village-terrain-662c58:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "x-christmas-village-terrain-662c58"
+      },
+      "cast": {
+        "delegate": "local:x-christmas-village-terrain-662c58:greeter",
+        "province": "x-christmas-village-terrain-662c58"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:x-christmas-village-terrain-662c58:greeter",
+              "key": "chdWelcome1"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:x-christmas-village-terrain-662c58:greeter",
+              "key": "chdWelcome1_sunny"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {
+      "ch14Custom": "Every porch light is judged from the far bank of the river, and the winner switches the whole town off on the first of January.",
+      "ch14Line_greeter": "Wel-come, wel-come, in from the snow. Mrs Claus is down at the ri-ink, just follow the glow.",
+      "ch14Line_custodian": "Ah, the clipboard. I run the rink and the judging. And no, I don't take cocoa. I have been offered.",
+      "ch14Line_troubled": "I carry a tree in case anyone needs one. Tonight we're short, by exactly the bit that matters."
+    }
+  },
+  "x-countryside-railway-terrain-421c5b": {
+    "part": 15,
+    "chapter": {
+      "id": "chapter-x-countryside-railway-terrain-421c5b",
+      "kind": "chapter",
+      "title": "chdTitle_misunderstanding0",
+      "start": "letter",
+      "giver": "local:x-countryside-railway-terrain-421c5b:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "x-countryside-railway-terrain-421c5b"
+      },
+      "cast": {
+        "greeter": "local:x-countryside-railway-terrain-421c5b:greeter",
+        "custodian": "local:x-countryside-railway-terrain-421c5b:custodian",
+        "troubled": "local:x-countryside-railway-terrain-421c5b:local-2",
+        "other": "local:x-countryside-railway-terrain-421c5b:local-1",
+        "province": "x-countryside-railway-terrain-421c5b",
+        "custom": "ch15Custom",
+        "oddity": "chdAlm_city_oddity1",
+        "pride": "chdAlm_city_pride1",
+        "saying": "chdAlm_city_saying0"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 15,
+      "page": [
+        {
+          "key": "chdCard_arrive_late_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "x-countryside-railway-terrain-421c5b"
+          },
+          "docket": "chdCard_arrive_late_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:x-countryside-railway-terrain-421c5b:greeter"
+          },
+          "to": "local:x-countryside-railway-terrain-421c5b:greeter",
+          "say": "ch15Line_greeter",
+          "docket": "chdCard_meet_tour_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "x-countryside-railway-terrain-421c5b",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:x-countryside-railway-terrain-421c5b:custodian",
+              "key": "ch15Line_custodian"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_tour_3"
+            },
+            {
+              "who": "local:x-countryside-railway-terrain-421c5b:custodian",
+              "key": "chdCard_meet_tour_4"
+            }
+          ],
+          "docket": "chdCard_meet_tour_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "x-countryside-railway-terrain-421c5b",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_fold_0"
+            },
+            {
+              "who": "fold",
+              "key": "chdCard_custom_fold_1"
+            },
+            {
+              "who": "local:x-countryside-railway-terrain-421c5b:custodian",
+              "key": "chdCard_custom_fold_2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "keep",
+              "key": "chdCard_custom_fold_3",
+              "reply": "chdCard_custom_fold_4"
+            },
+            {
+              "id": "fold",
+              "key": "chdCard_custom_fold_5",
+              "reply": "chdCard_custom_fold_6"
+            }
+          ],
+          "docket": "chdCard_custom_fold_7"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "x-countryside-railway-terrain-421c5b",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:x-countryside-railway-terrain-421c5b:local-2",
+              "key": "ch15Line_troubled"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_mixup_1"
+            }
+          ],
+          "docket": "chdCard_trouble_mixup_2"
+        },
+        {
+          "id": "hear",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:x-countryside-railway-terrain-421c5b:local-1"
+          },
+          "to": "local:x-countryside-railway-terrain-421c5b:local-1",
+          "say": "ch15Line_other",
+          "docket": "chdRes_mediate_1"
+        },
+        {
+          "id": "side",
+          "at": {
+            "district": "x-countryside-railway-terrain-421c5b",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:x-countryside-railway-terrain-421c5b:local-2",
+              "key": "chdRes_mediate_2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "one",
+              "key": "chdRes_mediate_3",
+              "reply": "chdRes_mediate_4"
+            },
+            {
+              "id": "both",
+              "key": "chdRes_mediate_5",
+              "reply": "chdRes_mediate_6"
+            }
+          ],
+          "docket": "chdRes_mediate_7"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "x-countryside-railway-terrain-421c5b",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_counted_quiet_0"
+            },
+            {
+              "who": "local:x-countryside-railway-terrain-421c5b:custodian",
+              "key": "chdCard_counted_quiet_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace9",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace9"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_quiet_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:x-countryside-railway-terrain-421c5b",
+        "page": [
+          {
+            "key": "chdCard_counted_quiet_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-x-countryside-railway-terrain-421c5b",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:x-countryside-railway-terrain-421c5b:custodian",
+      "requires": {
+        "done": [
+          "chapter-x-countryside-railway-terrain-421c5b"
+        ]
+      },
+      "cast": {
+        "champion": "local:x-countryside-railway-terrain-421c5b:custodian",
+        "since": "1960",
+        "province": "x-countryside-railway-terrain-421c5b"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "x-countryside-railway-terrain-421c5b",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_late_finish0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_late_finish1"
+            },
+            {
+              "who": "local:x-countryside-railway-terrain-421c5b:custodian",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-x-countryside-railway-terrain-421c5b",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:x-countryside-railway-terrain-421c5b:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "x-countryside-railway-terrain-421c5b"
+      },
+      "cast": {
+        "delegate": "local:x-countryside-railway-terrain-421c5b:greeter",
+        "province": "x-countryside-railway-terrain-421c5b"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:x-countryside-railway-terrain-421c5b:greeter",
+              "key": "chdWelcome0"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:x-countryside-railway-terrain-421c5b:greeter",
+              "key": "chdWelcome0_shy"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {
+      "ch15Custom": "Nothing is ever thrown away. Anything unclaimed after a year is given a name and a desk of its own.",
+      "ch15Line_greeter": "What did you lose? Never mind, it'll turn up here. Hello. Start with Xanthe Upshaw, by the office.",
+      "ch15Line_custodian": "We have a saying here. Everything turns up eventually, usually on a Tuesday, usually wet.",
+      "ch15Line_troubled": "I asked after a hat. They heard \"a cat\". Now there's a committee, and a cat.",
+      "ch15Line_other": "I've carried both ways up and down this platform. I'll grant there's another. I won't grant it's better."
+    }
+  },
+  "x-medieval-village-terrain-60051b": {
+    "part": 16,
+    "chapter": {
+      "id": "chapter-x-medieval-village-terrain-60051b",
+      "kind": "chapter",
+      "title": "chdTitle_dispute0",
+      "start": "letter",
+      "giver": "local:x-medieval-village-terrain-60051b:greeter",
+      "requires": {
+        "done": [
+          "prologue"
+        ],
+        "open": "x-medieval-village-terrain-60051b"
+      },
+      "cast": {
+        "greeter": "local:x-medieval-village-terrain-60051b:greeter",
+        "custodian": "local:x-medieval-village-terrain-60051b:custodian",
+        "troubled": "local:x-medieval-village-terrain-60051b:local-1",
+        "other": "local:x-medieval-village-terrain-60051b:local-2",
+        "province": "x-medieval-village-terrain-60051b",
+        "custom": "ch16Custom",
+        "oddity": "chdAlm_frost_oddity2",
+        "pride": "chdAlm_frost_pride2",
+        "saying": "chdAlm_frost_saying0"
+      },
+      "lower": [
+        "oddity",
+        "pride"
+      ],
+      "places": [
+        "province"
+      ],
+      "part": 16,
+      "page": [
+        {
+          "key": "chdCard_arrive_road_page"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "when": {
+            "fact": "car.arrived",
+            "place": "x-medieval-village-terrain-60051b"
+          },
+          "docket": "chdCard_arrive_road_0"
+        },
+        {
+          "id": "greet",
+          "when": {
+            "fact": "town.talked",
+            "person": "local:x-medieval-village-terrain-60051b:greeter"
+          },
+          "to": "local:x-medieval-village-terrain-60051b:greeter",
+          "say": "ch16Line_greeter",
+          "docket": "chdCard_meet_list_1"
+        },
+        {
+          "id": "meet",
+          "at": {
+            "district": "x-medieval-village-terrain-60051b",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:x-medieval-village-terrain-60051b:custodian",
+              "key": "ch16Line_custodian"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_meet_list_3"
+            },
+            {
+              "who": "local:x-medieval-village-terrain-60051b:custodian",
+              "key": "chdCard_meet_list_4"
+            }
+          ],
+          "docket": "chdCard_meet_list_5"
+        },
+        {
+          "id": "custom",
+          "at": {
+            "district": "x-medieval-village-terrain-60051b",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdCard_custom_ask_0"
+            },
+            {
+              "who": "local:x-medieval-village-terrain-60051b:custodian",
+              "key": "chdCard_custom_ask_1"
+            }
+          ],
+          "choices": [
+            {
+              "id": "why",
+              "key": "chdCard_custom_ask_2",
+              "reply": "chdCard_custom_ask_3"
+            },
+            {
+              "id": "how",
+              "key": "chdCard_custom_ask_4",
+              "reply": "chdCard_custom_ask_5"
+            }
+          ],
+          "docket": "chdCard_custom_ask_6"
+        },
+        {
+          "id": "trouble",
+          "at": {
+            "district": "x-medieval-village-terrain-60051b",
+            "spot": "landmark"
+          },
+          "scene": [
+            {
+              "who": "local:x-medieval-village-terrain-60051b:local-1",
+              "key": "ch16Line_troubled"
+            },
+            {
+              "who": "narrator",
+              "key": "chdCard_trouble_dispute_1"
+            }
+          ],
+          "docket": "chdCard_trouble_dispute_2"
+        },
+        {
+          "id": "perform",
+          "at": {
+            "district": "x-medieval-village-terrain-60051b",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:x-medieval-village-terrain-60051b:local-1",
+              "key": "chdRes_perform_0"
+            }
+          ],
+          "choices": [
+            {
+              "id": "say",
+              "key": "chdRes_perform_1",
+              "reply": "chdRes_perform_2"
+            },
+            {
+              "id": "hum",
+              "key": "chdRes_perform_3",
+              "reply": "chdRes_perform_4"
+            }
+          ],
+          "docket": "chdRes_perform_5"
+        },
+        {
+          "id": "counted",
+          "at": {
+            "district": "x-medieval-village-terrain-60051b",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "local:x-medieval-village-terrain-60051b:local-1",
+              "key": "chdCard_counted_thanks_0"
+            },
+            {
+              "who": "local:x-medieval-village-terrain-60051b:custodian",
+              "key": "chdCard_counted_thanks_1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTrace6",
+              "optional": true,
+              "by": {
+                "story": "volume-one:filed",
+                "lines": {
+                  "has": null,
+                  "not": "chdTrace6"
+                }
+              }
+            }
+          ],
+          "docket": "chdCard_counted_thanks_2"
+        }
+      ],
+      "finish": {
+        "mark": "chapter:x-medieval-village-terrain-60051b",
+        "page": [
+          {
+            "key": "chdCard_counted_thanks_closing"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "id": "champion-x-medieval-village-terrain-60051b",
+      "kind": "champion",
+      "title": "chdEpiTitle",
+      "start": "letter",
+      "giver": "local:x-medieval-village-terrain-60051b:custodian",
+      "requires": {
+        "done": [
+          "chapter-x-medieval-village-terrain-60051b"
+        ]
+      },
+      "cast": {
+        "champion": "local:x-medieval-village-terrain-60051b:custodian",
+        "since": "2008",
+        "province": "x-medieval-village-terrain-60051b"
+      },
+      "places": [
+        "province"
+      ],
+      "letter": "chdEpiLetter",
+      "steps": [
+        {
+          "id": "card",
+          "at": {
+            "district": "x-medieval-village-terrain-60051b",
+            "spot": "kiosk"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiCard1"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_steady_hands0"
+            },
+            {
+              "who": "narrator",
+              "key": "chdTale_steady_hands1"
+            },
+            {
+              "who": "local:x-medieval-village-terrain-60051b:custodian",
+              "key": "chdEpiSay"
+            },
+            {
+              "who": "narrator",
+              "key": "chdEpiCard2"
+            }
+          ],
+          "choices": [
+            {
+              "id": "play",
+              "key": "chdEpiChoosePlay",
+              "reply": "chdEpiReplyPlay"
+            },
+            {
+              "id": "story",
+              "key": "chdEpiChooseStory",
+              "reply": "chdEpiReplyStory"
+            }
+          ],
+          "docket": "chdEpiDocketCard"
+        },
+        {
+          "id": "board",
+          "at": {
+            "building": "clubhouse"
+          },
+          "scene": [
+            {
+              "who": "narrator",
+              "key": "chdEpiBoard"
+            }
+          ],
+          "docket": "chdEpiDocketBoard"
+        }
+      ],
+      "finish": {
+        "page": [
+          {
+            "key": "chdEpiClose"
+          }
+        ]
+      }
+    },
+    "welcome": {
+      "id": "welcome-x-medieval-village-terrain-60051b",
+      "kind": "interlude",
+      "title": "chdWelcomeTitle",
+      "start": "given",
+      "giver": "local:x-medieval-village-terrain-60051b:greeter",
+      "requires": {
+        "story": "volume-one:filed",
+        "open": "x-medieval-village-terrain-60051b"
+      },
+      "cast": {
+        "delegate": "local:x-medieval-village-terrain-60051b:greeter",
+        "province": "x-medieval-village-terrain-60051b"
+      },
+      "places": [
+        "province"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "at": {
+            "building": "legation",
+            "district": "world"
+          },
+          "scene": [
+            {
+              "who": "local:x-medieval-village-terrain-60051b:greeter",
+              "key": "chdWelcome0"
+            }
+          ],
+          "choices": [
+            {
+              "id": "welcome",
+              "key": "chdWelcomeChoice0"
+            },
+            {
+              "id": "post",
+              "key": "chdWelcomeChoice1"
+            },
+            {
+              "id": "form",
+              "key": "chdWelcomeChoice2"
+            }
+          ],
+          "after": [
+            {
+              "who": "local:x-medieval-village-terrain-60051b:greeter",
+              "key": "chdWelcome0_sunny"
+            }
+          ],
+          "docket": "chdWelcomeDocket"
+        }
+      ]
+    },
+    "hero": {
+      "ch16Custom": "Nobody may leave in November without something knitted on: a scarf, a hat, or at least a sock on the car's antenna.",
+      "ch16Line_greeter": "Hold still, I'm measuring you for a sweater. Lovely. Start with Augustus Birdwhistle, he's knitting.",
+      "ch16Line_custodian": "Ah. The Ministry. You will want to see the Great Cosy. I have been knitting it since 1979.",
+      "ch16Line_troubled": "Mavis Reyes says you knit a scarf from the top. You knit it from the bottom. It has always been from the bottom."
+    }
+  }
+}

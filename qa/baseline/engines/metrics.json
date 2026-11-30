@@ -1,0 +1,98 @@
+{
+  "menu-390x844": {
+    "draws": 157.3,
+    "frameMs": {
+      "frames": 138,
+      "median": 21,
+      "p95": 45
+    }
+  },
+  "menu-320x568": {
+    "draws": 148.9,
+    "frameMs": {
+      "frames": 186,
+      "median": 16,
+      "p95": 23
+    }
+  },
+  "menu-1280x800": {
+    "draws": 283.1,
+    "frameMs": {
+      "frames": 21,
+      "median": 140,
+      "p95": 361
+    }
+  },
+  "town-390x844": {
+    "draws": 328.1,
+    "frameMs": {
+      "frames": 92,
+      "median": 33,
+      "p95": 72
+    }
+  },
+  "town-320x568": {
+    "draws": 314.4,
+    "frameMs": {
+      "frames": 117,
+      "median": 27,
+      "p95": 49
+    }
+  },
+  "town-1280x800": {
+    "draws": 1061.6,
+    "frameMs": {
+      "frames": 18,
+      "median": 190,
+      "p95": 392
+    }
+  },
+  "world-390x844": {
+    "draws": 37.4,
+    "frameMs": {
+      "frames": 171,
+      "median": 16,
+      "p95": 37
+    }
+  },
+  "world-320x568": {
+    "draws": 31,
+    "frameMs": {
+      "frames": 186,
+      "median": 16,
+      "p95": 28
+    }
+  },
+  "world-1280x800": {
+    "draws": 107.3,
+    "frameMs": {
+      "frames": 17,
+      "median": 196,
+      "p95": 454
+    }
+  },
+  "daily-390x844": {
+    "draws": 75.7,
+    "frameMs": {
+      "frames": 108,
+      "median": 31,
+      "p95": 51
+    }
+  },
+  "daily-320x568": {
+    "draws": 79.2,
+    "frameMs": {
+      "frames": 168,
+      "median": 17,
+      "p95": 34
+    }
+  },
+  "daily-1280x800": {
+    "draws": 154.4,
+    "frameMs": {
+      "frames": 22,
+      "median": 148,
+      "p95": 280
+    }
+  }
+}

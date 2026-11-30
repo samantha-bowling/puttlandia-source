@@ -1,0 +1,50 @@
+// RETIRED. Nothing in the game reads or writes this any more: players never read each other's records
+// (docs/player-data.md). Kept, closed to everyone but admins, so old rows can be looked at. Do not bring it back.
+{
+  "name": "FriendLink",
+  "type": "object",
+  "properties": {
+    "to_user_id": {
+      "type": "string",
+      "description": "The player this note is for"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "add",
+        "remove"
+      ],
+      "enumColors": [
+        "green",
+        "pink"
+      ],
+      "default": "add"
+    }
+  },
+  "required": [
+    "to_user_id",
+    "kind"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

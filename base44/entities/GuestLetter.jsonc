@@ -1,0 +1,45 @@
+// A guest's letter to the Ministry, during the beta only (owner, 2026-11-16; src/lib/guest-letters.js). Anyone, signed
+// in or not, may add a row until the beta ends at midnight Pacific time at the start of 1 December 2026; only the app's
+// admin may read, change or remove one. A row holds one letter, cleaned as a save's letter is, and a random code made
+// in the guest's browser so the desk counts one guest once: no name, no email, nothing from the save.
+// On or after 1 December 2026, close `create` to admins only (the same rule as the others). tests/free-plan.test.js
+// fails from that day until it is. Do it before the downgrade on 5 December (docs/feedback-loop.md): after that the
+// schema no longer syncs from GitHub and the rule must be changed in Base44's dashboard.
+{
+  "name": "GuestLetter",
+  "type": "object",
+  "properties": {
+    "letter_json": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "The letter as JSON: { id, kind, text, day, at, context?, layout? }. Never trusted without cleaning (src/lib/guest-letters.js, readGuestLetter)"
+    },
+    "sender": {
+      "type": "string",
+      "maxLength": 13,
+      "description": "A random code made in the guest's browser (g and twelve letters or digits), so one guest counts once"
+    }
+  },
+  "required": [
+    "letter_json",
+    "sender"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

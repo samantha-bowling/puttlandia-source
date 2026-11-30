@@ -1,0 +1,55 @@
+// RETIRED. Nothing in the game reads or writes this any more (docs/player-data.md). Kept, closed to
+// everyone but admins, so old rows can be looked at in the dashboard. Do not bring it back.
+{
+  "name": "LeaderboardArchive",
+  "type": "object",
+  "properties": {
+    "seed": {
+      "type": "string"
+    },
+    "date_key": {
+      "type": "string"
+    },
+    "winner_name": {
+      "type": "string"
+    },
+    "winner_strokes": {
+      "type": "number"
+    },
+    "total_players": {
+      "type": "number"
+    },
+    "top_entries_json": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "seed",
+    "date_key",
+    "winner_name",
+    "winner_strokes",
+    "total_players"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

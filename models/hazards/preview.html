@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puttlandia — Course Hazards Batch 1 Preview</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #EFECE6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #211f1d;
+    }
+    #canvas-wrap {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #status-banner {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      max-width: 560px;
+      width: calc(100vw - 360px);
+      min-width: 280px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #fff7e6;
+      border: 1px solid #d9b46c;
+      box-shadow: 0 8px 24px rgba(33, 31, 29, 0.14);
+      font-size: 13px;
+      line-height: 1.45;
+      color: #3a2d15;
+    }
+    #status-banner.error {
+      background: #fdf0ef;
+      border-color: #d98b88;
+      color: #5c1e1d;
+    }
+    #status-banner.visible {
+      display: block;
+    }
+    #status-banner code {
+      background: rgba(33, 31, 29, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    #status-banner .banner-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    #status-banner .banner-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+    }
+    #panel {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      width: 304px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      background: rgba(249, 245, 236, 0.95);
+      border: 1px solid #d8d2c7;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px rgba(33, 31, 29, 0.10);
+      font-size: 13px;
+      z-index: 20;
+    }
+    body.hero-mode #panel,
+    body.hero-mode #status-banner {
+      display: none !important;
+    }
+    h1 {
+      margin: 0 0 2px 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: #6b645a;
+      margin-bottom: 10px;
+    }
+    .switcher-row {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .switcher-row select {
+      flex: 1;
+      min-width: 0;
+    }
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid #cfc8bc;
+      border-radius: 6px;
+      background: #fff;
+      color: #211f1d;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:hover {
+      background: #e8e4de;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .preset-btn {
+      padding: 6px 6px;
+      border: 1px solid #cfc8bc;
+      background: #efece6;
+      color: #211f1d;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      background: #e4dfd5;
+    }
+    .preset-btn.active {
+      background: #211f1d;
+      color: #f9f5ec;
+      border-color: #211f1d;
+    }
+    .section {
+      border-top: 1px solid #e2dcd0;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6b645a;
+      margin-bottom: 8px;
+    }
+    .control-row {
+      margin-bottom: 9px;
+    }
+    .control-row label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .control-row .val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #574836;
+    }
+    .rig-tag {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: #e8e4de;
+      color: #574836;
+      margin-left: 4px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #b63735;
+      margin: 2px 0;
+    }
+    select {
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid #cfc8bc;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 12px;
+      color: #211f1d;
+    }
+    .color-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      margin-top: 6px;
+    }
+    .color-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .color-item input[type="color"] {
+      width: 30px;
+      height: 22px;
+      border: 1px solid #cfc8bc;
+      border-radius: 4px;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    button.action {
+      flex: 1;
+      padding: 6px 8px;
+      border: 1px solid #cfc8bc;
+      border-radius: 6px;
+      background: #fff;
+      color: #211f1d;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.action:hover {
+      background: #e8e4de;
+    }
+    button.action.active {
+      background: #b63735;
+      color: #f9f5ec;
+      border-color: #b63735;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 6px;
+      user-select: none;
+    }
+    .sub-control {
+      margin: -2px 0 8px 20px;
+    }
+    .stats {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.55;
+      color: #4a453f;
+      background: #efece6;
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      vertical-align: middle;
+    }
+    .badge-pass {
+      background: #dcecd5;
+      color: #2c5222;
+      border: 1px solid #a9cf9a;
+    }
+    .badge-warn {
+      background: #f8ebc8;
+      color: #6b4e11;
+      border: 1px solid #dfc173;
+    }
+    .badge-over {
+      background: #f6d5d5;
+      color: #841e1d;
+      border: 1px solid #dc9493;
+    }
+    .muted {
+      color: #776f65;
+      font-style: italic;
+      font-size: 11.5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <div id="status-banner" role="alert"></div>
+
+  <div id="panel">
+    <h1>Course Hazards — Batch 1</h1>
+    <div class="subtitle">Puttlandia Course Scale (1u = course unit)</div>
+
+    <div class="switcher-row">
+      <button class="icon-btn" id="prev-model" title="Previous hazard">&larr;</button>
+      <select id="model-select" aria-label="Select hazard model"></select>
+      <button class="icon-btn" id="next-model" title="Next hazard">&rarr;</button>
+      <button class="icon-btn" id="reload-model" title="Reload current module">&#8635;</button>
+    </div>
+
+    <div class="preset-grid">
+      <button class="preset-btn active" data-preset="hero">3/4 Hero</button>
+      <button class="preset-btn" data-preset="course">45&deg; Course</button>
+      <button class="preset-btn" data-preset="front">Front (+Z)</button>
+      <button class="preset-btn" data-preset="back">Back (-Z)</button>
+    </div>
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="turntable-toggle" />
+      Turntable auto-rotate
+    </label>
+
+    <div class="section">
+      <div class="section-title">Scale &amp; Clearance QA</div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="turf-toggle" />
+        6.0-wide turf strip &amp; 0.5&times;0.45 rails
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="ball-toggle" />
+        0.56-dia test golf ball
+      </label>
+      <div class="sub-control" id="ball-placement-wrap" style="display: none;">
+        <select id="ball-anchor-select" aria-label="Test golf ball placement"></select>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="anchors-toggle" />
+        Anchor markers &amp; track path
+      </label>
+    </div>
+
+    <div class="section" id="rig-section" style="display: none;">
+      <div class="section-title">Rig Controls</div>
+      <div id="rig-controls"></div>
+      <div class="btn-row">
+        <button class="action" id="animate-rig">Animate</button>
+        <button class="action" id="reset-rig">Reset Pose</button>
+      </div>
+    </div>
+
+    <div class="section" id="param-section" style="display: none;">
+      <div class="section-title">
+        <span>Options &amp; Palette</span>
+      </div>
+      <div id="param-controls"></div>
+      <div class="btn-row" id="reset-opts-row" style="display: none;">
+        <button class="action" id="reset-opts">Reset Options</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span>Model Stats</span>
+        <span id="budget-badge"></span>
+      </div>
+      <div class="stats" id="stats-box">Loading...</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const banner = document.getElementById('status-banner');
+      const box = document.getElementById('stats-box');
+      if (window.location.protocol === 'file:') {
+        banner.className = 'visible error';
+        banner.innerHTML =
+          '<div class="banner-title">Local HTTP server required</div>' +
+          'Browsers block ES module imports over <code>file://</code>. Run in <code>Models/hazards-batch-1</code>:<br>' +
+          '<code>node serve.mjs</code> (or <code>npx --yes serve .</code>) and open <code>http://127.0.0.1:4173/preview.html</code>.';
+        box.innerHTML = 'Blocked on <code>file://</code>. Start <code>node serve.mjs</code>.';
+      } else {
+        setTimeout(() => {
+          if (!window.__PREVIEW_READY__) {
+            banner.className = 'visible error';
+            banner.innerHTML =
+              '<div class="banner-title">Preview viewer failed to initialize</div>' +
+              'Check DevTools console. On Windows, <code>python -m http.server</code> may serve <code>.mjs</code> as <code>text/plain</code>; use <code>node serve.mjs</code> instead.';
+            box.innerHTML = 'Viewer boot timed out.';
+          }
+        }, 5000);
+      }
+    })();
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const HAZARDS = [
+      { slug: 'drawbridge-castle', title: '1. Drawbridge Castle', tier: 'Course Set Piece', triLimit: 1200 },
+      { slug: 'big-mouth-frog', title: '2. Big Mouth Frog', tier: 'Course Set Piece', triLimit: 1200 },
+      { slug: 'pick-a-tunnel', title: '3. Pick-a-Tunnel Front', tier: 'Course Set Piece', triLimit: 900 },
+      { slug: 'pendulum-gate', title: '4. Pendulum Clock Gate', tier: 'Course Set Piece', triLimit: 1200 },
+      { slug: 'loop-de-loop', title: '5. Loop-de-Loop', tier: 'Course Set Piece', triLimit: 900 },
+      { slug: 'turntable', title: '6. Turntable Green', tier: 'Fairway Prop', triLimit: 600 },
+      { slug: 'big-magnet', title: '7. Maglev Magnet', tier: 'Fairway Prop', triLimit: 600 },
+      { slug: 'pop-up-board', title: '8. Pop-Up Board', tier: 'Fairway Prop', triLimit: 400 },
+      { slug: 'turnstile', title: '9. Turnstile', tier: 'Fairway Prop', triLimit: 600 },
+      { slug: 'updraft-fan', title: '10. Updraft Fan', tier: 'Fairway Prop', triLimit: 600 },
+      { slug: 'lawn-sprinkler', title: '11. Lawn Sprinkler', tier: 'Background', triLimit: 400 },
+      { slug: 'wave-machine', title: '12. Wave Machine', tier: 'Fairway Prop', triLimit: 600 },
+      { slug: 'flume-run', title: '13. Log Flume Run', tier: 'Fairway Prop', triLimit: 600 },
+    ];
+
+    const CAMERA_PRESETS = {
+      hero: { azimuthDeg: 34, elevationDeg: 22, distFactor: 1.55 },
+      course: { azimuthDeg: 0, elevationDeg: 45, distFactor: 1.65 },
+      front: { azimuthDeg: 0, elevationDeg: 10, distFactor: 1.6 },
+      back: { azimuthDeg: 180, elevationDeg: 16, distFactor: 1.6 },
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const heroParam = urlParams.get('hero');
+    const modelParam = urlParams.get('model') || (heroParam && heroParam !== '1' ? heroParam : null);
+    const viewParam = urlParams.get('view');
+    const isHeroMode = Boolean(heroParam);
+    if (isHeroMode) {
+      document.body.classList.add('hero-mode');
+    }
+
+    // Scene & renderer setup matching Puttlandia house style
+    const container = document.getElementById('canvas-wrap');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#EFECE6');
+
+    const camera = new THREE.PerspectiveCamera(32, window.innerWidth / window.innerHeight, 0.05, 160);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.autoRotate = false;
+    controls.autoRotateSpeed = 1.6;
+
+    // Warm soft lighting matching house-style.png, scaled for course units (up to ~8u wide)
+    const hemiLight = new THREE.HemisphereLight('#fffdf8', '#c8c0b4', 1.45);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight('#fff8eb', 1.65);
+    keyLight.position.set(8, 13, 9);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 40;
+    const shadowHalf = 7.5;
+    keyLight.shadow.camera.left = -shadowHalf;
+    keyLight.shadow.camera.right = shadowHalf;
+    keyLight.shadow.camera.top = shadowHalf;
+    keyLight.shadow.camera.bottom = -shadowHalf;
+    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.normalBias = 0.02;
+    keyLight.shadow.radius = 3.5;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight('#eef2ff', 0.45);
+    fillLight.position.set(-7, 5, -6);
+    scene.add(fillLight);
+
+    // Shadow-catching ground plane at y = 0
+    const groundGeo = new THREE.PlaneGeometry(40, 40);
+    groundGeo.rotateX(-Math.PI / 2);
+    const groundMat = new THREE.ShadowMaterial({ opacity: 0.17, color: '#211f1d' });
+    const ground = new THREE.Mesh(groundGeo, groundMat);
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // Toggleable 6.0-wide turf strip with 0.5-tall x 0.45-thick rails (direction: tee +z -> cup -z)
+    function buildCourseTurfStrip() {
+      const group = new THREE.Group();
+      group.name = 'course-turf-strip';
+
+      const length = 14.0;
+      const laneWidth = 6.0;
+      const railH = 0.5;
+      const railT = 0.45;
+
+      // Turf slab: top sits at y = -0.002 to avoid z-fighting with y = 0 model floors
+      const turfGeo = new THREE.BoxGeometry(laneWidth, 0.16, length);
+      const turfMat = new THREE.MeshStandardMaterial({
+        color: '#6b9453',
+        roughness: 0.9,
+        metalness: 0,
+        flatShading: true,
+      });
+      const turf = new THREE.Mesh(turfGeo, turfMat);
+      turf.position.set(0, -0.082, 0);
+      turf.receiveShadow = true;
+      group.add(turf);
+
+      // Subtle mown stripes across the lane (every 2 units)
+      const stripeMat = new THREE.MeshStandardMaterial({
+        color: '#628a4c',
+        roughness: 0.9,
+        metalness: 0,
+        flatShading: true,
+      });
+      for (let z = -5.0; z <= 5.0; z += 2.0) {
+        const stripe = new THREE.Mesh(new THREE.PlaneGeometry(laneWidth - 0.02, 1.0), stripeMat);
+        stripe.rotation.x = -Math.PI / 2;
+        stripe.position.set(0, -0.001, z);
+        stripe.receiveShadow = true;
+        group.add(stripe);
+      }
+
+      // Left & right rails: inner faces at x = -3.0 and x = +3.0, height 0.5, thickness 0.45
+      const railGeo = new THREE.BoxGeometry(railT, railH, length);
+      const railMat = new THREE.MeshStandardMaterial({
+        color: '#7c6a4e',
+        roughness: 0.85,
+        metalness: 0,
+        flatShading: true,
+      });
+      const capGeo = new THREE.BoxGeometry(railT + 0.04, 0.06, length);
+      const capMat = new THREE.MeshStandardMaterial({
+        color: '#e8e4de',
+        roughness: 0.85,
+        metalness: 0,
+        flatShading: true,
+      });
+
+      for (const side of [-1, 1]) {
+        const rx = side * (laneWidth * 0.5 + railT * 0.5);
+        const rail = new THREE.Mesh(railGeo, railMat);
+        rail.position.set(rx, railH * 0.5 - 0.002, 0);
+        rail.castShadow = true;
+        rail.receiveShadow = true;
+        group.add(rail);
+
+        const cap = new THREE.Mesh(capGeo, capMat);
+        cap.position.set(rx, railH - 0.032, 0);
+        cap.receiveShadow = true;
+        group.add(cap);
+      }
+
+      // Cup marker toward -z (1.16 diameter) and tee pad marker toward +z so direction of play reads clearly
+      const cupMat = new THREE.MeshStandardMaterial({ color: '#211f1d', roughness: 0.9, flatShading: true });
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.01, 16), cupMat);
+      cup.position.set(0, 0.002, -5.6);
+      group.add(cup);
+
+      const teeMat = new THREE.MeshStandardMaterial({ color: '#c9a24a', roughness: 0.85, flatShading: true });
+      const tee = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.01, 0.35), teeMat);
+      tee.position.set(0, 0.002, 5.6);
+      group.add(tee);
+
+      return group;
+    }
+
+    const turfStrip = buildCourseTurfStrip();
+    turfStrip.visible = false;
+    scene.add(turfStrip);
+
+    // Toggleable 0.56-diameter test golf ball (radius 0.28)
+    const testBallMat = new THREE.MeshStandardMaterial({
+      color: '#fbfaf7',
+      roughness: 0.45,
+      metalness: 0.0,
+      flatShading: false,
+    });
+    const testBall = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 16), testBallMat);
+    testBall.castShadow = true;
+    testBall.receiveShadow = true;
+    testBall.visible = false;
+    testBall.position.set(0, 0.28, 0);
+    scene.add(testBall);
+
+    // Anchor markers overlay group
+    const anchorOverlayGroup = new THREE.Group();
+    anchorOverlayGroup.visible = false;
+    scene.add(anchorOverlayGroup);
+
+    const modelRoot = new THREE.Group();
+    scene.add(modelRoot);
+
+    // State
+    const moduleCache = new Map();
+    let currentIndex = 0;
+    let currentModule = null;
+    let currentAsset = null;
+    let currentOpts = {};
+    let currentPreset = CAMERA_PRESETS[viewParam] ? viewParam : 'hero';
+    let rigState = {};
+    let rigAnimating = false;
+    let rigAnimTime = 0;
+    let anchorEntries = []; // { name, obj, marker }
+    let trackAnchors = [];  // sorted track-XX entries
+    let trackAnimTime = 0;
+    let trackLine = null;
+    const tmpWorldPos = new THREE.Vector3();
+
+    // DOM elements
+    const bannerEl = document.getElementById('status-banner');
+    const modelSelect = document.getElementById('model-select');
+    const turntableToggle = document.getElementById('turntable-toggle');
+    const turfToggle = document.getElementById('turf-toggle');
+    const ballToggle = document.getElementById('ball-toggle');
+    const ballPlacementWrap = document.getElementById('ball-placement-wrap');
+    const ballAnchorSelect = document.getElementById('ball-anchor-select');
+    const anchorsToggle = document.getElementById('anchors-toggle');
+    const animateRigBtn = document.getElementById('animate-rig');
+    const resetRigBtn = document.getElementById('reset-rig');
+    const resetOptsBtn = document.getElementById('reset-opts');
+    const statsBox = document.getElementById('stats-box');
+    const budgetBadge = document.getElementById('budget-badge');
+
+    // Populate model dropdown
+    HAZARDS.forEach((h, idx) => {
+      const opt = document.createElement('option');
+      opt.value = h.slug;
+      opt.textContent = h.title;
+      modelSelect.appendChild(opt);
+      if (modelParam && h.slug === modelParam) {
+        currentIndex = idx;
+      }
+    });
+    modelSelect.selectedIndex = currentIndex;
+
+    if (urlParams.get('turf') === '1') {
+      turfToggle.checked = true;
+      turfStrip.visible = true;
+    }
+    if (urlParams.get('ball') === '1') {
+      ballToggle.checked = true;
+      testBall.visible = true;
+      ballPlacementWrap.style.display = 'block';
+    }
+    if (urlParams.get('anchors') === '1') {
+      anchorsToggle.checked = true;
+      anchorOverlayGroup.visible = true;
+    }
+
+    function showBanner(title, htmlBody, isError = false, withRetry = false) {
+      bannerEl.className = isError ? 'visible error' : 'visible';
+      bannerEl.innerHTML =
+        `<div class="banner-title">${title}</div>` +
+        `<div>${htmlBody}</div>` +
+        (withRetry
+          ? '<div class="banner-actions"><button class="action" id="banner-retry-btn" style="flex:0 0 auto;padding:4px 12px;">Retry Load</button></div>'
+          : '');
+      const retryBtn = document.getElementById('banner-retry-btn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => loadHazard(currentIndex, true));
+      }
+    }
+
+    function hideBanner() {
+      bannerEl.className = '';
+      bannerEl.innerHTML = '';
+    }
+
+    function collectAnchors(asset, rigObj) {
+      const found = [];
+      const rigKeys = new Set(Object.keys(rigObj || {}));
+      asset.traverse((obj) => {
+        if (obj === asset || obj.isMesh) return;
+        if (!obj.name) return;
+        const isEmptyNode = obj.children.length === 0 && !rigKeys.has(obj.name);
+        const isNamedAnchor =
+          obj.name.startsWith('anchor-') ||
+          obj.name.startsWith('track-') ||
+          obj.name.startsWith('nozzle-') ||
+          obj.name === 'spout';
+        if (isEmptyNode || isNamedAnchor) {
+          found.push({ name: obj.name, obj });
+        }
+      });
+      return found;
+    }
+
+    function rebuildAnchorVisuals() {
+      while (anchorOverlayGroup.children.length > 0) {
+        const child = anchorOverlayGroup.children[0];
+        anchorOverlayGroup.remove(child);
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) child.material.dispose();
+      }
+      trackLine = null;
+
+      if (!currentAsset) return;
+      const rigObj = (currentModule && currentModule.rig) || {};
+      const found = collectAnchors(currentAsset, rigObj);
+      anchorEntries = [];
+      trackAnchors = [];
+
+      const markerGeo = new THREE.OctahedronGeometry(0.085, 0);
+      const trackMarkerGeo = new THREE.OctahedronGeometry(0.055, 0);
+
+      for (const item of found) {
+        const isTrack = /^track-\d+$/i.test(item.name);
+        const mat = new THREE.MeshBasicMaterial({
+          color: isTrack ? '#e1af0f' : '#d62828',
+          wireframe: false,
+        });
+        const marker = new THREE.Mesh(isTrack ? trackMarkerGeo : markerGeo, mat);
+        item.obj.getWorldPosition(marker.position);
+        anchorOverlayGroup.add(marker);
+
+        const entry = { name: item.name, obj: item.obj, marker };
+        anchorEntries.push(entry);
+        if (isTrack) trackAnchors.push(entry);
+      }
+
+      if (trackAnchors.length > 1) {
+        trackAnchors.sort((a, b) => {
+          const na = parseInt(a.name.replace(/\D+/g, ''), 10) || 0;
+          const nb = parseInt(b.name.replace(/\D+/g, ''), 10) || 0;
+          return na - nb;
+        });
+        const pts = trackAnchors.map((e) => {
+          const v = new THREE.Vector3();
+          e.obj.getWorldPosition(v);
+          return v;
+        });
+        const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+        const lineMat = new THREE.LineBasicMaterial({ color: '#2a3f8f' });
+        trackLine = new THREE.Line(lineGeo, lineMat);
+        anchorOverlayGroup.add(trackLine);
+      }
+
+      // Rebuild test golf ball placement dropdown
+      const prevSelection = ballAnchorSelect.value;
+      ballAnchorSelect.innerHTML = '';
+      const addOpt = (val, label) => {
+        const o = document.createElement('option');
+        o.value = val;
+        o.textContent = label;
+        ballAnchorSelect.appendChild(o);
+      };
+      addOpt('__origin__', 'Origin (0, 0.28, 0)');
+      addOpt('__front__', 'Front Tee (0, 0.28, +2.5)');
+      if (trackAnchors.length > 1) {
+        addOpt('__track_anim__', 'Animate along track');
+      }
+      for (const e of anchorEntries) {
+        addOpt(e.name, `Anchor: ${e.name}`);
+      }
+      if ([...ballAnchorSelect.options].some((o) => o.value === prevSelection)) {
+        ballAnchorSelect.value = prevSelection;
+      }
+      updateTestBallPosition(0);
+    }
+
+    function updateAnchorMarkers() {
+      if (!currentAsset || !anchorOverlayGroup.visible) return;
+      for (const e of anchorEntries) {
+        e.obj.getWorldPosition(e.marker.position);
+      }
+    }
+
+    function updateTestBallPosition(dt) {
+      if (!testBall.visible) return;
+      const target = ballAnchorSelect.value;
+      if (target === '__origin__') {
+        testBall.position.set(0, 0.28, 0);
+      } else if (target === '__front__') {
+        testBall.position.set(0, 0.28, 2.5);
+      } else if (target === '__track_anim__' && trackAnchors.length > 1) {
+        trackAnimTime = (trackAnimTime + dt * 0.22) % 1;
+        const scaled = trackAnimTime * (trackAnchors.length - 1);
+        const idx = Math.floor(scaled);
+        const frac = scaled - idx;
+        const p0 = new THREE.Vector3();
+        const p1 = new THREE.Vector3();
+        trackAnchors[idx].obj.getWorldPosition(p0);
+        trackAnchors[Math.min(idx + 1, trackAnchors.length - 1)].obj.getWorldPosition(p1);
+        testBall.position.lerpVectors(p0, p1, frac);
+      } else {
+        const entry = anchorEntries.find((e) => e.name === target);
+        if (entry) {
+          entry.obj.getWorldPosition(tmpWorldPos);
+          testBall.position.copy(tmpWorldPos);
+        } else {
+          testBall.position.set(0, 0.28, 0);
+        }
+      }
+    }
+
+    function computeStats(group) {
+      let tris = 0;
+      const mats = new Set();
+      const namedFaces = [];
+      group.traverse((obj) => {
+        if (obj.isMesh) {
+          mats.add(obj.material);
+          const geo = obj.geometry;
+          const count = geo.index ? geo.index.count / 3 : geo.attributes.position.count / 3;
+          tris += Math.round(count);
+          if (obj.name && obj.name.includes('-face')) {
+            namedFaces.push(obj.name);
+          }
+        }
+      });
+      const box = new THREE.Box3().setFromObject(group);
+      const size = new THREE.Vector3();
+      box.getSize(size);
+      return {
+        tris,
+        materials: mats.size,
+        namedFaces,
+        anchors: anchorEntries.length,
+        size,
+        minY: box.min.y,
+      };
+    }
+
+    function applyCameraPreset(presetName) {
+      currentPreset = CAMERA_PRESETS[presetName] ? presetName : 'hero';
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === currentPreset);
+      });
+      const cfg = CAMERA_PRESETS[currentPreset];
+      const box = currentAsset
+        ? new THREE.Box3().setFromObject(currentAsset)
+        : new THREE.Box3(new THREE.Vector3(-1.5, 0, -1.5), new THREE.Vector3(1.5, 2, 1.5));
+      const center = new THREE.Vector3();
+      const size = new THREE.Vector3();
+      box.getCenter(center);
+      box.getSize(size);
+      const radius = Math.max(size.x, size.y, size.z, 1.0) * 0.5;
+      const az = THREE.MathUtils.degToRad(cfg.azimuthDeg);
+      const el = THREE.MathUtils.degToRad(cfg.elevationDeg);
+      const dist = (radius * cfg.distFactor) / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+      camera.position.set(
+        center.x + dist * Math.cos(el) * Math.sin(az),
+        center.y + dist * Math.sin(el),
+        center.z + dist * Math.cos(el) * Math.cos(az)
+      );
+      controls.target.copy(center);
+      controls.update();
+    }
+
+    function applyRigValues() {
+      if (!currentAsset || !currentModule || !currentModule.rig) return;
+      for (const [partName, def] of Object.entries(currentModule.rig)) {
+        const grp = currentAsset.getObjectByName(partName);
+        if (!grp) continue;
+        const val = rigState[partName] ?? 0;
+        if (def.type === 'slide') {
+          grp.position[def.axis] = val;
+        } else {
+          grp.rotation[def.axis] = THREE.MathUtils.degToRad(val);
+        }
+      }
+      currentAsset.updateMatrixWorld(true);
+      updateAnchorMarkers();
+      updateTestBallPosition(0);
+    }
+
+    function formatRigVal(val, def) {
+      return def.type === 'slide' ? `${val.toFixed(2)}u` : `${val.toFixed(0)}°`;
+    }
+
+    function renderStats() {
+      const hazard = HAZARDS[currentIndex];
+      if (!currentAsset) {
+        budgetBadge.innerHTML = '';
+        return;
+      }
+      const st = computeStats(currentAsset);
+      const ratio = st.tris / hazard.triLimit;
+      let badgeCls = 'badge-pass';
+      let badgeText = `${hazard.tier} < ${hazard.triLimit}`;
+      if (st.tris >= hazard.triLimit) {
+        badgeCls = 'badge-over';
+        badgeText = `OVER ${hazard.triLimit}`;
+      } else if (ratio > 0.92) {
+        badgeCls = 'badge-warn';
+      }
+      budgetBadge.innerHTML = `<span class="badge ${badgeCls}">${badgeText}</span>`;
+
+      const faceSummary =
+        st.namedFaces.length > 3
+          ? `${st.namedFaces.length} faces`
+          : st.namedFaces.join(', ') || 'none';
+      const matWarn = st.materials !== 1 ? ' <span style="color:#b63735">(expect 1)</span>' : '';
+      const minYWarn = Math.abs(st.minY) > 0.005 ? ' <span style="color:#b63735">(expect 0)</span>' : '';
+
+      statsBox.innerHTML =
+        `Triangles: <b>${st.tris}</b> / ${hazard.triLimit}<br>` +
+        `Materials: <b>${st.materials}</b>${matWarn}<br>` +
+        `Size: ${st.size.x.toFixed(2)}w &times; ${st.size.y.toFixed(2)}h &times; ${st.size.z.toFixed(2)}d u<br>` +
+        `Min Y: ${st.minY.toFixed(4)} u${minYWarn}<br>` +
+        `Anchors: ${st.anchors} | Faces: ${faceSummary}`;
+    }
+
+    function rebuildModel(reframe = false) {
+      if (currentAsset) {
+        modelRoot.remove(currentAsset);
+        currentAsset = null;
+      }
+      if (!currentModule) return;
+
+      try {
+        const createFn = currentModule.createAsset || currentModule.default;
+        currentAsset = createFn(currentOpts);
+        currentAsset.traverse((obj) => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+          }
+        });
+        modelRoot.add(currentAsset);
+        currentAsset.updateMatrixWorld(true);
+        rebuildAnchorVisuals();
+        applyRigValues();
+        if (reframe) {
+          applyCameraPreset(currentPreset);
+        }
+        renderStats();
+        hideBanner();
+      } catch (err) {
+        console.error(err);
+        const hazard = HAZARDS[currentIndex];
+        showBanner(
+          `Error creating ${hazard.slug}.mjs`,
+          `<code>${err.message}</code>`,
+          true,
+          true
+        );
+        statsBox.innerHTML = `Build error: ${err.message}`;
+        budgetBadge.innerHTML = '';
+      }
+    }
+
+    function setRigAnimating(active) {
+      rigAnimating = active;
+      animateRigBtn.classList.toggle('active', active);
+      animateRigBtn.textContent = active ? 'Stop' : 'Animate';
+    }
+
+    function buildUIForModule() {
+      const rigObj = (currentModule && currentModule.rig) || {};
+      const paramsObj = (currentModule && currentModule.params) || {};
+
+      // Rig section
+      const rigSection = document.getElementById('rig-section');
+      const rigEl = document.getElementById('rig-controls');
+      rigEl.innerHTML = '';
+      rigState = {};
+      setRigAnimating(false);
+      rigAnimTime = 0;
+
+      const rigEntries = Object.entries(rigObj);
+      rigSection.style.display = rigEntries.length > 0 ? 'block' : 'none';
+
+      for (const [name, def] of rigEntries) {
+        const [r0, r1] = def.range;
+        const min = Math.min(r0, r1);
+        const max = Math.max(r0, r1);
+        const restVal = 0 >= min && 0 <= max ? 0 : r0;
+        rigState[name] = restVal;
+
+        const kind = def.type || 'hinge';
+        const step = kind === 'slide' ? 0.01 : 1;
+
+        const row = document.createElement('div');
+        row.className = 'control-row';
+        const label = document.createElement('label');
+        label.innerHTML =
+          `<span>${name} <span class="rig-tag">${kind} ${def.axis}</span></span>` +
+          `<span class="val" id="val-${name}">${formatRigVal(restVal, def)}</span>`;
+        const input = document.createElement('input');
+        input.type = 'range';
+        input.id = `slider-${name}`;
+        input.min = min;
+        input.max = max;
+        input.step = step;
+        input.value = restVal;
+        input.addEventListener('input', () => {
+          setRigAnimating(false);
+          rigState[name] = parseFloat(input.value);
+          const vEl = document.getElementById(`val-${name}`);
+          if (vEl) vEl.textContent = formatRigVal(rigState[name], def);
+          applyRigValues();
+        });
+        row.appendChild(label);
+        row.appendChild(input);
+        rigEl.appendChild(row);
+      }
+
+      // Params section
+      const paramSection = document.getElementById('param-section');
+      const paramEl = document.getElementById('param-controls');
+      const resetOptsRow = document.getElementById('reset-opts-row');
+      paramEl.innerHTML = '';
+      currentOpts = {};
+
+      const paramEntries = Object.entries(paramsObj);
+      paramSection.style.display = paramEntries.length > 0 ? 'block' : 'none';
+      resetOptsRow.style.display = paramEntries.length > 0 ? 'flex' : 'none';
+
+      const colorKeys = paramEntries.filter(([, d]) => d.type === 'color').map(([k]) => k);
+
+      // 1. Choice knobs (colorway, style, piece, etc.)
+      for (const [key, def] of paramEntries) {
+        if (def.type !== 'choice') continue;
+        const row = document.createElement('div');
+        row.className = 'control-row';
+        const lbl = document.createElement('label');
+        lbl.textContent = key.charAt(0).toUpperCase() + key.slice(1);
+        const sel = document.createElement('select');
+        sel.dataset.paramKey = key;
+        for (const opt of def.options || []) {
+          const o = document.createElement('option');
+          o.value = opt;
+          o.textContent = opt;
+          if (opt === def.default) o.selected = true;
+          sel.appendChild(o);
+        }
+        sel.addEventListener('change', () => {
+          if (key === 'colorway') {
+            for (const ck of colorKeys) delete currentOpts[ck];
+          }
+          currentOpts[key] = sel.value;
+          rebuildModel(false);
+        });
+        row.appendChild(lbl);
+        row.appendChild(sel);
+        paramEl.appendChild(row);
+      }
+
+      // 2. Number knobs (span, arm, etc.)
+      for (const [key, def] of paramEntries) {
+        if (def.type !== 'number') continue;
+        const row = document.createElement('div');
+        row.className = 'control-row';
+        const initVal = def.default ?? def.min ?? 0;
+        const lbl = document.createElement('label');
+        lbl.innerHTML =
+          `<span>${key.charAt(0).toUpperCase() + key.slice(1)}</span>` +
+          `<span class="val" id="param-val-${key}">${Number(initVal).toFixed(2)}u</span>`;
+        const input = document.createElement('input');
+        input.type = 'range';
+        input.dataset.paramKey = key;
+        input.min = def.min;
+        input.max = def.max;
+        input.step = def.step ?? 0.05;
+        input.value = initVal;
+        input.addEventListener('input', () => {
+          const num = parseFloat(input.value);
+          currentOpts[key] = num;
+          const vEl = document.getElementById(`param-val-${key}`);
+          if (vEl) vEl.textContent = `${num.toFixed(2)}u`;
+          rebuildModel(false);
+        });
+        row.appendChild(lbl);
+        row.appendChild(input);
+        paramEl.appendChild(row);
+      }
+
+      // 3. Color slots
+      if (colorKeys.length > 0) {
+        const colorGrid = document.createElement('div');
+        colorGrid.className = 'color-grid';
+        for (const [key, def] of paramEntries) {
+          if (def.type !== 'color') continue;
+          const item = document.createElement('div');
+          item.className = 'color-item';
+          const span = document.createElement('span');
+          span.textContent = key;
+          const picker = document.createElement('input');
+          picker.type = 'color';
+          picker.dataset.paramKey = key;
+          picker.value = def.default || '#cccccc';
+          picker.addEventListener('input', () => {
+            currentOpts[key] = picker.value;
+            rebuildModel(false);
+          });
+          item.appendChild(span);
+          item.appendChild(picker);
+          colorGrid.appendChild(item);
+        }
+        paramEl.appendChild(colorGrid);
+      }
+    }
+
+    async function loadHazard(index, forceReload = false) {
+      currentIndex = (index + HAZARDS.length) % HAZARDS.length;
+      modelSelect.selectedIndex = currentIndex;
+      const hazard = HAZARDS[currentIndex];
+      const spec = `./${hazard.slug}.mjs`;
+
+      if (currentAsset) {
+        modelRoot.remove(currentAsset);
+        currentAsset = null;
+      }
+      currentModule = null;
+      statsBox.innerHTML = `Loading <code>${hazard.slug}.mjs</code>...`;
+      budgetBadge.innerHTML = '';
+
+      try {
+        let mod;
+        if (!forceReload && moduleCache.has(hazard.slug)) {
+          mod = moduleCache.get(hazard.slug);
+        } else {
+          const url = forceReload ? `${spec}?t=${Date.now()}` : spec;
+          mod = await import(url);
+          moduleCache.set(hazard.slug, mod);
+        }
+        currentModule = mod;
+        buildUIForModule();
+        rebuildModel(true);
+      } catch (err) {
+        console.warn(`Could not load ${spec}:`, err);
+        document.getElementById('rig-section').style.display = 'none';
+        document.getElementById('param-section').style.display = 'none';
+        showBanner(
+          `${hazard.slug}.mjs not available yet`,
+          `Could not import <code>${spec}</code>. The module may still be building or has a syntax/import error.<br><span class="muted">${err.message}</span>`,
+          false,
+          true
+        );
+        statsBox.innerHTML = `Waiting for <code>${hazard.slug}.mjs</code>`;
+      }
+    }
+
+    // Wire up UI events
+    modelSelect.addEventListener('change', () => loadHazard(modelSelect.selectedIndex));
+    document.getElementById('prev-model').addEventListener('click', () => loadHazard(currentIndex - 1));
+    document.getElementById('next-model').addEventListener('click', () => loadHazard(currentIndex + 1));
+    document.getElementById('reload-model').addEventListener('click', () => loadHazard(currentIndex, true));
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyCameraPreset(btn.dataset.preset));
+    });
+
+    turntableToggle.addEventListener('change', () => {
+      controls.autoRotate = turntableToggle.checked;
+    });
+
+    turfToggle.addEventListener('change', () => {
+      turfStrip.visible = turfToggle.checked;
+    });
+
+    ballToggle.addEventListener('change', () => {
+      testBall.visible = ballToggle.checked;
+      ballPlacementWrap.style.display = ballToggle.checked ? 'block' : 'none';
+      updateTestBallPosition(0);
+    });
+
+    ballAnchorSelect.addEventListener('change', () => {
+      trackAnimTime = 0;
+      updateTestBallPosition(0);
+    });
+
+    anchorsToggle.addEventListener('change', () => {
+      anchorOverlayGroup.visible = anchorsToggle.checked;
+      updateAnchorMarkers();
+    });
+
+    animateRigBtn.addEventListener('click', () => {
+      setRigAnimating(!rigAnimating);
+    });
+
+    resetRigBtn.addEventListener('click', () => {
+      setRigAnimating(false);
+      rigAnimTime = 0;
+      if (!currentModule || !currentModule.rig) return;
+      for (const [name, def] of Object.entries(currentModule.rig)) {
+        const [r0, r1] = def.range;
+        const min = Math.min(r0, r1);
+        const max = Math.max(r0, r1);
+        const restVal = 0 >= min && 0 <= max ? 0 : r0;
+        rigState[name] = restVal;
+        const s = document.getElementById(`slider-${name}`);
+        if (s) s.value = restVal;
+        const v = document.getElementById(`val-${name}`);
+        if (v) v.textContent = formatRigVal(restVal, def);
+      }
+      applyRigValues();
+    });
+
+    resetOptsBtn.addEventListener('click', () => {
+      buildUIForModule();
+      rebuildModel(false);
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Expose programmatic API for automated verification / headless rendering
+    window.__PREVIEW_API__ = {
+      hazards: HAZARDS,
+      selectModel: async (slug) => {
+        const idx = HAZARDS.findIndex((h) => h.slug === slug);
+        if (idx >= 0) await loadHazard(idx, true);
+      },
+      setCameraPreset: (preset) => applyCameraPreset(preset),
+      setRig: (values) => {
+        setRigAnimating(false);
+        Object.assign(rigState, values);
+        applyRigValues();
+      },
+      setOpts: (opts) => {
+        currentOpts = { ...opts };
+        rebuildModel(false);
+      },
+      getStats: () => (currentAsset ? computeStats(currentAsset) : null),
+    };
+
+    window.__PREVIEW_READY__ = true;
+    await loadHazard(currentIndex);
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      if (rigAnimating && currentModule && currentModule.rig) {
+        rigAnimTime += dt;
+        for (const [name, def] of Object.entries(currentModule.rig)) {
+          const [r0, r1] = def.range;
+          let val;
+          if (def.type === 'spin') {
+            val = ((rigState[name] || 0) + dt * 90) % 360;
+          } else if (r0 < 0 && r1 > 0) {
+            const amp = Math.max(Math.abs(r0), Math.abs(r1));
+            val = Math.max(Math.min(r0, r1), Math.min(Math.max(r0, r1), Math.sin(rigAnimTime * 2.2) * amp));
+          } else {
+            const phase = 0.5 - 0.5 * Math.cos(rigAnimTime * 2.0);
+            val = r0 + (r1 - r0) * phase;
+          }
+          rigState[name] = val;
+          const s = document.getElementById(`slider-${name}`);
+          if (s) s.value = val;
+          const v = document.getElementById(`val-${name}`);
+          if (v) v.textContent = formatRigVal(val, def);
+        }
+        applyRigValues();
+      }
+
+      if (testBall.visible && ballAnchorSelect.value === '__track_anim__') {
+        updateTestBallPosition(dt);
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "note": "A story companion in the pool's shape (milestone 8, docs/design/m8-volume-two.md 7), for tests/companion-story-tier.test.js. Not a real entry: Volume Two's mallard joins the pool in its own change.",
+  "kind": {
+    "id": "story-fixture",
+    "asset": "duck-base",
+    "class": "home",
+    "tier": "story",
+    "opens": { "story": "volume-two:resumed" },
+    "size": 0.5,
+    "voice": { "hello": "compSay_duck_hello", "glad": "compSay_duck_glad", "polite": "compSay_duck_polite" },
+    "coats": [{ "id": "mallard", "word": "compCoat_golden", "params": { "plumage": "#8A6A48", "wing": "#6E5236" } }],
+    "lines": ["compLine_duck_1", "compLine_duck_2", "compLine_duck_3"],
+    "care": { "feed": [], "brush": [], "play": [] },
+    "standIn": { "body": "#8A6A48", "light": "#E7741B" }
+  }
+}

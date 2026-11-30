@@ -1,0 +1,44 @@
+// RETIRED. Nothing in the game reads or writes this any more: players never read each other's records
+// (docs/player-data.md). Kept, closed to everyone but admins, so old rows can be looked at. Do not bring it back.
+{
+  "name": "HoleRating",
+  "type": "object",
+  "properties": {
+    "hole_id": {
+      "type": "string"
+    },
+    "hole_owner_id": {
+      "type": "string",
+      "description": "User id of the hole's author, so their game can read the ratings"
+    },
+    "stars": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "hole_id",
+    "stars"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
