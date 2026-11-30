@@ -555,6 +555,26 @@ export function landCatch(state, { fish: caught, water, mm, day, claimed = () =>
 }
 
 // Something else came up: logged on the last page, never paid.
+// After the catch (the owner, 2026-11-30: planning doc fishing-catch-review-2026-11-30 and the mockups on the canvas
+// "Puttlandia: after the catch"). What kind of moment a catch is: a fish already in the log comes straight to the
+// board ("repeat"); a new one, a rare one and a legendary one each get a beat first, the camera on the citizen holding
+// it up, for CATCH_BEAT seconds (skippable). `isNew` is landCatch's.
+export const CATCH_MOMENTS = Object.freeze(["repeat", "new", "rare", "legendary"]);
+export const CATCH_BEAT = Object.freeze({ repeat: 0, new: 1.2, rare: 2, legendary: 3 });
+export function catchMoment(fish, isNew) {
+  if (fish?.legendary) return "legendary";
+  if (!isNew) return "repeat";
+  return fish?.rare ? "rare" : "new";
+}
+// The measuring board's ruler, in whole centimetres from 0: long enough for the biggest of the water's fish (its
+// legendary aside, which would shrink every other catch to a sliver), or for this catch's own range if longer, rounded
+// up to the next 10. Never under 30 (a minnow pond's ruler is still a ruler).
+export const RULER_LEAST = 30;
+export function rulerFor(waterFish, fish) {
+  const top = Math.max(0, ...(Array.isArray(waterFish) ? waterFish : []).filter((f) => !f?.legendary).map((f) => Number(f?.size?.[1]) || 0), Number(fish?.size?.[1]) || 0);
+  return Math.max(RULER_LEAST, Math.ceil(top / 10) * 10);
+}
+
 export function landJunk(state, what) {
   const f = fishingOf(state);
   return {

@@ -53,6 +53,7 @@ import { usePuttlandiaSession } from "@/lib/player-session";
 import { useSettings } from "@/lib/settings";
 import { Slot } from "@/lib/slots";
 import { weatherLabel, weatherOn } from "@/weather/weather";
+import { lovesWeather } from "@/rpg/companions/weather-likes";
 import { hasHome } from "@/rpg/home";
 import { updateState, useMinistryState } from "@/rpg/store";
 import { hasStory, markStory } from "@/lib/ledger";
@@ -520,14 +521,14 @@ export function HomeScreen({ tour = null, tryPiece = null } = {}) {
     // with a home of its own (the spectral stag's fairy ring) has no cup.
     let cup = 0;
     const specs = household
-      .map((entry) => companionSpec(entry, { ...placeAt.current[entry.id], ...routineFlags(state.ledger, entry.id, today), worn: wornOf(entry, held), ...(kindOf(entry.kind)?.tier === "fantasy" && !kindOf(entry.kind)?.home ? { perch: cup++ } : {}) }))
+      .map((entry) => companionSpec(entry, { ...placeAt.current[entry.id], ...routineFlags(state.ledger, entry.id, today), lovesWeather: lovesWeather(entry, weather), worn: wornOf(entry, held), ...(kindOf(entry.kind)?.tier === "fantasy" && !kindOf(entry.kind)?.home ? { perch: cup++ } : {}) }))
       .filter(Boolean);
     const offered = offerSpecs(offers);
     // A Provincial companion waiting in its travelling crate at the gate (step 6.10), its lid up while its certificate is open.
     const crate = crated.length ? [{ id: "crate", crate: true, open: paper?.tier === "provincial" }] : [];
     engine.setCompanions([...specs, ...offered, ...crate]);
     offered.forEach((spec) => engine.holdCompanion(spec.id, true));
-  }, [status, localEngine, household, offers, state.ledger, held, crated, paper]);
+  }, [status, localEngine, household, offers, state.ledger, held, crated, paper, weather]);
   // While the form is open: framed close on the three, the citizen out of the way.
   useEffect(() => {
     const engine = localEngine.current;

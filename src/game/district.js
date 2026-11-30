@@ -860,16 +860,16 @@ export function createDistrictEngine({ THREE, container, district, gate = null, 
       citizen.act(on ? null : "Sitting");
       return true;
     },
-    // Turn the camera for a layer: "bank", "photo" or null, as in town (src/game/framing.js). `whole`: a photo frame back
+    // Turn the camera for a layer: "bank", "catch", "photo" or null, as in town (src/game/framing.js). `whole`: a photo frame back
     // far enough for the landmark's height too, not only its ground (the best-view marker, owner 2026-11-28: the oak's
     // crown was cut off by the ground-sized frame).
-    frameSpot(spotId, kind, { whole = false } = {}) {
+    frameSpot(spotId, kind, { whole = false, lift = false, close = false } = {}) {
       const at = kind ? districtSpotPoint(district, spotId) || personPoint(spotId) : null;
       if (!at) {
         cam.setFrame(null);
         return false;
       }
-      if (kind === "bank") cam.setFrame({ kind, from: { x: at.x, z: at.z }, look: at.look });
+      if (kind === "bank" || kind === "catch") cam.setFrame({ kind, from: { x: at.x, z: at.z }, look: at.look, lift, close });
       else {
         // Back far enough for all of it: a spot's subject by its ground and height, a person at their own size.
         const subject = districtSpotSubject(district, spotId);
@@ -882,7 +882,7 @@ export function createDistrictEngine({ THREE, container, district, gate = null, 
       return Boolean(cam.framing());
     },
     // The picture as it is now (a JPEG Blob, or null), for src/lib/postcard.js.
-    capture: (aspect) => capturePicture({ renderer, scene, camera, canvas }, aspect),
+    capture: (aspect, options) => capturePicture({ renderer, scene, camera, canvas }, aspect, options),
     // Where a point is on screen, in the view's pixels: { x, y, visible }.
     screenOf(x, z, y = 1) {
       projected.set(x, y, z).project(camera);

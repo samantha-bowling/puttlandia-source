@@ -1396,6 +1396,8 @@ export function createTownEngine({ THREE, container, accessibility = {}, quality
     // At street level only the signs of places near enough to walk to, and in view, stay up: the street is the view.
     // The sign of the place being walked to stays up, since the hint says to tap it.
     if (visible && cam.kind() !== "overhead" && mode === "walk" && !cam.framing() && id.startsWith("building:") && id !== `building:${pendingBuilding}`) visible = depth < SIGN_NEAR && Math.abs(projected.x) < 1.05;
+    // The catch (fishing) faces back into town from the water: the picture is the citizen and their fish, no signs.
+    if (cam.framing()?.kind === "catch") visible = false;
     const { width: viewW, height: viewH } = cam.size();
     labels.push({ id, x: (projected.x * 0.5 + 0.5) * viewW, y: (-projected.y * 0.5 + 0.5) * viewH, visible, depth });
   }
@@ -1722,15 +1724,16 @@ export function createTownEngine({ THREE, container, accessibility = {}, quality
       citizen.act(on ? null : "Sitting");
       return true;
     },
-    // Turn the camera for a layer: "bank" (low over the water from the spot, for fishing), "photo" (a free
-    // framing round it, turned and zoomed by the player), or null for the usual view.
-    frameSpot(spotId, kind) {
+    // Turn the camera for a layer: "bank" (low over the water from the spot, for fishing), "catch" (from over the water
+    // at the citizen holding up a catch), "photo" (a free framing round it, turned and zoomed by the player), or null
+    // for the usual view.
+    frameSpot(spotId, kind, { lift = false, close = false } = {}) {
       const at = kind ? townSpotPoint(spotId) || personPoint(spotId) : null;
       if (!at) {
         cam.setFrame(null);
         return false;
       }
-      if (kind === "bank") cam.setFrame({ kind, from: { x: at.x, z: at.z }, look: at.look });
+      if (kind === "bank" || kind === "catch") cam.setFrame({ kind, from: { x: at.x, z: at.z }, look: at.look, lift, close });
       else {
         // Back far enough for all of it: a spot's subject by its ground and height, a person at their own size.
         const subject = townSpotSubject(spotId);
@@ -1739,7 +1742,7 @@ export function createTownEngine({ THREE, container, accessibility = {}, quality
       return Boolean(cam.framing());
     },
     // The picture as it is now (a JPEG Blob, or null), for src/lib/postcard.js.
-    capture: (aspect) => capturePicture({ renderer, scene, camera, canvas }, aspect),
+    capture: (aspect, options) => capturePicture({ renderer, scene, camera, canvas }, aspect, options),
     // Where a point is on screen, in the view's pixels: { x, y, visible }.
     screenOf(x, z, y = 1) {
       projected.set(x, y, z).project(camera);

@@ -65,6 +65,7 @@ import { PostOfficeFold } from "@/rpg/ui/PostFold";
 import { PostOfficeAppointment } from "@/rpg/ui/Appointment";
 import { PeregrineHome } from "@/rpg/ui/PeregrineHome";
 import { circularNotices, greetingOffers } from "@/rpg/promotion-news";
+import { companionOffers } from "@/rpg/companions/town-notice";
 import { setGazetteNotices } from "@/lib/gazette-notices";
 import { renderName } from "@/lib/names";
 import { PostOfficePromotion } from "@/rpg/ui/Promotion";
@@ -614,6 +615,8 @@ export function mount() {
   // A Commission's fanfare in town (milestone 4; the owner, 2026-11-17): townsfolk greet the new title in their first
   // line of the day, and the Gazette prints the Court Circular, the two days after it is filed.
   const stopGreetings = setOfferSource("rpg-promotion", () => greetingOffers(getState(), dayKey(), getSettings().lang));
+  // Townsfolk notice the companion coming along, now and then (owner, 2026-11-30; src/rpg/companions/town-notice.js).
+  const stopCompanionNotice = setOfferSource("rpg-companion", () => companionOffers(getState(), dayKey(), getSettings().lang));
   // Milestone 7: the town's word about a dealt province's postcard and part (B20).
   const stopArrivals = setOfferSource("rpg-arrivals", () => arrivalOffers(getState(), dayKey(), getSettings().lang));
   // Milestone 8: Volume Two's afterwards lines, once it is done (the Angler, the West Miller, the Sandcastle Architect).
@@ -669,6 +672,7 @@ export function mount() {
     stopEnding();
     stopCustoms();
     stopGreetings();
+    stopCompanionNotice();
     stopArrivals();
     stopAfterTwo();
     stopPeregrine();

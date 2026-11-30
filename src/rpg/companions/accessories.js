@@ -5,8 +5,9 @@
 // at Inseparable. What is worn is on the household entry, `worn: { neck, head, at }`, latest wins across devices
 // (src/lib/ministry-record.js). Putting one on never uses it up.
 //
-// Where they come from. Built here: the earned ones, never sold, worked out from progress and never stored: a
-// province's Freedom scarf in its colours, once the player has the Freedom of it. Waiting: the everyday ones at the
+// Where they come from. Built here: the earned ones, never sold, worked out from progress and never stored: the
+// Register tag, once a neck slot opens, and a province's Freedom scarf in its colours, once the player has the Freedom
+// of it. Waiting: the everyday ones at the
 // Pro Shop's Home & Garden counter (not built yet; the Catalogue kind `accessory` is appended for them) and a rival's
 // grudging rosette (step 6.8). Every kind is listed now so the page, the garden and the record already know them.
 import { isOpen } from "@/rpg/unlocks";
@@ -37,6 +38,9 @@ export const ACCESSORIES = Object.freeze([
 export const SLOTS = Object.freeze(["neck", "head"]);
 // Which slot each Unlocks row opens (the first open slot is the neck; the second, the head).
 export const SLOT_UNLOCK = Object.freeze({ neck: 1, head: 2 });
+// The bond step whose moment opens the neck slot (Firm friends: the Unlocks table's `per("bond", 2, "accessory:1:*")`,
+// src/rpg/unlocks.js; a test keeps the two in step). Its moment says the Register tag comes with it.
+export const NECK_BOND_STEP = 2;
 const HELD_ID = /^(bandana|bow|bell|hat|feathered|scarf|rosette|daisies|bowtie|tag|satchel|bobble|cap|goggles|partyhat)(:[a-z0-9-]{1,60})?$/;
 
 export const accessoryOf = (id) => ACCESSORIES.find((a) => a.id === String(id || "").split(":")[0]) || null;
@@ -44,10 +48,17 @@ export const accessoryOf = (id) => ACCESSORIES.find((a) => a.id === String(id ||
 // Whether a slot is open for a companion: by its Bond, through the Unlocks table.
 export const slotOpen = (slot, companionId, progress) => Boolean(SLOT_UNLOCK[slot]) && isOpen(`accessory:${SLOT_UNLOCK[slot]}:${companionId}`, progress);
 
+// The Register tag (owner, 2026-11-30): the Clerk issues one, in the Register's kraft and ink, the day any companion in
+// the household first reaches the bond that opens the neck slot, so that slot never opens on nothing. Earned, never
+// sold, worked out from progress like the Freedom scarf, and never stored. One fits every companion with a neck.
+export const REGISTER_TAG = Object.freeze({ id: "tag:register", accessory: "tag", colours: ["#D9B36C", "#1F1B4D"], register: true });
+export const registerTagHeld = (progress) => Object.keys(progress?.bond || {}).some((id) => slotOpen("neck", id, progress));
+
 // What the player holds: today, the earned ones only. `provinces`: [{ id, name, colors: { accent, wall } }].
+//   [{ id: "tag:register", accessory: "tag", colours, register: true }] once a neck slot has opened, then
 //   [{ id: "scarf:<province>", accessory: "scarf", colours: [accent, wall], province, name }]
 export function heldAccessories(progress, provinces = []) {
-  const out = [];
+  const out = registerTagHeld(progress) ? [{ ...REGISTER_TAG, colours: [...REGISTER_TAG.colours] }] : [];
   for (const province of provinces) {
     if (!province?.id || !isOpen(`keepsake:freedom:${province.id}`, progress)) continue;
     out.push({ id: `scarf:${province.id}`, accessory: "scarf", colours: [province.colors?.accent || "#F2B33D", province.colors?.wall || "#1F1B4D"], province: province.id, name: province.name || province.id });

@@ -186,7 +186,10 @@ describe("the new waters' fish", () => {
     expect(heldScale({ id: "netmender-crab" })).toBeGreaterThan(1.3);
     expect(heldScale({ id: "squelch-frog" })).toBeGreaterThan(1.2);
     expect(heldScale({ id: "the-wanderer" })).toBeCloseTo(1, 1);
-    for (const id of ["sound-moray", "toll-pike", "wheelwright-pike", "pikeman", "lockkeepers-pike", "starting-pistol-pike"]) expect(heldScale({ id }), id).toBe(1);
+    expect(heldScale({ id: "sound-moray" })).toBe(1);
+    // The pikes' slim barracuda bodies are held at their own height (the owner, 2026-11-30: a fish held a little over
+    // life size; at a koi's height they came out far longer than life).
+    for (const id of ["toll-pike", "wheelwright-pike", "pikeman", "lockkeepers-pike", "starting-pistol-pike"]) expect(heldScale({ id }), id).toBeCloseTo(0.58);
   });
 
   it("opens every water's landing the month the water arrives, never before, and never moves it", () => {

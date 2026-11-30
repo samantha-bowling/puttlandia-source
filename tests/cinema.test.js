@@ -158,6 +158,6 @@ describe("a shot", () => {
 
 describe("the moments' sounds", () => {
   it("keep their kinds", () => {
-    expect(MOMENT_SOUND_KINDS).toEqual(["groan", "claps", "stakes", "card", "arrive", "swish"]);
+    expect(MOMENT_SOUND_KINDS).toEqual(["groan", "claps", "stakes", "card", "arrive", "swish", "catch", "rare"]);
   });
 });

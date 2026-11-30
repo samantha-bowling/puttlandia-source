@@ -242,6 +242,7 @@ export function createCompanions({ THREE, scene, kit, reducedMotion = false, isD
       hop: 0, // seconds left of a hop
       hops: 0, // hops still to come
       wait: 2 + Math.random() * 4, // seconds before it next wanders
+      weatherIn: 4 + Math.random() * 4, // seconds before it next greets a weather it loves (only on such a day)
       look: 0, // a little head turn, wandering
       weights: {}, // joint -> degrees, eased toward the pose
       bodyNow: { y: 0, pitch: 0, z: 0 },
@@ -593,7 +594,7 @@ export function createCompanions({ THREE, scene, kit, reducedMotion = false, isD
       // stays where it is.
       else {
         const dressed = JSON.stringify(actor.spec.worn || []) !== JSON.stringify(spec.worn || []);
-        actor.spec = { ...actor.spec, inTime: Boolean(spec.inTime), settled: Boolean(spec.settled), worn: spec.worn, perch: spec.perch };
+        actor.spec = { ...actor.spec, inTime: Boolean(spec.inTime), settled: Boolean(spec.settled), lovesWeather: Boolean(spec.lovesWeather), worn: spec.worn, perch: spec.perch };
         if (dressed) dressActor(actor);
       }
     }
@@ -683,6 +684,9 @@ export function createCompanions({ THREE, scene, kit, reducedMotion = false, isD
   function comeFor(id, citizen) {
     const actor = actors.get(id);
     if (!actor) return;
+    // A lap still to start (a weather it loves, a welcome) gives way to being cared for (review 2026-11-30, 7).
+    delete actor.lapDelay;
+    delete actor.lapAfter;
     actor.doing = "stay";
     actor.pose = null;
     actor.face = { x: citizen.x, z: citizen.z };
@@ -810,6 +814,15 @@ export function createCompanions({ THREE, scene, kit, reducedMotion = false, isD
       actor.wait = 4;
       if (citizen) actor.heading = Math.atan2(citizen.x - actor.pos.x, citizen.z - actor.pos.z);
       welcome(actor);
+    }
+    // A weather it loves (src/rpg/companions/weather-likes.js): now and then, while it is out and about, it greets the
+    // day with the loved reaction, never asleep, never while being cared for or offered, never mid-walk.
+    if (actor.spec.lovesWeather && actor.doing === "potter" && !actor.waiting && !inRing && !Number.isInteger(actor.spec.perch) && !actor.path.length && actor.pose !== "sleep" && !night) {
+      actor.weatherIn -= dt;
+      if (actor.weatherIn <= 0 && actor.model) {
+        actor.weatherIn = 45 + Math.random() * 30;
+        react(actor.id, "loved");
+      }
     }
     // Waiting by the gate: it stays sitting there until the citizen comes in (greet).
     if (actor.doing === "potter" && !actor.waiting && !inRing) {

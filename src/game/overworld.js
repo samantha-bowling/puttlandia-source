@@ -633,8 +633,9 @@ export function createOverworldEngine({ THREE, container, world: initialWorld, c
     waterLine: (id) => pack.line(id),
     setPack: (spec) => pack.set(spec),
     // The bank camera at a stop (Ministry Permits' fishing): low behind the citizen, looking past the float, the car
-    // held still while it lasts. `kind` "bank", or null (or no stop) for the view back. True when framed.
-    frameStop(stopId, kind) {
+    // held still while it lasts. `kind` "bank", "catch" (from the water at the citizen holding up a catch), "view" (the
+    // Mere's postcard camera), or null (or no stop) for the view back. True when framed.
+    frameStop(stopId, kind, { lift = false, close = false } = {}) {
       const stop = kind ? waterside.stopOf(stopId) : null;
       if (!stop) {
         view.setFrame(null);
@@ -655,6 +656,18 @@ export function createOverworldEngine({ THREE, container, world: initialWorld, c
       }
       const dx = stop.cast.x - stop.bank.x;
       const dz = stop.cast.z - stop.bank.z;
+      // The catch (the owner, 2026-11-30): the other way round, from out over the water at the citizen stood holding
+      // up what they caught, close, low and a little to one side, the picture centred a little out from them so they
+      // sit in its upper part, clear of the panel.
+      if (kind === "catch") {
+        const yaw = Math.atan2(dx, dz) - 0.3;
+        // With `lift` (the board up over the lower half), the picture centres further out towards the camera, so the
+        // citizen stands higher in it.
+        const out = lift ? 0.3 : 0.05;
+        view.setFrame({ x: stop.bank.x + dx * out, z: stop.bank.z + dz * out, yaw, width: (close ? 5 : 7) * S, pitch: 14 });
+        setLook(false);
+        return true;
+      }
       // From behind the citizen and a little to one side, so they sit to one side of the picture and the float
       // is above the middle.
       const yaw = Math.atan2(-dx, -dz) + 0.35;
@@ -666,7 +679,7 @@ export function createOverworldEngine({ THREE, container, world: initialWorld, c
       return true;
     },
     // The picture as it is now (a JPEG Blob, or null), for a fish's photograph.
-    capture: (aspect) => capturePicture({ renderer, scene, camera, canvas }, aspect),
+    capture: (aspect, options) => capturePicture({ renderer, scene, camera, canvas }, aspect, options),
     // A placed thing's box on screen: { x, y, width, height, inView }, or null.
     // A landmark of the map's own ("landmark:<stop>:rowboat", the Mere's postcard view) or a placed thing's box on
     // screen: { x, y, width, height, inView }, or null.

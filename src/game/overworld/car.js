@@ -8,8 +8,9 @@ import { BUZZ, buzz } from "@/lib/haptics";
 import { NEAR_GREEN, ROAD_HALF_WIDTH, ROAD_Y, WATER } from "../overworld-ground";
 import { loadAssetModule, loadHelperModule, spawnAsset } from "../polyfork";
 import { dressCar } from "../car-finish";
-import { CAR_SEATS, boatMetres, clipTo, placeInBoat, placeInCar, poseRider, rideOf, seatFromBox } from "../companion-ride";
+import { CAR_SEATS, boatMetres, clipTo, dozeOf, placeInBoat, placeInCar, poseRider, rideOf, seatFromBox } from "../companion-ride";
 import { cleanWorn, createWear } from "../companion-wear";
+import { createPoser } from "../companion-rig";
 import { CAR_RADIUS, NEAR_TOWN, S, clamp, shortest } from "./constants";
 
 // How close to a water stop's parking place counts as pulled up there.
@@ -21,6 +22,12 @@ import { BOAT_CLEAR, ROW_ACCEL, ROW_DRAG, ROW_SPEED, ROW_TURN, afloatAt, dockNea
 // The Far Rower's rowboat (the Mere's own, drawn at the jetty by roadside.js), at the map's scale of props.
 const BOAT_ASSET = "wooden-rowboat-916981";
 const BOAT_LENGTH = 3.4 * 1.5 * S;
+// A companion along dozes off in the passenger seat once the car has stood still this long (owner, 2026-11-30;
+// rpg-design 12.2's "naps in the car"), and wakes the moment it moves. Drawing only.
+const NAP_AFTER = 10;
+// The doze: its chin drops over its sit (degrees, added to the riding pose and taken off again on waking). The model is
+// re-posed where it is, never rebuilt, so nothing flickers and its head stays at the window (review 2026-11-30, 3, 4).
+const DOZE = Object.freeze({ Neck: 44, Head: 34 }); // the owner chose the deeper doze from the render bench, 2026-11-30
 
 // Driving. Metres and seconds. (The map is drawn MAP_SCALE larger than the car; the car is quicker for it,
 // so a province is still a short drive.)
@@ -252,9 +259,22 @@ export function createCar({ THREE, scene, standard, mesh, shade, shadows, dispos
   let riderGroup = null;
   let riderLoad = 0;
   let riderFree = null; // frees a companion's clipped materials
+  let napping = false; // the companion along is dozing (NAP_AFTER)
+  let riderJoints = null; // the companion rider's posed joints, while it is drawn
+  let dozed = false; // whether DOZE is turned on riderJoints now
+  let dozeBy = 1; // its kind's doze depth (dozeOf)
+  const doze = createPoser(THREE);
+  function setDoze(on) {
+    if (!riderJoints || on === dozed) return;
+    for (const [name, degrees] of Object.entries(DOZE)) doze.turn(riderJoints, name, (on ? degrees : -degrees) * dozeBy);
+    dozed = on;
+  }
+  let still = 0; // seconds the car has stood still
   let carSeat = null; // the car's place for a companion (CAR_SEATS, or worked out from its box)
   let carAsset = null;
   function dropRider() {
+    riderJoints = null;
+    dozed = false;
     if (riderGroup) {
       riderGroup.parent?.remove(riderGroup);
       disposeTree(riderGroup);
@@ -358,6 +378,10 @@ export function createCar({ THREE, scene, standard, mesh, shade, shadows, dispos
         disposeTree(g);
         riderGroup = posed.group;
         riderGroup.visible = !afloat;
+        // Its joints, for a doze; one that rides standing keeps its own stance and never dozes.
+        dozeBy = dozeOf(spec.kind);
+        riderJoints = ride.pose !== "stand" && dozeBy > 0 && posed.joints?.size ? posed.joints : null;
+        setDoze(napping);
         shadows(riderGroup);
       })
       .catch(() => {});
@@ -373,6 +397,9 @@ export function createCar({ THREE, scene, standard, mesh, shade, shadows, dispos
     }
     if (JSON.stringify(clean) === JSON.stringify(rider)) return;
     rider = clean;
+    // Someone new in the seat arrives awake.
+    napping = false;
+    still = 0;
     placeRider();
     placeBoatRider();
   }
@@ -960,6 +987,14 @@ export function createCar({ THREE, scene, standard, mesh, shade, shadows, dispos
     const change = target - car.speed;
     car.speed += afloat ? clamp(change, -ROW_DRAG * dt, ROW_ACCEL * dt) : clamp(change, -BRAKING * dt, tune.accel * dt);
     if (car.speed < 0.02) car.speed = 0;
+    // A nap in the passenger seat: only ashore, only for a companion (a passenger on a fare stays awake).
+    if (!afloat && rider && !rider.pose) {
+      still = car.speed > 0 ? 0 : still + dt;
+      if (still >= NAP_AFTER !== napping) {
+        napping = !napping;
+        setDoze(napping);
+      }
+    }
     car.heading = shortest(car.heading + turn * dt);
     car.steer += (clamp(turn / TURN_RATE, -1, 1) * 0.5 - car.steer) * Math.min(1, dt * 10);
 

@@ -11,9 +11,10 @@ import { tapPlaced, usePlaced } from "@/lib/placed";
 //                                  the walk was overtaken by another)
 //   sitAt(spot, { nudge }?)        the same, then sits down facing it; the next walk stands the citizen up
 //   holdUp(on)                     a seated citizen stands where they are to hold something up, and sits back down
-//   frame(spot, "bank" | "photo")  turns the camera for the layer; frame(null) gives the view back
+//   frame(spot, "bank" | "catch" | "photo", { lift }?)  turns the camera for the layer; frame(null) gives the view back
+//                                  ("catch" with lift: the citizen high in the picture, over a panel)
 //   photo(spot)                    frame(spot, "photo")
-//   capture(aspect?)               a promise of the picture as it is now (a JPEG Blob, or null)
+//   capture(aspect?, { centerY }?)  a promise of the picture as it is now (a JPEG Blob, or null), centred on centerY
 //   screenOf(x, z, y?)             where a point is on screen
 //   boundsOf(id)                   a placed thing's, a spot's subject's, or a person's box on screen (a person's says
 //                                  whether they face the camera); whereIs and frame take a person's key too
@@ -69,9 +70,9 @@ export function useSceneErrands({ engineRef, place, ready, onClear = null, onMom
       sitAt: (spot, options) => go("sitAt", spot, options),
       // A seated citizen stands to hold something up (true), and sits back down (false).
       holdUp: (on) => Boolean(engine()?.holdUp?.(Boolean(on))),
-      frame: (spot, mode) => Boolean(engine()?.frameSpot?.(spot, mode || null)),
+      frame: (spot, mode, options) => Boolean(engine()?.frameSpot?.(spot, mode || null, options)),
       photo: (spot) => Boolean(engine()?.frameSpot?.(spot, "photo")),
-      capture: (aspect) => engine()?.capture?.(aspect) || Promise.resolve(null),
+      capture: (aspect, options) => engine()?.capture?.(aspect, options) || Promise.resolve(null),
       screenOf: (x, z, y) => engine()?.screenOf?.(x, z, y) || null,
       boundsOf: (id) => engine()?.boundsOf?.(id) || null,
       // Clear the scene's own controls away while a layer frames a picture (the viewfinder), and back.

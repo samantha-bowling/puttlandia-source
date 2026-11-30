@@ -79,6 +79,11 @@ export function rideOf(kind, where = "car", carAsset = null) {
   };
 }
 
+// How deep a kind dozes in a parked car, times car.js's DOZE (owner, 2026-11-30): 1 for every kind not listed. The
+// antlered two doze gentler: at full depth their antlers tip sideways (the render bench of 2026-11-30).
+export const DOZES = Object.freeze({ "royal-hart": 0.6, "spectral-stag": 0.6 });
+export const dozeOf = (kind) => (kind && Object.hasOwn(DOZES, kind) ? DOZES[kind] : 1);
+
 // Poses a companion's model for a ride and stands it in a group: scaled so its longest side on the ground is `metres`,
 // its feet at the group's floor, posed from its joints (a model with no joints keeps its own stance). Returns
 // { group, head(), joints, neckFit, headFit, model }: head() is the head's place in the group's parent (call after

@@ -416,8 +416,8 @@ function WorldScreen() {
       // A river's line, and a layer's pack of ducks on it (Ministry Permits' marshal's drive): drawing only.
       waterLine: (id) => engineRef.current?.waterLine?.(id) || null,
       pack: (spec) => engineRef.current?.setPack?.(spec ?? null),
-      frame: (stopId, kind) => Boolean(engineRef.current?.frameStop?.(stopId, kind || null)),
-      capture: (aspect) => engineRef.current?.capture?.(aspect) || Promise.resolve(null),
+      frame: (stopId, kind, options) => Boolean(engineRef.current?.frameStop?.(stopId, kind || null, options)),
+      capture: (aspect, options) => engineRef.current?.capture?.(aspect, options) || Promise.resolve(null),
       boundsOf: (id) => engineRef.current?.boundsOf?.(id) || null,
       clear: (on) => setLayerClear(Boolean(on)),
       // Boating (src/game/overworld/boat.js): the docks a boat can reach, putting out from one, rowing by water to

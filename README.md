@@ -40,8 +40,8 @@ Made by [Samantha Bowling](https://samantha-bowling.com).
 
 | Measure | Count |
 | --- | --- |
-| Game source (`src/`, JavaScript and JSX) | about 182,000 lines |
-| Tests | 370 test files |
+| Game source (`src/`, JavaScript and JSX) | about 183,000 lines |
+| Tests | 372 test files |
 | Design and engineering docs (`docs/`) | 73 files, about 23,700 lines |
 | Hand-made 3D models (`models/`) | 123 files |
 | Hand-built province districts | 24 |

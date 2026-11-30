@@ -1,6 +1,6 @@
 // THE SPECTATOR (Ministry Permits milestone 6, step 6.17; docs/design/m6-companions-conversations-desk.md 1.10): a
 // companion sitting on the grass beside the tee, facing the cup, watching the ball. It stands at a good putt and
-// does its short cheer on a hole-in (an Ace on Appeal holes out too).
+// does its short cheer on a hole-in (an Ace on Appeal holes out too). Its head drops for a moment at a splash.
 //
 // DRAWING ONLY. It has no collider and the physics never hears of it: it stands outside every pad (and so every wall
 // and planter, which are on the pads), off the scenery, and never in a putt's path. It is not drawn on the hole
@@ -18,6 +18,9 @@ import { cleanWorn, createWear } from "../companion-wear";
 
 const ASSET = /^[a-z0-9-]{3,80}$/;
 const MARGIN = 1.1; // course units clear of a pad's edge: past its plinth and wall
+// How long its head drops for a splash, and how far (degrees, on top of its sit).
+const DROOP = 1.8;
+const DROOP_JOINTS = Object.freeze({ Neck: 40, Head: 32 }); // the owner chose the deeper drop from the render bench, 2026-11-30
 export const SPECTATOR_SCALE = 1.35; // course units to a companion-size metre (the citizen is 2.35 units tall)
 
 // A spec, cleaned: null unless it names an asset and a size.
@@ -75,6 +78,12 @@ export function createSpectator({ THREE, scene, hole, world, lowEnd, interactive
   let wasMoving = false;
   let wasSunk = false;
   let t = 0;
+  // A little sympathy (owner, 2026-11-30): its head drops for a moment when the ball goes in the water. Read from the
+  // world, never written to it (AGENTS.md rule 4: it changes nothing in play). Not for going over par: the world's
+  // count is every swing, and only the card knows what a mulligan or a waiver took off (review 2026-11-30, 2).
+  let droop = 0; // seconds left of a droop
+  let droopBy = 0; // how far into it (0 to 1)
+  let seenPenalties = 0;
   // Its joints once its model is in, and how far into its sit it is (0 standing, 1 sat): it sits on the grass, and
   // stands up for a good putt or a hole-in (2026-11-30: before, it only stood with a slight tip).
   const poser = createPoser(THREE);
@@ -159,6 +168,10 @@ export function createSpectator({ THREE, scene, hole, world, lowEnd, interactive
   // Each frame: it watches the ball; stands when a putt stops near the cup; hops on a hole-in.
   // `aceOn`: the ace parade has its own copy by the cup, so the one by the tee steps out of the shot.
   function update(dt, { aceOn = false } = {}) {
+    // A splash: once for each new penalty stroke, counted even before it is drawn, so a model arriving late does not
+    // droop for something already past (review 2026-11-30, 6). A restart puts the count back to 0.
+    if (world.penalties > seenPenalties && !world.sunk && body) droop = DROOP;
+    seenPenalties = world.penalties;
     if (!holder || !body) return;
     holder.visible = !aceOn;
     t += dt;
@@ -166,6 +179,10 @@ export function createSpectator({ THREE, scene, hole, world, lowEnd, interactive
     wasSunk = world.sunk;
     if (wasMoving && !world.moving && !world.sunk && Math.hypot(world.ball.x - hole.cup.x, world.ball.z - hole.cup.z) < 1.4) stood = 2;
     wasMoving = world.moving;
+    if (stood > 0 || hop > 0) droop = 0;
+    droop = Math.max(0, droop - dt);
+    const droopWant = droop > 0 ? 1 : 0;
+    droopBy = reducedMotion ? droopWant : droopBy + (droopWant - droopBy) * Math.min(1, dt * 5);
     stood = Math.max(0, stood - dt);
     hop = Math.max(0, hop - dt);
     // Turn its head to the ball while it rolls (the whole body, gently: it is a small figure).
@@ -182,6 +199,8 @@ export function createSpectator({ THREE, scene, hole, world, lowEnd, interactive
       sat = reducedMotion ? want : sat + (want - sat) * Math.min(1, dt * 6);
       poser.rest(joints);
       for (const [name, degrees] of Object.entries(sitPose.joints || {})) poser.turn(joints, name, degrees * sat);
+      // Its head drops (turns add up: this goes on top of the sit; a joint its body plan lacks is skipped).
+      if (droopBy > 0.001) for (const [name, degrees] of Object.entries(DROOP_JOINTS)) poser.turn(joints, name, degrees * droopBy);
       const lift = hop > 0 ? Math.abs(Math.sin(t * 9)) * size * 0.35 : 0;
       body.position.y = (sitPose.body?.y || 0) * size * sat + lift;
       body.position.z = (sitPose.body?.z || 0) * size * sat;
@@ -189,7 +208,7 @@ export function createSpectator({ THREE, scene, hole, world, lowEnd, interactive
       return;
     }
     body.position.y = hop > 0 ? Math.abs(Math.sin(t * 9)) * size * 0.35 : stood > 0 ? size * 0.08 : 0;
-    body.rotation.x = stood > 0 || hop > 0 ? 0 : 0.08;
+    body.rotation.x = stood > 0 || hop > 0 ? 0 : 0.08 + 0.14 * droopBy;
   }
 
   return {

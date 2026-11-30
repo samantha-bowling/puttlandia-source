@@ -110,10 +110,10 @@ export function createWaterside({ THREE, scene, standard, mesh, disposeTree, pal
     const d = Math.hypot(dx, dz) || 1;
     const face = Math.atan2(dx, dz);
     if (entry.params?.at === "cast") return { x: stop.cast.x, z: stop.cast.z, y: WATER, face };
-    // Stood on the deck (the citizen up to hold a fish), and in their hands: a step in front at chest height, side on.
+    // Stood on the deck (the citizen up to hold a fish), and in their hands: in front of them at chest height, side on.
     if (entry.params?.at === "stand") return { x: stop.bank.x, z: stop.bank.z, y: stop.bank.y, face };
     if (entry.params?.hands) {
-      const held = handsPoint({ x: stop.bank.x, z: stop.bank.z, face }, { reach: 0.5 * PROP_SCALE, forward: 0.15 * PROP_SCALE, height: 1.2 * PROP_SCALE });
+      const held = handsPoint({ x: stop.bank.x, z: stop.bank.z, face }, { reach: 0, forward: 0.45 * PROP_SCALE, height: 0.95 * PROP_SCALE });
       return { ...held, y: stop.bank.y + held.y };
     }
     // At Hazard's plaque (the Mere's jetty): on its post, facing the way the plaque faces (the coelacanth's brass

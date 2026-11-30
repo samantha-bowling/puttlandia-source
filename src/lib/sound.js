@@ -1334,6 +1334,16 @@ const MOMENT_SOUNDS = {
   },
   // A sheet pulled away (the statue's unveiling): a cloth swish.
   swish: (s) => s._noise({ type: "bandpass", freq: [800, 3200], q: 0.9, level: 0.1, dur: 0.35, attack: 0.05 }),
+  // A fish new to the log held up (fishing's catch beat, the owner, 2026-11-30): four soft rising notes, a little above
+  // the music, under the paper kinds.
+  catch: (s) => {
+    [392, 523.25, 659.25, 783.99].forEach((freq, i) => s._tone({ wave: "triangle", freq, level: 0.07, dur: 0.32, at: i * 0.09, attack: 0.01 }));
+    s._tone({ wave: "sine", freq: 1567.98, level: 0.02, dur: 0.5, at: 0.27, attack: 0.02 });
+  },
+  // A rare one held up: after the catch's four notes, a bright five-note run a step higher, as soft.
+  rare: (s) => {
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => s._tone({ wave: "triangle", freq, level: 0.06, dur: 0.34, at: 0.45 + i * 0.075, attack: 0.01 }));
+  },
 };
 export const MOMENT_SOUND_KINDS = Object.freeze(Object.keys(MOMENT_SOUNDS));
 Object.assign(SoundManager.prototype, {

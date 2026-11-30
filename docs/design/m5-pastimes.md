@@ -728,6 +728,27 @@ Where the build differs from the above, or leaves something for later:
     so the float, the plop, the buzz and the rhythms on the card are the tell.
   - **Guards** (adversarial review the same day): no strike in the first half second of a cast, so a double tap on
     Cast again is not a "too keen" miss; Cast again, Let it go and Photograph wait for a photograph being taken. A new fish, the first cast and a fish taking pity still get the brass "Strike!". Screen readers still hear it.
+- **After the catch** (the owner, 2026-11-30: planning doc fishing-catch-review-2026-11-30 and the canvas "Puttlandia:
+  after the catch"):
+  - **The catch camera** (`kind: "catch"` in `src/game/framing.js`; the map's `frameStop(stop, "catch")`): from a few
+    metres out over the water, a little to one side, at the citizen stood holding the fish up. It holds through the
+    beat and the board (with `lift` on the board, so the citizen and the fish sit above the panel), goes back to the
+    bank on Cast again or Let it go, and the town's building signs stay down while it holds.
+  - **The fish is held in front** of the citizen at chest height, side on across them (`handsPoint`, was out to their
+    right at the shoulder), at `HELD_LARGER` (1.5) times its length (`heldHeight` in `fish-looks.js`; it was about four
+    times). The pikes' slim barracuda bodies are held at their own height (`SLIM_TALL`).
+  - **The beat**, by kind of catch (`catchMoment`, `CATCH_BEAT`): a repeat goes straight to the board with the pencil;
+    a fish new to the log gets 1.2 s with "Caught!", its name, its length and Hazard's note over a soft scrim at the
+    top, a NEW TO THE LOG stamp beside the citizen, and four soft notes (`playMoment("catch")`); a rare one 2 s, a
+    RARE SIGHTING stamp and a bright run after (`playMoment("rare")`); a legendary one 3 s, ONE FOR THE BOOKS (the
+    coelacanth's first: PROVED RIGHT) and the ace fanfare. A tap, Space or Enter skips it; the board's keys wait
+    400 ms after it rises so a second tap never lets the fish go unseen.
+  - **The board** draws the fish to scale on a ruler as long as the water's biggest fish, its legendary aside
+    (`rulerFor`, at least 30 cm, to the next 10), with a dashed "your best" mark on a smaller catch; the length once
+    ("56.6 cm · about 6 scorecards"); what it paid as chips, with "Your best" and "Caught N times". On a computer the
+    ruler sits beside the words, and Hazard's notes take the height of the card beside them (no empty stripe).
+  - **The photograph** is taken from the catch camera, cropped round the fish held up (`capture(aspect, { centerY,
+    tall })`), so the photo corner shows the citizen and their catch, not their back.
 - **On the pad** a heavy rest's reel zone is solid and darker and the reel spins slower; a sprinter's is tinted gold
   (seen with reduced motion too) and spins faster. The status says which ("It's sulking. Keep reeling.", "Short rest.
   Reel in fast!"), Hazard's run lines are chosen by temper, and his rest lines by the rest's tone.

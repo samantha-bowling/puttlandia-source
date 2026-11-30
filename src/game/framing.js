@@ -3,6 +3,11 @@
 //
 // A frame is null (the usual view, following the citizen) or one of:
 //   { kind: "bank", from: { x, z }, look: { x, z } }  low over the water from where the citizen sits, for fishing
+//   { kind: "catch", from: { x, z }, look: { x, z }, lift? }
+//                                                      the other way round: from over the water, at the citizen stood
+//                                                      on the bank holding up a catch (fishing, the owner, 2026-11-30);
+//                                                      `lift` sets them high in the picture, over the board's panel;
+//                                                      `close` comes nearer, for a narrow (phone) view
 //   { kind: "photo", around: { x, z }, r? }           a free framing round a place of size r (metres): the player's drag turns it
 //                                                      and their pinch zooms it, as the garden's Photo does
 //   { kind: "talk", person: { x, z, h? }, citizen: { x, z }, shot: "two" | "reverse", far? }
@@ -11,7 +16,7 @@
 //                                                      person's; `far` keeps a stand-in at a medium distance
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
-export const FRAME_KINDS = Object.freeze(["bank", "photo", "talk", "stage"]);
+export const FRAME_KINDS = Object.freeze(["bank", "photo", "talk", "stage", "catch"]);
 
 // A frame as the cameras keep it, or null for anything they cannot use. PURE.
 export function cleanFrame(frame) {
@@ -21,6 +26,11 @@ export function cleanFrame(frame) {
     const from = point(frame.from);
     const look = point(frame.look);
     return from && look ? { kind: "bank", from, look } : null;
+  }
+  if (frame.kind === "catch") {
+    const from = point(frame.from);
+    const look = point(frame.look);
+    return from && look ? { kind: "catch", from, look, lift: Boolean(frame.lift), close: Boolean(frame.close) } : null;
   }
   if (frame.kind === "talk") {
     const person = point(frame.person);
@@ -68,6 +78,10 @@ export function frameGoal(frame, view, goalPos, goalLook) {
     goalPos.set(frame.from.x + bx * 1.9 - bz * 1.0, 1.9, frame.from.z + bz * 1.9 + bx * 1.0);
     return;
   }
+  if (frame.kind === "catch") {
+    catchGoal(frame, goalPos, goalLook);
+    return;
+  }
   if (frame.kind === "talk") {
     talkGoal(frame, goalPos, goalLook);
     return;
@@ -80,6 +94,24 @@ export function frameGoal(frame, view, goalPos, goalLook) {
   const up = distance * 0.22 * clamp(view.tilt, 0.55, 1.6);
   goalLook.set(frame.around.x, mid, frame.around.z);
   goalPos.set(frame.around.x + Math.sin(view.yaw) * distance, mid + up, frame.around.z + Math.cos(view.yaw) * distance);
+}
+
+// The catch: the citizen stood on the bank, holding up what they caught, seen from a few metres out over the water
+// and a little to one side, a little above eye height. For the beat (nothing over the picture but its words at the
+// top) the camera looks at their middle (CATCH.lookY), so they stand in the middle of it; with `lift` (the board up,
+// over the lower half) it looks lower (CATCH.liftY), so they and the fish sit in the upper half. PURE apart from the
+// two vectors.
+// `close` (a phone held upright, a narrow view) comes in to CATCH.closeOut, so the citizen is as big in it.
+export const CATCH = Object.freeze({ out: 4.2, closeOut: 3.0, side: 0.8, up: 1.7, lookY: 1.05, liftY: 0.45, lookOut: 0.35 });
+export function catchGoal(frame, goalPos, goalLook) {
+  const dx = frame.look.x - frame.from.x;
+  const dz = frame.look.z - frame.from.z;
+  const d = Math.hypot(dx, dz) || 1;
+  const fx = dx / d; // the way the citizen faces: out over the water
+  const fz = dz / d;
+  const out = frame.close ? CATCH.closeOut : CATCH.out;
+  goalPos.set(frame.from.x + fx * out - fz * CATCH.side, CATCH.up, frame.from.z + fz * out + fx * CATCH.side);
+  goalLook.set(frame.from.x + fx * CATCH.lookOut, frame.lift ? CATCH.liftY : CATCH.lookY, frame.from.z + fz * CATCH.lookOut);
 }
 
 // The bank's camera with a clear view: a few places over the citizen's shoulder, nearest the usual one first, each
@@ -122,22 +154,32 @@ export function clearBank(THREE, scene, frame) {
   return frame;
 }
 
-// The picture as it is now, cropped to `aspect` (width over height) from the middle of the view: a JPEG Blob, or
+// The picture as it is now, cropped to `aspect` (width over height) from the middle of the view (or, with `centerY`,
+// a share of the view's height from its top, centred there, as far as the view allows: a catch held up in the upper
+// part of the picture, the owner 2026-11-30), and with `tall` no taller than that share of the view: a JPEG Blob, or
 // null. Drawn straight after a render, so the drawing buffer is still there to read. As the garden's
 // (src/game/home.js capture), for src/lib/postcard.js.
-export function capturePicture({ renderer, scene, camera, canvas }, aspect = 4 / 5) {
+// Where a crop `h` tall starts in a view `full` tall: centred, or centred on `centerY` (a share of `full`) and kept
+// inside the view. PURE.
+export function cropTop(full, h, centerY = null) {
+  if (!Number.isFinite(centerY)) return (full - h) / 2;
+  return Math.max(0, Math.min(full - h, centerY * full - h / 2));
+}
+export function capturePicture({ renderer, scene, camera, canvas }, aspect = 4 / 5, { centerY = null, tall = 1 } = {}) {
   try {
     renderer.render(scene, camera);
     let w = canvas.width;
     let h = w / aspect;
-    if (h > canvas.height) {
-      h = canvas.height;
+    // `tall`: at most this share of the view's height, so a subject in a wide view fills the picture.
+    const most = canvas.height * (Number.isFinite(tall) ? Math.max(0.2, Math.min(1, tall)) : 1);
+    if (h > most) {
+      h = most;
       w = h * aspect;
     }
     const out = document.createElement("canvas");
     out.width = Math.round(Math.min(1600, w));
     out.height = Math.round(out.width / aspect);
-    out.getContext("2d").drawImage(canvas, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h, 0, 0, out.width, out.height);
+    out.getContext("2d").drawImage(canvas, (canvas.width - w) / 2, cropTop(canvas.height, h, centerY), w, h, 0, 0, out.width, out.height);
     return new Promise((resolve) => out.toBlob((blob) => resolve(blob || null), "image/jpeg", 0.9));
   } catch {
     return Promise.resolve(null);
@@ -223,7 +265,7 @@ export function clearTalk(THREE, scene, frame) {
 }
 
 // How fast a camera eases into a frame: a conversation's shots quicker than the usual follow (about half a second).
-export const frameRate = (frame) => (frame?.kind === "talk" ? 6.5 : 3.2);
+export const frameRate = (frame) => (frame?.kind === "talk" ? 6.5 : frame?.kind === "catch" ? 5 : 3.2);
 
 // Where the citizen stands to talk: speaking distance from the person, on the side they come from. PURE.
 export function speakingPoint(person, citizen, distance = TALK_LENS.speaking) {

@@ -91,10 +91,12 @@ export function townPlacedPoint(spotId, nudge = 0, { bank = false, hands = false
   return { x: at.x, z: at.z, face: Math.atan2(stand.x - at.x, stand.z - at.z) };
 }
 
-// In the citizen's hands as they stand at a spot (a fish held up for its photograph): held out to their right at
-// shoulder height, a little forward, side on, so the bank camera (behind and to one side) sees it whole beside them
-// rather than behind their head. Shared with the districts (src/game/district/spots.js) and the map's waters.
-export function handsPoint(stand, { reach = 0.5, forward = 0.15, height = 1.2 } = {}) {
+// In the citizen's hands as they stand at a spot (a fish held up for its photograph): held in front of them at chest
+// height, side on across them, a step out so it clears their front (the owner, 2026-11-30: seen from the catch camera,
+// which faces the citizen, a fish held out to the side read as off beside them). `reach` is to their right, `forward`
+// out in front, `height` where the fish's underside is. Shared with the districts (src/game/district/spots.js) and
+// the map's waters.
+export function handsPoint(stand, { reach = 0, forward = 0.45, height = 0.95 } = {}) {
   const fx = Math.sin(stand.face);
   const fz = Math.cos(stand.face);
   return { x: stand.x + fz * reach + fx * forward, z: stand.z - fx * reach + fz * forward, y: height, face: stand.face + Math.PI / 2 };

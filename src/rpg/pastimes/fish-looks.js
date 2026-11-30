@@ -262,11 +262,29 @@ const KIT_FAT = (size) => (0.86 + 0.34 * size) / (0.86 + 0.34 * 0.3);
 // their defaults): the crab taller than it is long, the frog squat, the turtle as wide across its flippers as it is
 // long. Each is held as tall as a koi whose length is that longest side, so a creature of a size is about as big in
 // the hands as a koi of it; the crab, which would be held at 2.4 times a koi's height by that, no higher than
-// HELD_MOST (a 6 to 12 cm crab is already held at the smallest fish's height). The pikes and the moray are long, held
-// as they always have been, at a koi's height.
+// HELD_MOST (a 6 to 12 cm crab is already held at the smallest fish's height). The moray is long, held
+// as it always has been, at a koi's height.
 const BODY_TALL = Object.freeze({ "hermit-crab-base": 1.101, "frog-base": 0.645, "sea-turtle-base": 0.458 });
 const HELD_MOST = 1.5;
+// How tall a fish is held up, in metres, for its length `mm` (the owner, 2026-11-30): HELD_LARGER times its real size,
+// a little larger than life so it reads in the hands (it was held at about four times), between HELD_SHORTEST and
+// HELD_TALLEST. `fit` is heldScale's. Every fish is fitted by its height (Fishing.jsx); a koi stands KOI_TALL of its
+// length, and so is the measure for the rest.
+export const HELD_LARGER = 1.5;
+const HELD_SHORTEST = 0.05;
+const HELD_TALLEST = 1.2;
+export function heldHeight(mm, fit = 1) {
+  const length = (Math.max(0, Number(mm) || 0) / 1000) * HELD_LARGER;
+  return Math.max(HELD_SHORTEST, Math.min(HELD_TALLEST, length * KOI_TALL * (Number(fit) > 0 ? Number(fit) : 1)));
+}
+// The barracuda bodies the pikes are built on are slim: about 0.58 of a koi's height for their length, side on, as
+// their pictures measure (public/fish: 0.309 of their length tall, a koi about 0.5). Held as tall as a koi of their
+// length they came out much longer than life; held at their own height they are as long as they are (the owner,
+// 2026-11-30: a fish held a little over life size).
+const SLIM_TALL = Object.freeze({ "barracuda-base": 0.58, "great-barracuda-8dd12b": 0.58 });
 export const heldScale = (fish) => {
+  const slim = SLIM_TALL[LOOKS[fish?.id]?.[0]];
+  if (slim) return slim;
   const body = BODY_TALL[LOOKS[fish?.id]?.[0]];
   if (body) return Math.min(HELD_MOST, body / KOI_TALL);
   const shape = LOOKS[fish?.id]?.[2] || genShape(fish);

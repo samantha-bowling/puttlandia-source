@@ -59,8 +59,11 @@ import {
   anglerTip,
   ANGLER_BODY,
   shadowAt,
+  catchMoment,
+  CATCH_BEAT,
+  rulerFor,
 } from "@/rpg/pastimes/fishing";
-import { bodyOf, heldScale, lookOf, pictureOf } from "@/rpg/pastimes/fish-looks";
+import { bodyOf, heldHeight, heldScale, lookOf, pictureOf } from "@/rpg/pastimes/fish-looks";
 import { COLOR, VAR } from "@/design/tokens";
 
 // Fishing's screens (docs/design/m5-pastimes.md 2; the canvas's Fishing boards):
@@ -196,7 +199,7 @@ function FishingHost({ errands, place, district, lang }) {
       // A fish's shadow coming in to the float before the nibbles (its size the catch's: shadowOf in fishing.js).
       if (float?.shadow) out.push({ id: "shadow", place, spot: sitting.spot, height: SHADOW_METRES[float.shadow.size] || SHADOW_METRES.small, params: { shape: "shadow", swim: float.shadow.swim } });
       // Held up for its photograph: the citizen stands, the fish in their hands.
-      if (held) out.push({ id: "held", place, spot: sitting.spot, asset: held.body, height: Math.max(0.25, Math.min(1.2, held.mm / 600)) * (held.fit || 1), params: { hands: true, color: held.tint, cap: held.tint, model: held.look } });
+      if (held) out.push({ id: "held", place, spot: sitting.spot, asset: held.body, height: heldHeight(held.mm, held.fit), params: { hands: true, color: held.tint, cap: held.tint, model: held.look } });
     }
     return out;
   }, [met, waters, place, sitting, float, held]);
@@ -239,7 +242,7 @@ function FishingHost({ errands, place, district, lang }) {
   );
 
   if (!met || !sitting) return null;
-  return <AtTheWater water={sitting.water} errands={errands} onFloat={setFloat} onHold={setHeld} onLeave={stand} lang={lang} />;
+  return <AtTheWater water={sitting.water} errands={errands} onFloat={setFloat} onHold={setHeld} onCatchView={(on, close) => errands.frame(sitting.spot, on ? "catch" : "bank", { lift: on === "board", close })} heldId={`${SOURCE}:held`} onLeave={stand} lang={lang} />;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -304,7 +307,7 @@ export function MapFishing({ errands, near, world, lang }) {
       out.push({ id: "rod", spot: sitting.spot, nudge: 3, asset: "propped-fishing-rod-072978", height: 1.4, params: { color: "#8A5A2B", cap: "#8A5A2B" } });
       if (float) out.push({ id: "float", spot: sitting.spot, height: 0.22, dip: float.dip, sunk: Boolean(float.sunk), params: { at: "cast", color: COLOR.paper, cap: RED_TIP } });
       if (float?.shadow) out.push({ id: "shadow", spot: sitting.spot, height: SHADOW_METRES[float.shadow.size] || SHADOW_METRES.small, params: { at: "cast", shape: "shadow", swim: float.shadow.swim } });
-      if (held) out.push({ id: "held", spot: sitting.spot, asset: held.body, height: Math.max(0.25, Math.min(1.2, held.mm / 600)) * (held.fit || 1), params: { hands: true, color: held.tint, cap: held.tint, model: held.look } });
+      if (held) out.push({ id: "held", spot: sitting.spot, asset: held.body, height: heldHeight(held.mm, held.fit), params: { hands: true, color: held.tint, cap: held.tint, model: held.look } });
     }
     return out.map((entry) => ({ ...entry, source: MAP_SOURCE }));
   }, [met, stops, open, proved, sitting, float, held]);
@@ -390,7 +393,7 @@ export function MapFishing({ errands, near, world, lang }) {
 
   if (!met || !sitting) return null;
   // (From the boat, never the coelacanth: it bites only at Hazard's jetty, the owner, 2026-11-23.)
-  return <AtTheWater water={sitting.water} legend={sitting.spot !== "boat"} leaveLabel={sitting.spot === "boat" ? "boatWeigh" : "fishLeave"} errands={errands} onFloat={setFloat} onHold={setHeld} onLeave={stand} lang={lang} />;
+  return <AtTheWater water={sitting.water} legend={sitting.spot !== "boat"} leaveLabel={sitting.spot === "boat" ? "boatWeigh" : "fishLeave"} errands={errands} onFloat={setFloat} onHold={setHeld} onCatchView={(on, close) => errands?.frame?.(sitting.spot, on ? "catch" : "bank", { lift: on === "board", close })} heldId={`${MAP_SOURCE}:held`} onLeave={stand} lang={lang} />;
 }
 
 // The map's card at a water's stop: the water's name, Hazard's word on it, and "Sit and fish" (or why not yet).
@@ -461,7 +464,7 @@ function onPlacedTapFor(source, listener) {
 // At the water: the box, the wait, the board, the notes
 // ---------------------------------------------------------------------------------------------------------------
 
-function AtTheWater({ water, legend = true, leaveLabel = "fishLeave", errands, onFloat, onHold, onLeave, lang }) {
+function AtTheWater({ water, legend = true, leaveLabel = "fishLeave", errands, onFloat, onHold, onCatchView, heldId = null, onLeave, lang }) {
   const state = useMinistryState();
   const wide = useWideScreen();
   const today = dayKey();
@@ -469,6 +472,17 @@ function AtTheWater({ water, legend = true, leaveLabel = "fishLeave", errands, o
   const [under, setUnder] = useState(false); // the float is under: Strike!
   const [quiet, setQuiet] = useState(false); // a fish the log knows: the pad says nothing, the float tells
   const [fight, setFight] = useState(null); // { fight, bite, how } while a big one is played
+  // The catch beat (the owner, 2026-11-30): the kind of moment ("new", "rare", "legendary") while it shows, before the
+  // board. A repeat catch has none.
+  const [beat, setBeat] = useState(null);
+  // Where the camera is: on the bank (false), or on the citizen holding up a catch from over the water, for the beat
+  // ("beat", them in the middle) or the board ("board", them high in the picture, over the panel).
+  const catchViewOn = useRef(false);
+  const catchView = (on) => {
+    if (catchViewOn.current === on) return;
+    catchViewOn.current = on;
+    onCatchView?.(on, !wide); // nearer on a phone's narrow view
+  };
   const [cast, setCast] = useState(null); // { bite, at (ms) }
   const [line, setLine] = useState(null); // the status line under the float
   const [result, setResult] = useState(null);
@@ -511,6 +525,8 @@ function AtTheWater({ water, legend = true, leaveLabel = "fishLeave", errands, o
 
   const doCast = () => {
     clearTimers();
+    setBeat(null);
+    catchView(false);
     setResult(null);
     setNotes(false);
     onHold(null);
@@ -628,8 +644,11 @@ function AtTheWater({ water, legend = true, leaveLabel = "fishLeave", errands, o
       });
     }
     reportFacts(out.facts);
-    soundFX.playPaper("pencil");
+    const moment = catchMoment(bite.fish, out.isNew);
     setResult({
+      moment,
+      times: out.entry?.n || 1,
+      bestMm: out.entry?.best || bite.mm,
       how,
       fish: bite.fish,
       mm: bite.mm,
@@ -641,7 +660,25 @@ function AtTheWater({ water, legend = true, leaveLabel = "fishLeave", errands, o
       proved: out.proved,
     });
     onHold({ body: bodyOf(bite.fish), tint: bite.fish.tint, look: lookOf(bite.fish), mm: bite.mm, fit: heldScale(bite.fish) });
+    // The camera turns to the citizen holding it up, for the beat and the board, so the photograph is of them too.
+    catchView(CATCH_BEAT[moment] ? "beat" : "board");
     setPhase("caught");
+    // A repeat comes straight to the board with the pencil; a new, rare or legendary one is held up first (skippable),
+    // each a little bigger, every sound only a little above the music.
+    if (!CATCH_BEAT[moment]) {
+      soundFX.playPaper("pencil");
+      return;
+    }
+    setBeat(moment);
+    if (moment === "legendary") soundFX.playFanfare();
+    else soundFX.playMoment("catch");
+    if (moment === "rare") soundFX.playMoment("rare");
+    later(CATCH_BEAT[moment], () => skipBeat());
+  };
+  // The beat over: the board rises and the camera lifts the citizen above it.
+  const skipBeat = () => {
+    setBeat(null);
+    if (catchViewOn.current) catchView("board");
   };
 
   // A strike before the pull is seen is too keen; after, it is timed from the pull as shown.
@@ -669,6 +706,20 @@ function AtTheWater({ water, legend = true, leaveLabel = "fishLeave", errands, o
     return () => window.removeEventListener("keydown", key);
   });
 
+  // Space or Enter (or a tap anywhere) skips the catch beat to the board.
+  useEffect(() => {
+    if (!beat) return undefined;
+    // Held keys too: a strike's Enter held down must neither skip the beat by repeating nor click what comes next.
+    const key = (event) => {
+      if (event.key === " " || event.key === "Enter") {
+        event.preventDefault();
+        if (!event.repeat) skipBeat();
+      }
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [beat]);
+
   // While the picture is taken the fish stays held up: Cast again and Let it go wait for it (adversarial review
   // 2026-11-28, item 2: casting mid-capture photographed the empty bank over the fish's last picture).
   const [snapping, setSnapping] = useState(false);
@@ -680,7 +731,14 @@ function AtTheWater({ water, legend = true, leaveLabel = "fishLeave", errands, o
       soundFX.playShutter();
       buzz(BUZZ.shutter);
       await new Promise((resolve) => setTimeout(resolve, 450));
-      const big = await errands.capture(4 / 3);
+      // Centred on the fish held up (it sits in the upper part of the view, clear of the panel), not the middle.
+      const box = heldId ? errands.boundsOf?.(heldId) : null;
+      const tall = typeof window !== "undefined" ? window.innerHeight : 0;
+      const seen = box && box.inView !== false && tall > 0;
+      const centerY = seen ? (box.y + box.height / 2) / tall : null;
+      // About the citizen's height round the fish (a fish held up is about a fifth of them, give or take).
+      const share = seen ? Math.min(1, Math.max(0.35, (box.height / tall) * 4.5)) : 1;
+      const big = await errands.capture(4 / 3, { centerY, tall: share });
       const blob = await smallPicture(big);
       if (blob) await keepFishPicture(taken.fish.id, blob, { day: today, mm: taken.mm });
       reportFact("photo.taken", { subject: "fish", fish: taken.fish.id });
@@ -693,6 +751,8 @@ function AtTheWater({ water, legend = true, leaveLabel = "fishLeave", errands, o
     if (snapping) return;
     soundFX.playSplash();
     onHold(null);
+    setBeat(null);
+    catchView(false);
     setLine(t("fishReleased", lang));
     setResult(null);
     setPhase("box");
@@ -707,6 +767,7 @@ function AtTheWater({ water, legend = true, leaveLabel = "fishLeave", errands, o
   };
   const leave = () => {
     clearTimers();
+    catchViewOn.current = false; // the host gives the view back as it stands the citizen up
     shadow.current = null;
     onFloat(null);
     onHold(null);
@@ -721,7 +782,7 @@ function AtTheWater({ water, legend = true, leaveLabel = "fishLeave", errands, o
   useEffect(() => {
     if (document.activeElement === leaveKey.current) return;
     water$.current?.querySelector("[data-autofocus]")?.focus({ preventScroll: true });
-  }, [phase, notes, fight]);
+  }, [phase, notes, fight, beat]);
   const escape = useRef(null);
   escape.current = () => (notes ? setNotes(false) : leave());
   useEffect(() => {
@@ -743,18 +804,20 @@ function AtTheWater({ water, legend = true, leaveLabel = "fishLeave", errands, o
   ) : phase === "fight" && fight ? (
     <FightRow key={fight.bite.mm} {...fight} state={state} wide={wide} onTurn={dip} onLanded={() => landed(fight.bite, fight.how)} lang={lang} />
   ) : null;
-  if (phase === "caught") main = <MeasuringBoard result={result} busy={snapping} onPhoto={photograph} onRelease={letGo} onCastAgain={letGoAndCast} lang={lang} />;
+  if (phase === "caught") main = <MeasuringBoard result={result} ruler={rulerFor(fishOf(water), result?.fish)} wide={wide} busy={snapping} onPhoto={photograph} onRelease={letGo} onCastAgain={letGoAndCast} lang={lang} />;
   if (phase === "missed") main = <Missed result={result} onCast={doCast} lang={lang} />;
   if (phase === "junk") main = <Junk result={result} onCast={doCast} lang={lang} />;
   if (!wide && notes && phase === "box") main = <PhoneNotes onBack={() => setNotes(false)} lang={lang}>{page}</PhoneNotes>;
 
   return (
     <div ref={water$} data-testid="fishing" className="pointer-events-none fixed inset-0 z-dialog text-ink">
-      <button ref={leaveKey} type="button" aria-label={t(leaveLabel, lang)} onClick={leave} className="pointer-events-auto absolute left-4 top-[max(1.4rem,env(safe-area-inset-top))] flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-lip">
+      <button ref={leaveKey} type="button" aria-label={t(leaveLabel, lang)} onClick={leave} className="pointer-events-auto absolute left-4 z-hud top-[max(1.4rem,env(safe-area-inset-top))] flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-lip">
         <ChevronLeft aria-hidden="true" className="h-6 w-6" strokeWidth={2.8} />
       </button>
       {phase === "wait" && <span className="sr-only">{t("fishFloat", lang)}</span>}
-      {row ? (
+      {phase === "caught" && beat && result?.fish ? (
+        <CatchBeat result={result} moment={beat} wide={wide} onSkip={skipBeat} lang={lang} />
+      ) : row ? (
         <div className={cn("pointer-events-auto absolute inset-x-0 mx-auto rounded-[26px]", wide ? "bottom-4 w-[min(1120px,94vw)] p-4" : "bottom-[max(0.75rem,env(safe-area-inset-bottom))] w-[calc(100%-20px)] max-w-[460px] p-3")} style={OILCLOTH}>
           <div className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-4 py-1 text-speech font-bold text-[#4A3300]" style={{ ...NEWS, ...BRASS_FACE }}>
             {waterName(water, lang)}
@@ -762,9 +825,13 @@ function AtTheWater({ water, legend = true, leaveLabel = "fishLeave", errands, o
           {row}
         </div>
       ) : wide ? (
-        <div className="pointer-events-auto absolute inset-x-0 bottom-4 mx-auto grid max-h-[calc(100dvh-6rem)] w-[min(1120px,94vw)] grid-cols-[1fr_1fr] items-end gap-5 rounded-[26px] p-4" style={OILCLOTH}>
+        // The notes take the height of what stands beside them (the box or the board), scrolling within it, so the two
+        // cards line up top and bottom with no empty stripe over the notes (the owner, 2026-11-30).
+        <div className="pointer-events-auto absolute inset-x-0 bottom-4 mx-auto grid max-h-[calc(100dvh-6rem)] w-[min(1120px,94vw)] grid-cols-[1.15fr_1fr] items-stretch gap-5 rounded-[26px] p-4" style={OILCLOTH}>
           <div className="max-h-[calc(100dvh-8rem)] min-w-0 overflow-y-auto rounded-key">{main}</div>
-          <div className="max-h-[calc(50vh-2rem)] min-w-0 overflow-y-auto rounded-control">{page}</div>
+          <div className="relative min-h-[300px] min-w-0">
+            <div className="absolute inset-0 overflow-y-auto rounded-control">{page}</div>
+          </div>
         </div>
       ) : (
         <div className="pointer-events-auto absolute inset-x-0 bottom-0 mx-auto w-full max-w-[460px] px-3 pb-[max(0.9rem,env(safe-area-inset-bottom))]">{main}</div>
@@ -784,7 +851,7 @@ function TackleBox({ water, today, state, paid, firstEver, onCast, onNotes, line
         {tf("fishWaterPlate", lang, { water: waterName(water, lang) })}
       </div>
       {done && (
-        <p aria-hidden="true" className="absolute right-4 top-3 m-0 -rotate-6 text-[20px] leading-none text-white/85" style={HAND}>
+        <p aria-hidden="true" className="absolute right-4 top-3 m-0 -rotate-6 text-name leading-none text-white/85" style={HAND}>
           {t("fishPaidDone", lang)}
         </p>
       )}
@@ -808,7 +875,7 @@ function TackleBox({ water, today, state, paid, firstEver, onCast, onNotes, line
           ))}
         </ul>
       </div>
-      <p role="status" aria-live="polite" className="m-0 mt-3 min-h-5 text-center text-[14px] font-bold text-white/90">
+      <p role="status" aria-live="polite" className="m-0 mt-3 min-h-5 text-center text-note font-bold text-white/90">
         {line || (done ? t("fishPaidDoneLine", lang) : tf("fishPaidCount", lang, { n: paid }))}
       </p>
       <div className="mt-3 flex gap-2">
@@ -878,7 +945,7 @@ function WaitRow({ water, today, state, under: down, quiet = false, onStrike, wi
         {t("fishRhythmsHere", lang)}
       </p>
       {known.length ? (
-        <ul className={cn("m-0 list-none p-0 leading-[1.2]", wide ? "text-[21px]" : "text-name")} style={{ ...HAND, color: PENCIL }}>
+        <ul className={cn("m-0 list-none p-0 leading-[1.2]", wide ? "text-head" : "text-name")} style={{ ...HAND, color: PENCIL }}>
           {known.map((f) => (
             <li key={f.id} className="flex flex-wrap items-center gap-x-2">
               {fishName(f, lang)} <Rhythm rhythm={f.rhythm} lang={lang} />
@@ -1170,49 +1237,134 @@ function FightRow({ fight, bite, state, wide, onTurn, onLanded, lang }) {
   return <Row wide={wide} card={card} pad={pad} />;
 }
 
-// Caught: the brass measuring board with the fish, its length and Hazard's note; Photograph, Cast again (the fish goes
-// back and the line out at once), or just Let it go (back to the box).
-function MeasuringBoard({ result, busy = false, onPhoto, onRelease, onCastAgain, lang }) {
+// The catch beat (the owner, 2026-11-30; the canvas "Puttlandia: after the catch"): for a fish new to the log, a rare
+// one or a legendary one, a second or three with the camera on the citizen holding it up, before the board. "Caught!",
+// its name, its length and Hazard's note at the top, a stamp beside, and nothing at the bottom (the fish is the
+// picture). A tap anywhere, Space or Enter goes straight to the board.
+const STAMP = { new: ["fishStampNew", RED_TIP], rare: ["fishStampRare", TIN], legendary: ["fishStampLegend", COLOR.ink] };
+function CatchBeat({ result, moment, wide, onSkip, lang }) {
   const { fish, mm } = result;
-  const cards = Math.max(1, Math.round(mm / 100));
+  const [stampKey, stampColor] = result.proved ? ["fishProved", RED_TIP] : STAMP[moment] || STAMP.new;
+  const size = `${tf("fishLength", lang, { cm: cmOf(mm) })}.`;
+  const stamp = (
+    <span className={cn("block rotate-[8deg] rounded-tile border-[4px] bg-paper/95 px-3 py-1 font-display font-bold uppercase leading-none tracking-wider", wide ? "text-key" : "text-speech")} style={{ borderColor: stampColor, color: stampColor }}>
+      {t(stampKey, lang)}
+    </span>
+  );
   return (
-    <section data-testid="fish-caught" className="relative overflow-hidden rounded-key p-4 shadow-sheet" style={{ background: PAPER }}>
-      {result.proved && (
-        <p aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/3 m-0 -rotate-12 text-center text-[52px] font-bold text-pop-deep/70" style={HAND}>
-          {t("fishProved", lang)}
-        </p>
+    <button type="button" data-testid="fish-beat" data-autofocus onClick={onSkip} aria-label={`${t("fishCaughtBeat", lang)} ${fishName(fish, lang)}, ${size} ${t(stampKey, lang)}. ${t(wide ? "fishBeatKey" : "fishBeatTap", lang)}`} className="pointer-events-auto absolute inset-0 block h-full w-full cursor-pointer border-0 bg-transparent p-0 text-left">
+      {/* A soft scrim down from the top, so the words read over a bright scene. */}
+      <span aria-hidden="true" className={cn("pointer-events-none absolute inset-x-0 top-0 animate-fade-in", wide ? "h-[42%]" : "h-[46%]")} style={{ background: "linear-gradient(180deg, rgba(31,27,77,0.55) 0%, rgba(31,27,77,0.32) 55%, rgba(31,27,77,0) 100%)" }} />
+      <span aria-hidden="true" className={cn("absolute inset-x-0 flex animate-pop-in flex-col items-center gap-1.5 px-4 text-center", wide ? "top-6" : "top-[max(4.5rem,calc(env(safe-area-inset-top)+3.5rem))]")}>
+        <span className="rounded-full bg-paper px-4 py-1 font-display text-name font-bold uppercase tracking-wide text-turf-dark shadow-[0_3px_0_#054F38]">{t("fishCaughtBeat", lang)}</span>
+        <span className={cn("font-display font-bold leading-[1.05] text-paper", wide ? "text-[48px]" : "text-page")} style={{ textShadow: `0 3px 0 ${COLOR.ink}, 0 0 18px rgba(31,27,77,0.35)` }}>
+          {fishName(fish, lang)}
+        </span>
+        <span className={cn("max-w-[34rem] rounded-tile bg-paper/90 px-3 leading-[1.15]", wide ? "text-title" : "text-head")} style={{ ...HAND, color: COLOR.ink }}>
+          {size} {result.proved ? t("fishCoelacanthLine", lang) : fishNote(fish, lang)}
+        </span>
+        {!wide && <span className="mt-1 animate-pop-in" style={{ animationDelay: "0.35s" }}>{stamp}</span>}
+      </span>
+      {/* The stamp beside the citizen, as if pressed on the picture (on a phone, under the words: beside the citizen it
+          would cover the fish). */}
+      {wide && <span aria-hidden="true" className="absolute right-[12%] top-[40%] animate-pop-in" style={{ animationDelay: "0.35s" }}>{stamp}</span>}
+      <span aria-hidden="true" className="absolute inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] mx-auto w-fit rounded-full bg-paper px-4 py-2 text-read font-extrabold text-[#3D3A63] shadow-[0_3px_0_rgba(31,27,77,0.25)]">
+        {t(wide ? "fishBeatKey" : "fishBeatTap", lang)}
+      </span>
+    </button>
+  );
+}
+
+// The measuring board's ruler: `cm` long, ticks every 5 cm (every 10 past 100), numbered every 10 (every 20 past 100).
+function RulerTicks({ cm }) {
+  const step = cm > 100 ? 10 : 5;
+  const every = cm > 100 ? 20 : 10;
+  const marks = [];
+  for (let at = 0; at <= cm; at += step) marks.push(at);
+  return (
+    <div aria-hidden="true" className="relative h-7">
+      {marks.map((at) => (
+        <span key={at} className="absolute top-0" style={{ left: `${(at / cm) * 100}%` }}>
+          <span className={cn("absolute left-0 w-[2px] -translate-x-1/2 bg-[#4A3300]", at % every ? "h-2" : "h-3.5")} />
+          {at % every === 0 && <span className="absolute left-0 top-[14px] -translate-x-1/2 text-fine font-extrabold leading-none text-[#4A3300]">{at}</span>}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+const BOARD_SETTLE = 400; // ms after the board rises before its keys answer
+// How much of a fish's picture its fish fills across (the pictures have a margin round the fish: public/fish).
+const PICTURE_FILL = 0.9;
+
+// Caught: the brass measuring board, the fish on it to scale against a ruler as long as the water's biggest fish (the
+// owner, 2026-11-30), its length once, Hazard's note, what it paid as chips; Photograph, Cast again (the fish goes back
+// and the line out at once), or just Let it go (back to the box). On a computer the ruler sits beside the words.
+function MeasuringBoard({ result, ruler = 60, wide = false, busy = false, onPhoto: photo, onRelease: release, onCastAgain: castAgain, lang }) {
+  const { fish, mm } = result;
+  // Its keys wait a moment after it rises, so a second tap meant for the beat (or the tap that ended it) never lets
+  // the fish go unseen (adversarial review 2026-11-30, item 3).
+  const shownAt = useRef(performance.now());
+  const settled = (act) => () => {
+    if (performance.now() - shownAt.current >= BOARD_SETTLE) act();
+  };
+  const onPhoto = settled(photo);
+  const onRelease = settled(release);
+  const onCastAgain = settled(castAgain);
+  const cards = Math.max(1, Math.round(mm / 100));
+  const cm = cmOf(mm);
+  const across = Math.min(100, ((mm / 10 / ruler) * 100) / PICTURE_FILL);
+  const best = result.bestMm > mm ? result.bestMm : 0;
+  const stamp = result.proved ? ["fishProved", RED_TIP] : result.moment && result.moment !== "repeat" ? STAMP[result.moment] : null;
+  const board = (
+    <div className="relative rounded-lg px-3 pb-2 pt-1" style={BRASS_FACE} role="img" aria-label={`${tf("fishRuler", lang, { cm: ruler })}: ${fishName(fish, lang)}, ${tf("fishLength", lang, { cm })}`}>
+      <RulerTicks cm={ruler} />
+      {/* As tall as the fish is: its picture is twice as wide as it is tall, so a small catch makes a short board. */}
+      <div className="relative mt-1" style={{ paddingBottom: `${across / 2}%`, minHeight: best > 0 ? 44 : 24 }}>
+        {best > 0 && (
+          <>
+            <span aria-hidden="true" className="absolute bottom-0 top-0 border-l-[3px] border-dashed" style={{ left: `${Math.min(100, (best / 10 / ruler) * 100)}%`, borderColor: RED_TIP }} />
+            <span aria-hidden="true" className={cn("absolute top-0 whitespace-nowrap text-name font-bold leading-none", best / 10 / ruler > 0.6 ? "-translate-x-full pr-1.5" : "pl-1.5")} style={{ ...HAND, color: RED_TIP, left: `${Math.min(100, (best / 10 / ruler) * 100)}%` }}>
+              {tf("fishBestMark", lang, { cm: cmOf(best) })}
+            </span>
+          </>
+        )}
+        <FishPicture fish={fish} caught className="absolute bottom-0 left-0 aspect-[2/1]" style={{ width: `${across}%` }} label={fishName(fish, lang)} />
+      </div>
+      <p className="m-0 mt-1 font-display text-name font-bold text-[#4A3300]">
+        {tf("fishLength", lang, { cm })} <span className="font-sans text-note font-extrabold">{cards === 1 ? `· ${t("fishScorecardOne", lang).toLowerCase()}` : `· ${tf("fishScorecards", lang, { n: cards }).toLowerCase()}`}</span>
+      </p>
+    </div>
+  );
+  const words = (
+    <>
+      {stamp && (
+        <span className="w-fit -rotate-2 rounded-md border-[3px] px-2 py-0.5 font-display text-fine font-bold uppercase leading-tight tracking-wider" style={{ borderColor: stamp[1], color: stamp[1] }}>
+          {t(stamp[0], lang)}
+        </span>
       )}
-      <p className="m-0 text-note font-extrabold uppercase tracking-wide text-[#6B6890]">{t("fishCaughtTitle", lang)}</p>
-      <h2 className="m-0 mt-0.5 text-[26px] font-bold leading-[1.1]" style={NEWS}>
+      <h2 className="m-0 text-title font-bold leading-[1.1]" style={NEWS}>
         {fishName(fish, lang)}
       </h2>
-      <div className="relative mt-3 rounded-lg px-3 pb-2 pt-6" style={BRASS_FACE}>
-        <div aria-hidden="true" className="absolute inset-x-3 top-1 flex justify-between">
-          {Array.from({ length: 21 }, (_, i) => (
-            <span key={i} className={cn("w-px bg-[#4A3300]", i % 5 ? "h-2" : "h-3.5")} />
-          ))}
-        </div>
-        <FishPicture fish={fish} caught className="mx-auto h-24 w-[92%]" label={fishName(fish, lang)} />
-        <div className="mt-1 flex items-baseline justify-between text-[#4A3300]">
-          <span className="text-key font-extrabold">{tf("fishLength", lang, { cm: cmOf(mm) })}</span>
-          <span className="text-note font-bold" style={NEWS}>
-            {t("fishMeasure", lang)}
-          </span>
-        </div>
-      </div>
-      <p className="m-0 mt-1 text-right text-note font-bold text-[#6B6890]">{cards === 1 ? t("fishScorecardOne", lang) : tf("fishScorecards", lang, { n: cards })}</p>
-      <p className="m-0 mt-2 text-[20px] leading-[1.15]" style={{ ...HAND, color: PENCIL }}>
+      <p className="m-0 text-head leading-[1.12]" style={{ ...HAND, color: PENCIL }}>
         {result.proved ? t("fishCoelacanthLine", lang) : fishNote(fish, lang)}
       </p>
-      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[18px] leading-tight" style={{ ...HAND, color: PENCIL }}>
-        {result.isNew && <span className="font-bold text-turf-dark">{t("fishNew", lang)}</span>}
-        {result.logPaid && <span>{t("fishNewPay", lang)}</span>}
-        {result.best && <span className="font-bold">{t("fishBest", lang)}</span>}
-        {result.paid && <span>{tf("fishPaidCatch", lang, { coins: PAY.catch })}</span>}
-        {result.pity && <span>{t("fishPity", lang)}</span>}
-        {result.photographed && <span>{t("fishPhotoKept", lang)}</span>}
+      <div className="flex flex-wrap gap-1.5 text-note font-extrabold">
+        {result.logPaid && <span className="rounded-full bg-[#E3F4EC] px-2.5 py-1 text-turf-dark">{tf("fishNewPayChip", lang, { coins: PAY.log })}</span>}
+        {result.paid && <span className="rounded-full bg-[#FFF0C2] px-2.5 py-1 text-[#6B4A00]">{tf("fishPaidCatch", lang, { coins: PAY.catch })}</span>}
+        {result.best && <span className="rounded-full bg-[#FCE4EC] px-2.5 py-1" style={{ color: RED_TIP }}>{t("fishBest", lang)}</span>}
+        {!result.isNew && result.times > 1 && <span className="rounded-full bg-[#EFEAF8] px-2.5 py-1 text-[#3D3A63]">{tf("fishCaughtTimes", lang, { n: result.times })}</span>}
       </div>
-      <div className="mt-4 flex gap-2">
+      {(result.pity || result.photographed) && (
+        <p className="m-0 text-label leading-tight" style={{ ...HAND, color: PENCIL }}>
+          {result.pity && t("fishPity", lang)} {result.photographed && t("fishPhotoKept", lang)}
+        </p>
+      )}
+    </>
+  );
+  const keys = (
+    <>
+      <div className="flex gap-2">
         <button type="button" onClick={onPhoto} disabled={result.photographed || busy} className="h-14 flex-1 rounded-2xl text-speech font-extrabold text-[#4A3300] disabled:opacity-50" style={BRASS_FACE}>
           {t("fishPhoto", lang)}
         </button>
@@ -1220,9 +1372,28 @@ function MeasuringBoard({ result, busy = false, onPhoto, onRelease, onCastAgain,
           {t("fishCastAgain", lang)}
         </button>
       </div>
-      <button type="button" onClick={onRelease} disabled={busy} className="mx-auto mt-2 block disabled:opacity-50 min-h-[44px] px-4 text-note font-extrabold underline decoration-2 underline-offset-4" style={{ color: PENCIL }}>
+      <button type="button" onClick={onRelease} disabled={busy} className="mx-auto block min-h-[44px] px-4 text-note font-extrabold underline decoration-2 underline-offset-4 disabled:opacity-50" style={{ color: PENCIL }}>
         {t("fishRelease", lang)}
       </button>
+    </>
+  );
+  return (
+    <section data-testid="fish-caught" className="relative animate-sheet-up overflow-hidden rounded-key p-4 pb-2 shadow-sheet" style={{ background: PAPER }}>
+      {wide ? (
+        <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-start gap-4">
+          {board}
+          <div className="flex min-w-0 flex-col gap-2">
+            {words}
+            <div className="mt-auto">{keys}</div>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-2.5">
+          {words}
+          {board}
+          {keys}
+        </div>
+      )}
     </section>
   );
 }
@@ -1372,12 +1543,12 @@ function Rhythm({ rhythm, lang }) {
 // A fish's picture: its own body rendered (public/fish, `npm run fish:pictures`); a generated province's is the plain
 // kit fish of its kind in its tint. One not yet caught is its body's grey silhouette, so its shape is known before its
 // name.
-function FishPicture({ fish, caught, className, label }) {
+function FishPicture({ fish, caught, className, style, label }) {
   const { src, tint, tall } = pictureOf(fish);
   const fit = tall ? "cover" : "contain";
   const mask = { WebkitMaskImage: `url(${src})`, maskImage: `url(${src})`, WebkitMaskSize: fit, maskSize: fit, WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center" };
   return (
-    <span role="img" aria-label={label} className={cn("relative inline-block", className)}>
+    <span role="img" aria-label={label} className={cn("relative inline-block", className)} style={style}>
       {caught ? (
         <>
           <img src={src} alt="" draggable="false" className={cn("h-full w-full", tall ? "object-cover" : "object-contain")} />

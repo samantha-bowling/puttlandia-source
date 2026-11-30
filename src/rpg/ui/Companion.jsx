@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Apple, Box, Carrot, Check, ChevronRight, Cookie, Droplets, Ear, Feather, Flower, Footprints, Hand, HandHeart, Heart, Leaf, Milk, PawPrint, Smile, Soup, Sparkles, Sprout, Star, Volleyball, Waves, Wheat, Wind, Worm, X } from "lucide-react";
+import { Apple, Box, Carrot, Check, ChevronRight, Cookie, Droplets, Ear, Feather, Flower, Footprints, Hand, HandHeart, Heart, Leaf, Milk, PawPrint, Smile, Soup, Sparkles, Sprout, Star, Tag, Volleyball, Waves, Wheat, Wind, Worm, X } from "lucide-react";
 import { Crest } from "@/components/game/post/paper";
 import { Sheet } from "@/components/game/ui";
 import { dayKey, formatDate } from "@/lib/clock";
 import { reportFact } from "@/lib/facts";
 import { t, tf } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import { BOND_STEPS, CARE_WAYS, coatOf, isName, kindOf, staysHome } from "@/rpg/companions/pool";
+import { BOND_STEPS, CARE_WAYS, coatOf, kindOf, staysHome } from "@/rpg/companions/pool";
 import { adopt, alongCompanion, care, caredToday, dealNames, newCompanionId, offerFor, setAlong, setTee, teeCompanion } from "@/rpg/companions/care";
 import { trackOf } from "@/rpg/tracks";
 import { getState, updateState } from "@/rpg/store";
@@ -16,9 +16,10 @@ import { DeskCard, useWideScreen } from "@/design/desk";
 import { COLOR } from "@/design/tokens";
 import { AovCard } from "@/rpg/ui/Register";
 import { everSettled, routineOf } from "@/rpg/companions/routine";
-import { SLOTS, SLOT_UNLOCK, accessoryOf, fits, slotOpen, wear } from "@/rpg/companions/accessories";
+import { NECK_BOND_STEP, REGISTER_TAG, SLOTS, SLOT_UNLOCK, accessoryOf, fits, slotOpen, wear } from "@/rpg/companions/accessories";
 import { opensAt } from "@/rpg/unlocks";
 import { useHeld } from "@/rpg/ui/useHeld";
+import { nameOf } from "@/rpg/companions/town-notice";
 import { soundFX } from "@/lib/sound";
 import { BUZZ, buzz } from "@/lib/haptics";
 
@@ -34,7 +35,8 @@ const capital = (text) => (text ? text[0].toUpperCase() + text.slice(1) : text);
 
 // A name a newer copy dealt (not in this copy's NAMES) has no words here: the kind's own word stands in, never a raw
 // key (review A9).
-export const nameOf = (companion, lang) => (isName(companion?.name) ? t(`compName_${companion.name}`, lang) : capital(t(`compKind_${companion?.kind}`, lang)));
+// A companion's name: one copy, in src/rpg/companions/town-notice.js (pure), shared with the townsfolk who greet it.
+export { nameOf };
 export function kindWords(entry, lang) {
   const kind = kindOf(entry.kind);
   const coat = coatOf(kind, entry.coat);
@@ -492,6 +494,17 @@ export function BondMoment({ entry, step, onShow, onClose, lang }) {
             </span>
           </div>
         )}
+        {step === NECK_BOND_STEP && fits(REGISTER_TAG, entry.kind) && (
+          <div className="flex items-center gap-2.5 rounded-tile bg-white px-3 py-2.5 shadow-lip">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-tint-lilac">
+              <Tag aria-hidden="true" size={18} strokeWidth={2.6} />
+            </span>
+            <span className="flex flex-col">
+              <span className={REF}>{t("compBondIssued", lang)}</span>
+              <span className="text-key font-bold leading-tight">{t("compAccRegisterTag", lang)}</span>
+            </span>
+          </div>
+        )}
         {at.trick && (
           <button type="button" data-autofocus onClick={() => onShow(at.trick)} className="btn btn-primary">
             {t("compBondShow", lang)}
@@ -681,7 +694,7 @@ function WornTags({ entry, state, name, lang }) {
 }
 
 // A bought one (src/rpg/home-shop.js) goes by the name it sold under.
-const heldName = (h, lang) => (h.province ? tf("compAccScarfOf", lang, { province: h.name || h.province }) : h.look && h.name ? h.name : t(`compAcc_${h.accessory}`, lang));
+const heldName = (h, lang) => (h.register ? t("compAccRegisterTag", lang) : h.province ? tf("compAccScarfOf", lang, { province: h.name || h.province }) : h.look && h.name ? h.name : t(`compAcc_${h.accessory}`, lang));
 
 function Swatch({ colours }) {
   if (!colours?.length) return null;
@@ -741,6 +754,7 @@ function WornChooser({ entry, name, slot, held, progress, onDone, inline = false
                 <Worn thing={h} lang={lang} />
               </span>
               {h.province && <span className="leading-tight">{tf("compFitEarned", lang, { province: h.name || h.province })}</span>}
+              {h.register && <span className="leading-tight">{t("compFitRegister", lang)}</span>}
               {pick === h.id && <Check aria-hidden="true" size={22} strokeWidth={3.2} className="absolute right-3 top-1/2 -translate-y-1/2" />}
             </button>
           ))}
