@@ -30,11 +30,13 @@ export const INTRO_FILES = {
 // on the snapshot's main, which only ever gains commits, so the pin never goes away: the same bytes as public/intro
 // here, checked by hash when it was set. TO CHANGE THE FILM: replace the files here, publish a new snapshot, and pin
 // the snapshot's new commit below.
-export const INTRO_HOST = "https://cdn.jsdelivr.net/gh/samantha-bowling/puttlandia-source@bdcb20a582099c37c9168d51a5e58455c3ac1188/public";
+export const INTRO_HOST = "https://cdn.jsdelivr.net/gh/samantha-bowling/puttlandia-source@bbc12b678cbbcb75fcf043ce52561898326c0c76/public";
 export const introSrc = (shape) => `${INTRO_HOST}${INTRO_FILES[shape]}`;
 export const INTRO_ASPECT = { wide: 16 / 9, tall: 9 / 16 };
-// The most either file may weigh (the owner's target is 2 to 3 MB a file).
-export const INTRO_BUDGET_BYTES = 3 * 1024 * 1024;
+// The most either file may weigh. It was 3 MB while the film had to arrive whole; since it streams from jsDelivr
+// (above) the ceiling is jsDelivr's own per-file limit, 20 MB, and the sharp re-export (owner, 2026-11-30) sits at
+// about 13.5 MB wide and 6.4 MB tall.
+export const INTRO_BUDGET_BYTES = 20 * 1024 * 1024;
 // The film's length, to the frame the fade ends on.
 export const INTRO_SECONDS = 30.167;
 

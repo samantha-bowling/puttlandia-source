@@ -613,12 +613,12 @@ function boxes(buffer) {
 describe("the files", () => {
   it("are two static MP4s under public/intro, each within the budget", () => {
     expect(Object.keys(INTRO_FILES).sort()).toEqual(["tall", "wide"]);
-    expect(INTRO_BUDGET_BYTES).toBe(3 * 1024 * 1024);
+    expect(INTRO_BUDGET_BYTES).toBe(20 * 1024 * 1024);
     for (const [shape, src] of Object.entries(INTRO_FILES)) {
       expect(src, shape).toMatch(/^\/intro\/[a-z-]+\.mp4$/);
       expect(existsSync(file(src)), src).toBe(true);
       const buffer = readFileSync(file(src));
-      expect(buffer.length, `${src} is within 3 MB`).toBeLessThanOrEqual(INTRO_BUDGET_BYTES);
+      expect(buffer.length, `${src} is within 20 MB, the jsDelivr per-file limit`).toBeLessThanOrEqual(INTRO_BUDGET_BYTES);
       const top = boxes(buffer).map((box) => box.type);
       expect(top[0], src).toBe("ftyp");
       // The index before the pictures, so it starts playing as it arrives from a plain static host.
