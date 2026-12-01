@@ -1130,7 +1130,14 @@ export function createGolfEngine({
     for (const visual of visuals) {
       const { slot, spec } = visual;
       const obs = shownObstacle(visual.obs);
+      // Drawn where physics has it. A bumper slides on x or z (`axis: "z"` across a leg running east or west), so both
+      // follow, and it stays on the ground as it goes; only following x left a z-slider wiggling on its start spot while
+      // the real one patrolled unseen.
       visual.root.position.x = obs.x;
+      if (obs.type === "bumper") {
+        visual.root.position.z = obs.z;
+        visual.root.position.y = surfaceAt ? surfaceAt(obs.x, obs.z) : 0;
+      }
       // Reduced motion: the sails stand still and the shutters change without rolling; the lamp shows the state.
       if (visual.spinNode && spec.spin) visual.spinNode.rotation[spec.spin.axis] = (reducedMotion ? 0 : obs.bladeAngle) + (spec.spin.offset || 0);
       if (visual.gates.length) {

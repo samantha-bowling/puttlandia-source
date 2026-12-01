@@ -52,3 +52,36 @@ describe("the register of device stores", () => {
     }
   });
 });
+
+describe("Delete my data and Base44's visit code", () => {
+  // The privacy page (src/lib/legal.js, "Your choices") promises Delete my data removes the visit code from this device.
+  it("removes the visit code with the game's keys, and keeps a visitor's decline", async () => {
+    const make = (entries) => {
+      const map = new Map(entries);
+      return {
+        get length() { return map.size; },
+        key: (i) => [...map.keys()][i] ?? null,
+        getItem: (k) => (map.has(k) ? map.get(k) : null),
+        setItem: (k, v) => map.set(k, String(v)),
+        removeItem: (k) => map.delete(k),
+        has: (k) => map.has(k),
+      };
+    };
+    const before = globalThis.window;
+    const beforeDoc = globalThis.document;
+    globalThis.document = { documentElement: { classList: { toggle() {} }, lang: "en", style: { setProperty() {} }, setAttribute() {}, dataset: {} } };
+    const local = make([["puttlandia_save_v1", "{}"], ["base44_analytics_session_id", "abc"], ["base44_analytics_denied", "1"]]);
+    globalThis.window = { localStorage: local, sessionStorage: make([]) };
+    try {
+      const { clearDevice, BASE44_VISIT_CODE } = await import("@/lib/device-stores");
+      expect(BASE44_VISIT_CODE).toBe("base44_analytics_session_id");
+      clearDevice();
+      expect(local.has("base44_analytics_session_id")).toBe(false);
+      expect(local.has("puttlandia_save_v1")).toBe(false);
+      expect(local.has("base44_analytics_denied")).toBe(true);
+    } finally {
+      globalThis.window = before;
+      globalThis.document = beforeDoc;
+    }
+  });
+});

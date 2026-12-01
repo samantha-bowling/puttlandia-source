@@ -22,8 +22,7 @@ function files(dir, out = []) {
 const PLATFORM_FILES = new Set(["src/lib/auth-middleware.js", "src/start.js", "src/server.js"]);
 
 // Operations deliberately open to everyone, signed in or not, and why. Everything shared between players travels in
-// links; the one open door is the beta's guest mailbox, which nobody but the owner can read, and only until the beta ends.
-// Nothing is open to everyone: guests' letters to the Ministry closed with the beta on 1 December 2026.
+// links. No operation is open to everyone: the beta's guest mailbox, the one open door, closed on 1 December 2026.
 const OPEN_ON_PURPOSE = {};
 
 const OWNER = { created_by_id: "{{user.id}}" };

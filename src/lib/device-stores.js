@@ -24,6 +24,8 @@ import { markIntroSeen, resetSettings } from "@/lib/settings";
 import { resetWorldProgress } from "@/lib/world-store";
 
 export const PREFIX = "puttlandia_";
+// The analytics session id the Base44 SDK keeps (ANALYTICS_SESSION_ID_LOCAL_STORAGE_KEY in @base44/sdk).
+export const BASE44_VISIT_CODE = "base44_analytics_session_id";
 
 export const DEVICE_STORES = [
   { key: "puttlandia_save_v1", store: "local", owner: "src/lib/player-store.js", signOut: "fresh", carried: "all", forget: resetSave },
@@ -144,6 +146,14 @@ export function clearDevice() {
     } catch {
       // Storage turned off: there is nothing kept in it.
     }
+  }
+  // Base44's visit code (its analytics session id: docs/terms-and-privacy.md, "Visit counts"). Not the game's, so not in
+  // the register; the privacy page promises Delete my data removes it. A visitor's decline (base44_analytics_denied)
+  // is theirs and stays.
+  try {
+    window.localStorage.removeItem(BASE44_VISIT_CODE);
+  } catch {
+    // Storage turned off: there is nothing kept in it.
   }
   // The save store finding nothing stored is this tab's own doing, not news from another tab.
   passportCleared();
