@@ -10,6 +10,7 @@
 import { hatLiftFor, jointAxes, placeWorn } from "./companion-rig";
 import { loadAssetModule, spawnAsset } from "./polyfork";
 import { ROSETTE_ASSET, ROSETTE_MIDDLE } from "@/lib/rosette";
+import { HATS, ROUND_NECK, WEAR_ASSET, WEAR_KIND } from "./wear-kinds";
 
 // What a layer hands over to be worn, cleaned: at most one thing a slot, its accessory's id and two colours.
 const HEX = /^#[0-9A-Fa-f]{6}$/;
@@ -97,12 +98,6 @@ export function createWear({ THREE, kit, isDisposed = () => false, adopt = null 
   // the bandana, the bow, the bell collar, both hats and the Freedom scarf (in its province's colours, 2026-11-22); and
   // the rival's rosette, the show's own rosette (models/props/prize-rosette.mjs, pinned) made small. Sized to the neck it
   // goes round (or the primitives' own measures), in the same two colours; the primitives stay if the model cannot load.
-  const WEAR_ASSET = "own-companion-wear";
-  // Batch 2 (2026-11-23): the daisy chain, bow tie, luggage tag and satchel go round the neck like the bandana; the bobble
-  // hat, sports cap, goggles and party hat are made to the hats' 0.08 m.
-  const WEAR_KIND = { bandana: "bandana", bow: "bow", bell: "bell-collar", hat: "straw-boater", feathered: "little-hat", scarf: "scarf", rosette: "rosette", daisies: "daisy-chain", bowtie: "bow-tie", tag: "luggage-tag", satchel: "satchel", bobble: "bobble-hat", cap: "sports-cap", goggles: "goggles", partyhat: "party-hat" };
-  const HATS = new Set(["straw-boater", "little-hat", "bobble-hat", "sports-cap", "goggles", "party-hat"]);
-  const ROUND_NECK = new Set(["bandana", "bell-collar", "scarf", "daisy-chain", "bow-tie", "luggage-tag", "satchel"]);
   // Pinned at the front of the band (it keeps its band, like the bow): its disc 0.19 across (src/lib/rosette.js).
   const ROSETTE_DISC = 0.19;
   function upgradeWorn(g, item, size, neck = null) {

@@ -491,9 +491,13 @@
     "materials": 112,
     "textures": 0,
     "draws": 396,
-    "renders": 759,
-    "state": "cbjtxt",
+    "renders": 793,
+    "state": "1k54408",
     "events": {
+      "arrived": {
+        "count": 1,
+        "last": "ffnrx7"
+      },
       "assets": {
         "count": 1,
         "last": "g84qeo"
@@ -503,8 +507,8 @@
         "last": "qhhciq"
       },
       "labels": {
-        "count": 759,
-        "last": "14kp469"
+        "count": 793,
+        "last": "mqishd"
       },
       "look": {
         "count": 2,
@@ -513,6 +517,10 @@
       "moved": {
         "count": 1,
         "last": "w7k42t"
+      },
+      "near": {
+        "count": 1,
+        "last": "ffnrx7"
       },
       "panned": {
         "count": 1,

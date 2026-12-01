@@ -30,8 +30,6 @@ import { getState, updateState } from "@/rpg/store";
 // Story marks: the Chat key has been seen (its one pulse is spent), and a first chat was had (the Docket's line ticks).
 export const SEEN_MARK = "conv:seen";
 export const FIRST_MARK = "conv:first";
-// How long the reverse shot holds after a reply, in milliseconds (2.1, shot 3).
-const REVERSE_MS = 1200;
 
 let current = null;
 const listeners = new Set();
@@ -173,7 +171,7 @@ export function reply(replyId, { now = Date.now() } = {}) {
   if (!current) return;
   const result = answer(current.conv, replyId);
   if (!result.fact) return;
-  const { personKey, errands } = current;
+  const { personKey } = current;
   const day = dayKey(now);
   reportFact(result.fact.kind, result.fact.data, now);
   if (result.talked) reportFact("town.talked", { person: personKey, chat: true }, now);
@@ -190,13 +188,8 @@ export function reply(replyId, { now = Date.now() } = {}) {
   });
   soundFX.playPaper("pencil");
   buzz(BUZZ.reply);
-  // Shot 3: their own citizen a moment, then back to the person for the answer (calm mode keeps the two-shot).
-  if (errands && current.arrived) {
-    errands.talk(personKey, { shot: "reverse" }).catch(() => {});
-    setTimeout(() => {
-      if (current?.personKey === personKey) errands.talk(personKey, { shot: "two" }).catch(() => {});
-    }, REVERSE_MS);
-  }
+  // The camera holds on the person through the whole chat: no reverse shot onto the player's own citizen after a reply
+  // (the owner, 2026-11-30: the cut back and forth was too quick, and the player needn't see their own face).
   const lines = [...(result.reaction || []), ...(result.next?.lines || [])];
   set({ ...current, conv: result.conv, lines: lines.length ? lines : current.lines, replies: result.next ? result.next.replies : null, flip: current.flip + (result.next ? 1 : 0) });
 }

@@ -10,7 +10,8 @@
 // line between them (walls, the course's edges, planters), and otherwise facing the way play runs across the pad
 // it rests on (straight up the lane on a hole without pads). Rolling, a shaped hole's camera turns with the route as
 // before and a plain hole's keeps its facing. The putt's drag turns with the view (`aimTurn`), so dragging straight
-// back always aims where the camera faces. Calm camera (the overview) is unchanged.
+// back always aims where the camera faces. Calm camera (the overview) is unchanged. At rest it draws back just far
+// enough to keep the flag in the picture (`restFit`, player feedback of 2026-12-01).
 // Its state the rest of the engine reads or sets is one rig: zoom, peek (along a long lane), shake, the view.
 import { PARADE_TILT, clamp } from "./util";
 import { courseOf, padAt } from "../course";
@@ -503,8 +504,54 @@ export function createHoleCamera({ THREE, camera, renderer, container, hole, wor
     swingHeading(dt);
     const floor = surfaceAt(ball.x, ball.z);
     const reach = (portrait ? 4.6 : 3.4) + (longLane ? 2.5 : 0);
-    goalPos.set(ball.x - heading.x * back, floor + height, ball.z - heading.z * back);
-    goalLook.set(ball.x + heading.x * reach, floor, ball.z + heading.z * reach);
+    // At rest, drawn back just far enough that the flag stays in the picture while the player aims.
+    const fit = !world.moving ? restFit(ball, floor, height, back, reach) : 1;
+    goalPos.set(ball.x - heading.x * back * fit, floor + height * fit, ball.z - heading.z * back * fit);
+    goalLook.set(ball.x + heading.x * reach * fit, floor, ball.z + heading.z * reach * fit);
+  }
+
+  // KEEP THE FLAG IN VIEW (player feedback, 2026-12-01): the follow camera sits about ten metres behind the ball, and
+  // on a computer's wide, short picture a cup more than about 25 m away dropped off the top of the screen, so a player
+  // aimed at a flag they could not see. Once the ball rests, the camera is drawn back and up along its own line, never
+  // more than RESTFIT_MAX times, until the cup and the top of its flag are inside the picture (clear of the stroke
+  // pill at the top). Worked out once per resting place, facing and picture size, for the facing the camera is
+  // swinging to, so the view settles in one move. A cup behind the camera (a ball that ran past) changes nothing: the
+  // swing turns to face it. Drawing only.
+  const RESTFIT_MAX = 1.9;
+  const FLAG_TOP = 2.9;
+  const fitCamera = camera.clone();
+  let fitKey = "";
+  let fitValue = 1;
+  function restFit(ball, floor, zoomedHeight, zoomedBack, reach) {
+    // Worked out at the player's own zoom of 1 and then applied on top of it, so a player who zooms in still sees
+    // closer than this (the flag may then go: their choice), and one who zooms out still sees further.
+    const height = zoomedHeight / (rig.zoom || 1);
+    const back = zoomedBack / (rig.zoom || 1);
+    const goal = restGoal(ball);
+    const key = `${restKey}|${goal.x.toFixed(3)},${goal.z.toFixed(3)}|${rig.viewW}x${rig.viewH}|${camera.fov.toFixed(2)}|${height.toFixed(2)},${back.toFixed(2)},${reach.toFixed(2)}`;
+    if (key === fitKey) return fitValue;
+    fitKey = key;
+    fitValue = 1;
+    const cupY = surfaceAt(hole.cup.x, hole.cup.z);
+    // Only a cup ahead of the ball, along the way the camera will face.
+    if ((hole.cup.x - ball.x) * goal.x + (hole.cup.z - ball.z) * goal.z <= 0) return fitValue;
+    fitCamera.fov = camera.fov;
+    fitCamera.aspect = camera.aspect;
+    fitCamera.clearViewOffset();
+    fitCamera.updateProjectionMatrix();
+    for (let f = 1; f <= RESTFIT_MAX + 1e-6; f += 0.05) {
+      fitCamera.position.set(ball.x - goal.x * back * f, floor + height * f, ball.z - goal.z * back * f);
+      fitCamera.lookAt(ball.x + goal.x * reach * f, floor, ball.z + goal.z * reach * f);
+      fitCamera.updateMatrixWorld();
+      let inside = true;
+      for (const y of [cupY, cupY + FLAG_TOP]) {
+        projected.set(hole.cup.x, y, hole.cup.z).project(fitCamera);
+        if (projected.z > 1 || Math.abs(projected.x) > 0.9 || projected.y > 0.72 || projected.y < -0.9) inside = false;
+      }
+      fitValue = f;
+      if (inside) break;
+    }
+    return fitValue;
   }
 
   // A CINEMATIC SHOT (docs/cinema.md): a moment hands the camera a shot (src/game/shot.js createShot) and it is drawn

@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, ChevronLeft, Sparkles } from "lucide-react";
 import Swatch, { BallSwatch } from "@/components/game/shop/Swatch";
 import ModelPicture from "@/components/game/shop/ModelPicture";
+import PrizeStand from "@/components/game/shop/PrizeStand";
 import { DEFAULT_CAR, carById, finishedCar, useChosenCar } from "@/lib/garage";
 import { t, tf } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -245,14 +246,30 @@ export function Keeper({ text, lang, className, who = "shopKeeper", Icon = Spark
 }
 
 // The lit pedestal a prize turns on.
-export function Pedestal({ children, className }) {
+// `stand` (owner, 2026-12-01): { ball } or { model }, and the prize's `colors`: the pedestal and the prize drawn as one
+// little 3D scene (PrizeStand: Polyfork's pedestal, its cushion chosen for the prize). The drawn pedestal and
+// `children` stay until it is drawn, and come back if it cannot be; once it is, `children` go, so their own canvas
+// gives its context back. The spotlight beam is light, not an object, so it stays drawn either way.
+export function Pedestal({ children, className, stand = null }) {
+  const [standing, setStanding] = useState(false);
+  const drawn = !stand || !standing;
+  // The prize's room, kept while its drawing is gone, so the counter does not jump.
+  const room = useRef(null);
+  const [kept, setKept] = useState(null);
+  const onState = (on) => {
+    if (on && room.current) setKept({ width: room.current.offsetWidth, height: room.current.offsetHeight });
+    setStanding(on);
+  };
   return (
     <div className={cn("relative flex flex-col items-center", className)}>
       <div aria-hidden="true" className="pointer-events-none absolute -top-8 left-1/2 h-[300px] w-[200px] -translate-x-1/2 bg-paper/10 [clip-path:polygon(38%_0,62%_0,100%_100%,0_100%)]" />
-      <div className="relative">{children}</div>
-      <div aria-hidden="true" className="relative -mt-2 h-[26px] w-[150px] rounded-[50%] bg-tint-butter shadow-lip-gold" />
-      <div aria-hidden="true" className="h-12 w-[110px] rounded-b-tile bg-tint-lilac" />
-      <div aria-hidden="true" className="h-4 w-[150px] rounded-full bg-tint-lilac shadow-board-lilac" />
+      <div ref={room} className="relative" style={drawn ? undefined : kept || undefined}>
+        {drawn && children}
+      </div>
+      <div aria-hidden="true" className={cn("relative -mt-2 h-[26px] w-[150px] rounded-[50%] bg-tint-butter shadow-lip-gold transition-opacity duration-300", drawn ? "opacity-100" : "opacity-0")} />
+      <div aria-hidden="true" className={cn("h-12 w-[110px] rounded-b-tile bg-tint-lilac transition-opacity duration-300", drawn ? "opacity-100" : "opacity-0")} />
+      <div aria-hidden="true" className={cn("h-4 w-[150px] rounded-full bg-tint-lilac shadow-board-lilac transition-opacity duration-300", drawn ? "opacity-100" : "opacity-0")} />
+      {stand && <PrizeStand {...stand} onState={onState} className="absolute -top-4 bottom-0 left-1/2 w-[230px] -translate-x-1/2" />}
     </div>
   );
 }

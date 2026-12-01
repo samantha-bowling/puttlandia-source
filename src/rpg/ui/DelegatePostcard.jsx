@@ -8,6 +8,7 @@ import { personName } from "@/rpg/quests/index";
 import { postcardsOn } from "@/rpg/delegate-postcards";
 import { isPlaying } from "@/rpg/runtime";
 import { useMinistryState } from "@/rpg/store";
+import { questLetters } from "@/rpg/quests/runtime";
 import { useLayerProvinces } from "@/rpg/ui/world-read";
 import { COLOR } from "@/design/tokens";
 import { cn } from "@/lib/utils";
@@ -58,14 +59,14 @@ function Back({ card, lang, counter = false }) {
   );
 }
 
-function useCards() {
+export function useDelegateCards() {
   const state = useMinistryState();
   return isPlaying(state) ? postcardsOn(dayKey()) : [];
 }
 
 // On a phone: the message side, turned over with a key to the picture.
 export default function DelegatePostcard({ lang }) {
-  const cards = useCards();
+  const cards = useDelegateCards();
   const wide = useWideScreen();
   const provinces = useLayerProvinces();
   const [front, setFront] = useState(false);
@@ -92,25 +93,34 @@ export default function DelegatePostcard({ lang }) {
   );
 }
 
-// On a computer: both sides at once, on the counter.
-export function PostcardCounter({ lang }) {
-  const cards = useCards();
-  const wide = useWideScreen();
+// On a computer: both sides at once, the message side taking the wider share (it carries the words; the picture side
+// reads at any size).
+export function CounterPostcard({ card, lang }) {
   const provinces = useLayerProvinces();
-  if (!wide || !cards.length) return null;
+  return (
+    <div className="grid grid-cols-[2fr_3fr] items-center gap-4" data-testid="counter-postcard">
+      <div className="-rotate-2">
+        <Front card={card} tint={provinces.find((p) => p.id === card.province)?.colors?.accent || COLOR.tint.sky} lang={lang} counter />
+      </div>
+      <div className="rotate-1">
+        <Back card={card} lang={lang} counter />
+      </div>
+    </div>
+  );
+}
+
+// On a computer, on the counter. While parts or letters wait in the pigeonholes the postcard joins their stack instead
+// (PartsCounter, src/rpg/ui/Parts.jsx), so the two never pile up the desk between them (Sam, 2026-11-30).
+export function PostcardCounter({ lang }) {
+  const state = useMinistryState();
+  const cards = useDelegateCards();
+  const wide = useWideScreen();
+  if (!wide || !cards.length || questLetters(state).length) return null;
   return (
     <section aria-label={t("chdPostcardHead", lang)} className="flex flex-col gap-3 rounded-card bg-[#8A5A32] p-4 shadow-sheet">
       <h3 className="m-0 font-display text-head font-bold text-[#FFF3D6]">{t("chdPostcardHead", lang)}</h3>
       {cards.map((card) => (
-        // The message side takes the wider share: it carries the words, the picture side reads at any size.
-        <div key={card.province} className="grid grid-cols-[2fr_3fr] items-center gap-4">
-          <div className="-rotate-2">
-            <Front card={card} tint={provinces.find((p) => p.id === card.province)?.colors?.accent || COLOR.tint.sky} lang={lang} counter />
-          </div>
-          <div className="rotate-1">
-            <Back card={card} lang={lang} counter />
-          </div>
-        </div>
+        <CounterPostcard key={card.province} card={card} lang={lang} />
       ))}
     </section>
   );

@@ -14,6 +14,7 @@ import { firstAceDue } from "@/lib/first-ace";
 import Swatch from "@/components/game/shop/Swatch";
 import HomeCounter, { CounterTabs } from "@/components/game/shop/HomeCounter";
 import { useMinistryConfig } from "@/lib/flags";
+import { ballColors } from "@/game/prize-stand";
 import { CoinIcon, CounterPage, Keeper, Pedestal, Shelf, ShelfHeading, ShelfPicker, Ticket, coinsText, monthText, prizeState } from "@/components/game/shop/parts";
 import { priceFor, onSale } from "@/economy/counter";
 import { KINDS } from "@/economy/kinds";
@@ -246,7 +247,7 @@ function ShopScreen() {
           <ShopPage topRef={topRef} balance={balance} lang={lang} onBack={() => setView({ name: "counter" })} backLabel={t("shopBackCounter", lang)} wide>
             <div className="mt-10 grid grid-cols-[minmax(0,1fr)_400px] items-center gap-14 pb-12">
               <div className="flex justify-center pt-8">
-                <Pedestal className="mb-28 origin-top scale-[1.45]">
+                <Pedestal className="mb-28 origin-top scale-[1.45]" stand={standFor(piece)}>
                   <LiveBallOrSwatch piece={piece} size={140} />
                 </Pedestal>
               </div>
@@ -258,7 +259,7 @@ function ShopScreen() {
       return (
         <ShopPage topRef={topRef} balance={balance} lang={lang} onBack={() => setView({ name: "counter" })} backLabel={t("shopBackCounter", lang)}>
           <div className="flex flex-col items-center pb-2 pt-6">
-            <Pedestal>
+            <Pedestal stand={standFor(piece)}>
               <LiveBallOrSwatch piece={piece} size={140} />
             </Pedestal>
           </div>
@@ -393,7 +394,7 @@ function ShopScreen() {
     <div className="flex flex-col items-center gap-2 pt-8 text-center">
       <p className="eyebrow text-gold">{t("shopGrand", lang)}</p>
       {/* On a computer the whole stand is drawn larger, so the prize still sits on its pedestal. */}
-      <Pedestal className={wide ? "mb-12 mt-2 origin-top scale-125" : "mt-2"}>
+      <Pedestal className={wide ? "mb-12 mt-2 origin-top scale-125" : "mt-2"} stand={standFor(grand)}>
         <LiveBallOrSwatch piece={grand} size={120} />
       </Pedestal>
       <button type="button" onClick={() => pick(grand)} aria-label={spokenGrand(grand)} className="mt-2 flex min-h-[44px] flex-col items-center gap-2 px-4">
@@ -498,6 +499,12 @@ function TagKey({ lang }) {
 }
 
 // The 3D ball for a ball look, a Cheer or an Ace Party playing; a trail or a paint is shown by its swatch.
+// A ball stands on the 3D pedestal with its own cushion (owner, 2026-12-01). Other prizes are pictures, not models, so
+// they keep the drawn pedestal rather than sit a drawing on a model.
+function standFor(piece) {
+  return piece?.kind === "ball_skin" ? { ball: { item: piece }, colors: ballColors(piece) } : null;
+}
+
 function LiveBallOrSwatch({ piece, size }) {
   if (piece.kind === "ball_skin") return <LiveBall item={piece} size={size} />;
   if (piece.kind === "celebration" || piece.kind === "ace_party") return <LiveParty item={piece} size={size} />;

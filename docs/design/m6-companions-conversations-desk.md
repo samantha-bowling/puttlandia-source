@@ -360,7 +360,7 @@ hands a camera crew the scene:
 | --- | --- | --- | --- | --- |
 | 1. Walk-up | Wide, the walk camera's own | The walk camera's | None | The player taps Chat |
 | 2. Two-shot, over the citizen's shoulder | Their face in the top third, the citizen's shoulder at frame edge, sheet over the lower 40 percent | About 28 degrees vertical field of view at about 3.2 m, eye height 1.5 m | Ease in 0.6 s, no sway | While they speak |
-| 3. Reverse, over their shoulder | The player's own citizen, the person's shoulder at frame edge | The same lens, mirrored | Ease 0.4 s, hold 1.2 s | After the player picks a reply |
+| 3. Reverse, over their shoulder (dropped, the owner, 2026-11-30: the camera holds on shot 2 through replies) | The player's own citizen, the person's shoulder at frame edge | The same lens, mirrored | Ease 0.4 s, hold 1.2 s | After the player picks a reply |
 | 4. Back to 2 | As 2 | As 2 | Ease 0.4 s | Their answer |
 | 5. Out | The walk camera exactly as it was (turn and zoom kept) | The walk camera's | Ease out 0.6 s | Goodbye, Back, a tap outside the sheet |
 

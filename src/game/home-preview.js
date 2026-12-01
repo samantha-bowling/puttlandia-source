@@ -7,7 +7,9 @@
 //                                                   (the plant grown, ripe, in the packet's colourway), an Odd Seed
 //                                                   (the same, `odd` its festival's season, for the packet's ribbon);
 //                                                   `crop`: a plant's vegetables (src/game/crop-dress.js)
-//   { kind: "accessory", colors }                   a companion's accessory: drawn, not a model (src/rpg/companions)
+//   { kind: "accessory", colors, asset?, params? }  a companion's accessory: the owner's wear model in its colours
+//                                                   (src/game/wear-kinds.js, owner 2026-11-30); `colors` the drawn
+//                                                   stand-in until it arrives, and for one with no model
 //   { kind: "surprise", outcomes: [{ asset, params, odd, only }] }
 //                                                   a Ministry Surprise: a sealed packet. Its outcomes are listed, the
 //                                                   plants plainly and the Odd Seeds as silhouettes, so the whimsy stays
@@ -20,6 +22,7 @@ import { TONICS } from "@/game/tonic-list";
 import { HOME_PIECES, PLANTS, plantParams } from "@/game/home-layout";
 import { ODD_SEASONS, TINTS } from "@/economy/home-garden";
 import { cropOf } from "@/game/crop-dress";
+import { wearPreview } from "@/game/wear-kinds";
 
 const RIPE_FROM = "2026-01-01";
 const later = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
@@ -67,7 +70,11 @@ export function homePreview(piece) {
     const grown = grownPreview(piece.base, piece.colorway);
     return grown ? { ...grown, ...surface } : null;
   }
-  if (piece.kind === "accessory") return Array.isArray(piece.colors) ? { kind: "accessory", colors: [...piece.colors] } : null;
+  if (piece.kind === "accessory") {
+    if (!Array.isArray(piece.colors)) return null;
+    const model = wearPreview(piece.base, piece.colors);
+    return { kind: "accessory", colors: [...piece.colors], ...(model || {}) };
+  }
   if (piece.kind === "furnishing") {
     const spec = HOME_PIECES[piece.base];
     const asset = spec?.asset || spec?.parts?.[0]?.asset;

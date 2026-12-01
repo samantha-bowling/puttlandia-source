@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { homePreview } from "@/game/home-preview";
 import { HOME_FIXED, HOME_SEASONS } from "@/economy/collections";
+import { ACCESSORY_BASES } from "@/economy/home-garden";
 
 // The counter shows every piece as a live 3D model in the look it sells in (owner, 2026-11-23).
 describe("what the Home & Garden counter shows", () => {
@@ -32,8 +33,23 @@ describe("what the Home & Garden counter shows", () => {
     }
   });
 
+  it("draws every accessory the counter sells from the owner's wear model", () => {
+    for (const base of ACCESSORY_BASES) {
+      const view = homePreview({ kind: "accessory", base: base.id, colors: ["#111111", "#EEEEEE"] });
+      expect(view?.asset, base.id).toBe("own-companion-wear");
+      expect(view?.params?.kind, base.id).toBeTruthy();
+    }
+  });
+
   it("draws an accessory, and nothing for what it does not sell", () => {
     expect(homePreview({ kind: "accessory", colors: ["#111111", "#EEEEEE"] })).toEqual({ kind: "accessory", colors: ["#111111", "#EEEEEE"] });
+    // A sold one is the owner's wear model in the colours it sells in (owner, 2026-11-30).
+    expect(homePreview({ kind: "accessory", base: "feathered", colors: ["#312E81", "#0369A1"] })).toEqual({
+      kind: "accessory",
+      colors: ["#312E81", "#0369A1"],
+      asset: "own-companion-wear",
+      params: { kind: "little-hat", main: "#312E81", detail: "#0369A1" },
+    });
     expect(homePreview({ kind: "ball_skin" })).toBeNull();
     expect(homePreview(null)).toBeNull();
   });

@@ -16,6 +16,7 @@ import { useWideScreen } from "@/design/desk";
 import { isPlaying } from "@/rpg/runtime";
 import { useLeadKey } from "@/rpg/ui/lead-key";
 import { COLOR } from "@/design/tokens";
+import { CounterPostcard, useDelegateCards } from "@/rpg/ui/DelegatePostcard";
 
 // The Post Office's pigeonholes (docs/design/m7-compendium.md 9.1 and 9.2; the canvas, ArrPart and EpiLetter): a dealt
 // chapter's monthly part, wrapped in its province's paper and tied with string, and a champion's letter on their own
@@ -158,7 +159,8 @@ function useOpenLetter(lang) {
 
 // `lead`: whether the pile has the gold key (one gold key at a time at the Post Office, mobile review R6): then only its
 // first part that can be opened is gold, the rest white.
-function Pile({ items, tintOf, lang, onOpen, wide, lead = true }) {
+// `bare`: drawn into a box the caller has already sized (the counter's top piece on a computer).
+function Pile({ items, tintOf, lang, onOpen, wide, lead = true, bare = false }) {
   const first = items.find((item) => item.open)?.id;
   return items.map((item) =>
     item.kind === "champion" ? (
@@ -166,7 +168,7 @@ function Pile({ items, tintOf, lang, onOpen, wide, lead = true }) {
         <ChampionLetter item={item} lang={lang} onOpen={() => onOpen(item.id)} wide={wide} gold={lead && item.id === first} />
       </div>
     ) : (
-      <div key={item.id} className={wide ? "w-[320px]" : ""}>
+      <div key={item.id} className={wide && !bare ? "w-[320px]" : ""}>
         <PaperWrapper item={item} tint={tintOf(item.id.replace(/^chapter-/, ""))} lang={lang} onOpen={() => onOpen(item.id)} wide={wide} gold={lead && item.id === first} />
       </div>
     )
@@ -209,24 +211,73 @@ export default function PostOfficeParts({ lang }) {
   );
 }
 
-// On a computer (the canvas, DeskPigeonholes): laid out on the counter under the pigeonholes, side by side, so the
-// sheet keeps to the Post Office's own business (slot "post.counter").
+// On a computer (the canvas, DeskPigeonholes): laid out on the counter under the pigeonholes (slot "post.counter").
+// One piece of post lies open at full size and the rest wait beside it as a stack of labelled spines, so the counter
+// keeps to the desk's height however many parts have come (Sam, 2026-11-30: four parts laid one under another ran the
+// Post Office to 1,772px). Only one part can be opened at a time anyway; a spine brings its post to the top. A delegate's
+// postcard that comes while post waits joins the stack (it lies alone on the counter otherwise, PostcardCounter).
 export function PartsCounter({ lang }) {
   const state = useMinistryState();
   const provinces = useLayerProvinces();
   const wide = useWideScreen();
   const open = useOpenLetter(lang);
-  const items = questLetters(state);
+  const letters = questLetters(state);
+  const cards = useDelegateCards();
+  const [pick, setPick] = useState(null);
   if (!wide) return null;
-  if (!items.length) return <NextPart lang={lang} wide />;
+  if (!letters.length) return <NextPart lang={lang} wide />;
+  const items = [...letters, ...cards.map((card) => ({ kind: "postcard", id: `postcard-${card.province}`, card, open: false }))];
   const tintOf = (id) => provinces.find((p) => p.id === id)?.colors?.accent || COLOR.tint.lilac;
+  const top = items.find((item) => item.id === pick) || items.find((item) => item.open) || items[0];
+  const rest = items.filter((item) => item !== top);
+  // A letter or a postcard lies across the whole counter, with the stack under it; a parcel has the stack beside it.
+  const letter = top.kind === "champion" || top.kind === "postcard";
+  const bring = (id) => {
+    soundFX.playPaper("flick");
+    setPick(id);
+  };
   return (
     // Laid on the Post Office's own counter: the pigeonholes' wood, so the post never floats over the town.
-    <section aria-label={t("chdPigeonholes", lang)} data-testid="post-parts" className="flex flex-col gap-2 rounded-card bg-[#8A5A32] px-4 pb-3 pt-3 shadow-sheet">
-      <h3 className="m-0 font-display text-head font-bold text-[#FFF3D6]">{t("chdPigeonholes", lang)}</h3>
-      <div className="flex flex-wrap items-start gap-6">
-        <Pile items={items} tintOf={tintOf} lang={lang} onOpen={open} wide />
+    <section aria-label={t("chdPigeonholes", lang)} data-testid="post-parts" className="flex flex-col gap-2 rounded-card bg-[#8A5A32] px-4 pb-4 pt-3 shadow-sheet">
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="m-0 font-display text-head font-bold text-[#FFF3D6]">{t("chdPigeonholes", lang)}</h3>
+        {items.length > 1 && <span className="font-hand text-name text-[#FFF3D6]">{tf("chdPartsWaiting", lang, { n: items.length })}</span>}
+      </div>
+      <div className={cn("flex gap-4", letter ? "flex-col" : "items-start")}>
+        <div key={top.id} className={letter ? "w-full" : "w-[290px] shrink-0"}>
+          {top.kind === "postcard" ? <CounterPostcard card={top.card} lang={lang} /> : <Pile items={[top]} tintOf={tintOf} lang={lang} onOpen={open} wide bare />}
+        </div>
+        {rest.length > 0 && (
+          <ul data-testid="post-spines" className={cn("m-0 flex min-w-0 list-none flex-col gap-2 p-0", letter ? "grid w-full grid-cols-2" : "max-h-[300px] flex-1 overflow-y-auto pr-1")}>
+            {rest.map((item) => (
+              <li key={item.id}>
+                <Spine item={item} tint={tintOf(item.kind === "postcard" ? item.card.province : item.id.replace(/^chapter-/, ""))} lang={lang} onPick={() => bring(item.id)} />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
+  );
+}
+
+// A waiting piece of post seen end on in the stack: its province's paper down the side, its label, a turn of twine.
+function Spine({ item, tint, lang, onPick }) {
+  const postcard = item.kind === "postcard";
+  const champion = item.kind === "champion";
+  const quest = item.quest;
+  const province = postcard ? item.card.province : quest.cast.province;
+  const place = provinceShortName(province) || province;
+  const kicker = postcard ? t("chdPostcardSpine", lang) : champion ? tf("chdEpiFrom", lang, { name: personName(quest.giver, lang) }) : tf("chdPartSpine", lang, { n: quest.part });
+  return (
+    <button type="button" onClick={onPick} data-testid="post-spine" className="relative flex w-full items-stretch overflow-hidden rounded-paper bg-letter text-left text-ink shadow-[0_3px_0_rgba(31,27,77,0.35)] transition-transform hover:-translate-y-0.5 active:translate-y-0">
+      {/* A postcard's edge is airmail; a part's is its province's paper; a champion's letter is lilac notepaper. */}
+      <span aria-hidden="true" className={cn("w-4 shrink-0", postcard && "airmail")} style={postcard ? { boxShadow: "inset -1px 0 0 rgb(var(--pl-ink))" } : { background: champion ? COLOR.tint.lilac : tint, boxShadow: "inset -1px 0 0 rgb(var(--pl-ink))" }} />
+      <span className="flex min-w-0 flex-1 flex-col px-3 py-1.5">
+        <span className="font-mono text-fine font-bold uppercase tracking-[0.12em] text-dim">{kicker}</span>
+        <span className="font-news text-read font-extrabold uppercase leading-tight tracking-[0.06em]">{place}</span>
+      </span>
+      {!postcard && <span aria-hidden="true" className="mr-3 w-1.5 shrink-0" style={{ background: "#B48A55", boxShadow: `inset 0 0 0 1px ${COLOR.lipCrate}` }} />}
+    </button>
   );
 }

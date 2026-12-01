@@ -88,8 +88,8 @@ describe("a chat", () => {
     expect(memoriesOf(getState().ledger, person).some((memory) => memory.quest === "conv:weather")).toBe(true);
     expect(chattedToday(getState().ledger, person, day)).toBe(true);
     expect(hasStory(getState().ledger, FIRST_MARK)).toBe(true);
-    // The reverse shot, after a reply.
-    expect(errands.calls.some(([what, , shot]) => what === "talk" && shot === "reverse")).toBe(true);
+    // No reverse shot after a reply: the camera holds on the person (the owner, 2026-11-30).
+    expect(errands.calls.some(([what, , shot]) => what === "talk" && shot === "reverse")).toBe(false);
     // Back at the hub, the topic ticked.
     expect(conversationNow().replies).toBe(null);
     expect(hubNow(conversationNow()).some((topic) => topic.id === "weather")).toBe(false);

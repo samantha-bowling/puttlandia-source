@@ -5,7 +5,7 @@
 // than life, driven by keys or a thumb stick (the input sets them: `keys`, `setStick`), or sent by road to a
 // hole or the town gate (`driveTo`), or coached in by the Border Crossing's coach (`coachTo`).
 import { BUZZ, buzz } from "@/lib/haptics";
-import { NEAR_GREEN, ROAD_HALF_WIDTH, ROAD_Y, WATER } from "../overworld-ground";
+import { BRIDGE_MODEL, NEAR_GREEN, ROAD_HALF_WIDTH, ROAD_Y, WATER, bridgeScale } from "../overworld-ground";
 import { loadAssetModule, loadHelperModule, spawnAsset } from "../polyfork";
 import { dressCar } from "../car-finish";
 import { CAR_SEATS, boatMetres, clipTo, dozeOf, placeInBoat, placeInCar, poseRider, rideOf, seatFromBox } from "../companion-ride";
@@ -45,6 +45,15 @@ export const GENTLE_POWER = 0.6;
 // How much of its speed the car keeps off the road, and how long a straight is long (setTune's `straight`).
 export const OFF_ROAD = 0.72;
 export const STRAIGHT_RUN = 30;
+// Getting unstuck (player feedback, 2026-12-01: "Drive me there" did nothing with the car against a bridge's edge, and
+// the keys barely moved it). A car that meets something tries the same step turned a little either way (these angles,
+// the side nearer where it is asked to go first) before it gives up the step. A drive by road that still cannot move
+// turns on the spot towards the road, and after STUCK_TOW seconds is set back on its road a few metres on.
+export const SLIDE_TURNS = Object.freeze([0.45, 0.9, 1.3]);
+export const STUCK_TOW = 1.5;
+// A bridge's parapets: the car keeps this far inside the deck's edge, its own half width further in (2026-12-01: the
+// water alone let the car's side hang over the edge of the deck).
+export const RAIL_INSET = 0.3;
 
 export function createCar({ THREE, scene, standard, mesh, shade, shadows, disposeTree, settle, assetProgress, built, reducedMotion, emit, treeAt, start, camera, onMove, ground, paused, elapsed, disposed }) {
   const box = new THREE.Box3();
@@ -71,6 +80,7 @@ export function createCar({ THREE, scene, standard, mesh, shade, shadows, dispos
     steers: [],
     upgraded: false,
     radius: CAR_RADIUS,
+    halfWidth: 1.52, // the stand-in's, until the model is measured
   };
   const carRoot = new THREE.Group();
   const carBody = new THREE.Group();
@@ -428,6 +438,7 @@ export function createCar({ THREE, scene, standard, mesh, shade, shadows, dispos
       if (/^wheel-/.test(child.name || "") && !child.isMesh) child.userData.baseScale = child.scale.clone();
     });
     car.radius = clamp(Math.max(size.x, size.z * 0.5) * 0.62 * CAR_SCALE, 1.8, 4.2);
+    car.halfWidth = clamp(size.x * 0.5 * CAR_SCALE, 0.8, 2.6);
     blob.scale.set(size.x * 0.75 * CAR_SCALE, size.z * 0.62 * CAR_SCALE, 1);
     carBody.add(model);
     shadows(model);
@@ -530,7 +541,62 @@ export function createCar({ THREE, scene, standard, mesh, shade, shadows, dispos
     if (afloat) return afloatAt(ground(), x, z) ? null : { kind: "bank" };
     const why = ground().blockedAt(x, z, car.radius);
     if (why) return why;
+    if (overRail(x, z)) return { kind: "rail" };
     return treeAt(x, z, car.radius * 0.7) ? { kind: "tree" } : null;
+  }
+
+  // The bridges' decks, measured once per ground: where each is, which way it runs, how long, and how far either side
+  // of its middle the car may go.
+  let decksOf = null;
+  let decks = [];
+  function bridgeDecks() {
+    const g = ground();
+    if (decksOf === g) return decks;
+    decksOf = g;
+    decks = (g.waters?.bridges || []).map((bridge) => {
+      const scale = bridgeScale(bridge.span);
+      return { x: bridge.x, z: bridge.z, ux: Math.sin(bridge.yaw), uz: Math.cos(bridge.yaw), half: (BRIDGE_MODEL.length * scale) / 2, side: (BRIDGE_MODEL.width * scale) / 2 };
+    });
+    return decks;
+  }
+  // Moving outward past a deck's parapet, on the deck. Only outward: a car already further out than it should be (a
+  // car parked there before) may always come back in.
+  function overRail(x, z) {
+    for (const deck of bridgeDecks()) {
+      const along = (x - deck.x) * deck.ux + (z - deck.z) * deck.uz;
+      if (Math.abs(along) > deck.half) continue;
+      const across = Math.abs((x - deck.x) * deck.uz - (z - deck.z) * deck.ux);
+      const limit = Math.max(0.6, deck.side - RAIL_INSET - car.halfWidth);
+      if (across <= limit || across > deck.side + 1) continue;
+      const now = Math.abs((car.x - deck.x) * deck.uz - (car.z - deck.z) * deck.ux);
+      const nowAlong = (car.x - deck.x) * deck.ux + (car.z - deck.z) * deck.uz;
+      if (Math.abs(nowAlong) > deck.half || across > now + 1e-6) return true;
+    }
+    return false;
+  }
+
+  // A drive by road that meets something and cannot slide by it: it stops and turns on the spot towards the road (the
+  // turn above goes on at a standstill), and once it has been stuck STUCK_TOW seconds it is set back on its road at
+  // the next point of the way that is clear, facing along it. It used to give up the drive at once, with no word: the
+  // button seemed to do nothing. Only if no point of the way ahead is clear does the drive end.
+  function unstick(dt) {
+    car.speed = 0;
+    route.stuck = (route.stuck || 0) + dt;
+    if (route.stuck < STUCK_TOW) return;
+    route.stuck = 0;
+    const { points } = route;
+    for (let i = route.index; i < Math.min(points.length, route.index + 8); i++) {
+      const p = points[i];
+      if (blocked(p.x, p.z)) continue;
+      const next = points[i + 1] || p;
+      const before = points[i - 1] || { x: car.x, z: car.z };
+      car.heading = next === p ? Math.atan2(p.x - before.x, p.z - before.z) : Math.atan2(next.x - p.x, next.z - p.z);
+      car.x = p.x;
+      car.z = p.z;
+      route.index = i;
+      return;
+    }
+    stopRoute();
   }
 
   function stopRoute() {
@@ -1006,18 +1072,33 @@ export function createCar({ THREE, scene, standard, mesh, shade, shadows, dispos
       if (!why) {
         car.x = nx;
         car.z = nz;
+        if (route) route.stuck = 0;
       } else {
-        // Slide along whatever it is rather than stopping dead.
-        const slideX = !blocked(nx, car.z);
-        const slideZ = !blocked(car.x, nz);
-        if (slideX && (!slideZ || Math.abs(Math.sin(car.heading)) > Math.abs(Math.cos(car.heading)))) car.x = nx;
-        else if (slideZ) car.z = nz;
-        car.speed *= slideX || slideZ ? 1 - Math.min(1, dt * 3) : 0.2;
+        // Slide along whatever it is rather than stopping dead: the same step turned a little either way, the side
+        // nearer where the car is asked to go first. (Sliding on the map's own axes alone left a car wedged against
+        // anything that ran at a slant, a bridge's edge above all.)
+        const toward = shortest((ask ? Math.atan2(ask.x, ask.z) : car.heading) - car.heading);
+        let slid = false;
+        for (const turnBy of SLIDE_TURNS) {
+          for (const side of toward >= 0 ? [1, -1] : [-1, 1]) {
+            const angle = car.heading + turnBy * side;
+            const sx = car.x + Math.sin(angle) * step * Math.cos(turnBy);
+            const sz = car.z + Math.cos(angle) * step * Math.cos(turnBy);
+            if (blocked(sx, sz)) continue;
+            car.x = sx;
+            car.z = sz;
+            slid = true;
+            break;
+          }
+          if (slid) break;
+        }
+        car.speed *= slid ? 1 - Math.min(1, dt * 3) : 0.2;
         if (why.kind === "locked" && elapsed() - lastBlocked > 2.5) {
           lastBlocked = elapsed();
           emit("blocked", why);
         }
-        if (route && !slideX && !slideZ) stopRoute();
+        if (route && !slid) unstick(dt);
+        else if (route) route.stuck = 0;
       }
       if (!afloat) car.spin += step / (0.31 * CAR_SCALE);
     }

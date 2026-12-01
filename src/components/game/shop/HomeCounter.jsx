@@ -12,6 +12,7 @@ import { ownsPurchase, wallet } from "@/economy/wallet";
 import { HOME_PIECES, PLANTS } from "@/game/home-layout";
 import { TONICS } from "@/game/tonic-list";
 import { homePreview, packetPreview, surpriseChoices } from "@/game/home-preview";
+import { pieceColors } from "@/game/prize-stand";
 import { t, tf } from "@/lib/i18n";
 import { buyHome, undoHome } from "@/lib/prize-counter";
 import { boughtCopies } from "@/lib/save";
@@ -31,20 +32,32 @@ const HOLLIS = ["homeKeeperLine1", "homeKeeperLine2", "homeKeeperLine3"];
 const dayNumber = (day) => Math.floor(Date.parse(`${day}T00:00:00Z`) / 86400000) || 0;
 const KIND_WORD = { furnishing: "homeKindFurnishing", accessory: "homeKindAccessory", seed: "homeKindSeed", tonic: "homeKindTonic" };
 
-// What a piece shows: a furnishing or a plant, its model; a Surprise, its packet; an accessory, its two colours.
+// What a piece shows: a furnishing or a plant, its model; a Surprise, its packet; an accessory, its wear model.
+// The centrepiece on the 3D pedestal, its cushion chosen for it (owner, 2026-12-01). A Surprise packet, or a piece with
+// no model, keeps the drawn pedestal.
+function standOf(piece) {
+  if (!piece || piece.surprise) return null;
+  const view = homePreview(piece);
+  if (!view?.asset || (view.kind !== "model" && view.kind !== "accessory")) return null;
+  return { model: { asset: view.asset, params: view.params || null, surface: view.surface || null, crop: view.crop || null }, colors: pieceColors(piece) };
+}
+
 function PieceLook({ piece, live = false, className }) {
   const view = homePreview(piece);
   if (piece.surprise) return <SurprisePacket className={className} live={live} />;
   if (view?.kind === "accessory") {
-    return (
-      <span aria-hidden="true" className={cn("flex items-center justify-center", className)}>
-        <span className="flex h-3/5 w-3/5 -rotate-6 overflow-hidden rounded-xl shadow-lip">
-          {view.colors.map((colour) => (
-            <span key={colour} className="h-full flex-1" style={{ background: colour }} />
-          ))}
-        </span>
+    // The owner's wear model in its colours (owner, 2026-11-30: the hat on the shelf is the hat on the animal); its two
+    // colours stand in until it arrives, and for good if it cannot.
+    const swatch = (
+      <span className="flex h-3/5 w-3/5 -rotate-6 overflow-hidden rounded-xl shadow-lip">
+        {view.colors.map((colour, i) => (
+          <span key={`${colour}-${i}`} className="h-full flex-1" style={{ background: colour }} />
+        ))}
       </span>
     );
+    if (!view.asset) return <span aria-hidden="true" className={cn("flex items-center justify-center", className)}>{swatch}</span>;
+    if (live) return <ModelStage asset={view.asset} params={view.params} className={className} fallback={swatch} />;
+    return <ModelPicture spec={{ asset: view.asset, params: view.params }} className={className} fallback={<span className="absolute inset-0 flex items-center justify-center">{swatch}</span>} />;
   }
   if (view?.kind !== "model") return null;
   const standIn = <span className="absolute inset-[18%] rounded-[40%] bg-tint-mint" style={piece.color ? { background: piece.color } : undefined} />;
@@ -376,7 +389,7 @@ export default function HomeCounter({ save, live, today, stock, lang, wide, tabs
       {centrepiece && (
         <div className="flex flex-col items-center gap-2 pt-6 text-center">
           <p className="eyebrow text-gold">{tf("homeCentrepiece", lang, { season: t(`homeSeason_${season}`, lang) })}</p>
-          <Pedestal className={wide ? "mb-10 mt-2 origin-top scale-110" : "mt-2"}>
+          <Pedestal className={wide ? "mb-10 mt-2 origin-top scale-110" : "mt-2"} stand={standOf(centrepiece)}>
             <PieceLook piece={centrepiece} live className="h-[150px] w-[150px]" />
           </Pedestal>
           <button

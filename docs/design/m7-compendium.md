@@ -777,6 +777,11 @@ never reports `round.finished`)
 4. **In the province.** The beats play as every chapter does: speech bubbles, scene cards at the custom's spot.
 5. **Counted.** The closing page; the COUNTED stamp lands on the province's folio (`InkStamp`); the keepsake and the
    papers in one line each. Then the part goes on the shelf ("Filed with the others.").
+6. **On a computer, when several wait** (owner's decision, 2026-11-30). The counter lays one piece of post open at full
+   size and the rest beside it as a stack of labelled spines (part number or "A postcard", and the province); a spine
+   brings its post to the top. The open part, or else the first, lies on top. A delegate's postcard that comes while
+   parts wait joins the stack instead of lying out on its own. Four parts laid one under another had run the Post
+   Office's desk to 1,772px beside a 714px panel; the stack keeps it to the panel's height. A phone keeps its pile.
 
 **States** (one board): the latecomer's prelude at the Legation ("The Delegate of Kettle Lakes would like a word.
 The Lakes are a little far for you yet."); a second part waiting ("One part at a time. The archivist insists.");

@@ -14,10 +14,9 @@ import { LETTER_KINDS, MAX_LETTERS, MAX_LETTERS_A_DAY, cleanLetter, cleanLetterT
 // The beta ends at midnight, Pacific time, at the start of 1 December 2026. From then on:
 //   - the game stops offering it (`guestLettersOpen`): a guest is asked to sign in to post, as before the beta;
 //   - the desk drops any row the platform dated from then on (`readGuestLetter`), whatever the browser claimed;
-//   - tests/free-plan.test.js fails until `GuestLetter.create` is closed to everyone but admins, so the mailbox
-//     cannot be left open by forgetting.
+//   - `GuestLetter.create` is closed to everyone but admins (done 2026-12-01), and tests/free-plan.test.js keeps it so.
 // The server cannot count letters on the Free plan, so the daily allowance below is this browser's own. Someone who
-// writes to the table by hand can still post more until the mailbox is closed: rows only the owner sees.
+// wrote to the table by hand could post more until the mailbox closed: rows only the owner sees.
 
 // The end of the beta (src/lib/beta.js): the stamp and guests' letters end together.
 export const GUEST_LETTERS_UNTIL = BETA_ENDS;
