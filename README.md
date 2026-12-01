@@ -6,7 +6,7 @@
 
 ![Puttlandia](public/og-image.png)
 
-> **Source snapshot.** This is the source code of Puttlandia as of 30 November 2026, published for the Base44 x Nitro Web Game Contest. Development happens in a private repository; this snapshot leaves out commit history and internal planning documents. Comments that mention a "planning doc" refer to those.
+> **Source snapshot.** This is the source code of Puttlandia, published for the Base44 x Nitro Web Game Contest. Development happens in a private repository; this snapshot leaves out commit history and internal planning documents. Comments that mention a "planning doc" refer to those.
 
 Made by [Samantha Bowling](https://samantha-bowling.com).
 
