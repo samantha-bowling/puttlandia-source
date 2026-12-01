@@ -354,7 +354,7 @@ export const TOWN = {
     { kind: "tree", asset: "birch-tree-181b33", x: 53.75, z: -3.08, ry: 93.0, height: 6, params: { colorway: "spring-birch" } },
     { kind: "tree", asset: "birch-tree-181b33", x: 20.88, z: 49.6, ry: 111.1, height: 6, detail: true, params: { colorway: "spring-birch" } },
     { kind: "tree", asset: "maple-tree-65fa12", x: 52.56, z: 8.67, ry: 201.4, height: 8 },
-    { kind: "tree", asset: "young-pine-0d7695", x: -6.2, z: -52.4, ry: 191.3, height: 3.5, detail: true, params: { colorway: "fresh-green" } },
+    { kind: "tree", asset: "young-pine-0d7695", x: 1.6, z: -47.6, ry: 191.3, height: 3.5, detail: true, params: { colorway: "fresh-green" } },
     { kind: "tree", asset: "apple-tree-ef0ba0", x: 45.62, z: -27.92, ry: 23.8, height: 4, params: { colorway: "orchard-red", season: "summer" } },
     { kind: "tree", asset: "birch-tree-181b33", x: -17.33, z: -44.55, ry: 116.8, height: 6, detail: true, params: { colorway: "spring-birch" } },
     { kind: "tree", asset: "apple-tree-ef0ba0", x: -17.97, z: 33.02, ry: 131.0, height: 4, params: { colorway: "orchard-red", season: "summer" } },
@@ -446,8 +446,10 @@ export const TOWN = {
     { id: "loop-lane-1", kind: "home", asset: "porch-front-cottage-620c29", bearing: -102, radius: 36.5, depth: 8, fit: { maxWidth: 8 }, params: { colorway: "slate-white", dormer: false }, yard: false },
     // The plot behind the giant golf ball: a cottage nobody lives in, "To let" for everyone. Ministry Permits gives
     // it to a player who takes the layer up (docs/home.md); through their own view of the world the board comes
-    // down. Its board is `TOWN.plot`. It sits further back than its neighbours, past the ball, with no fence.
-    { id: "the-plot", kind: "plot", asset: "porch-front-cottage-620c29", bearing: -5.5, radius: 44.5, depth: 8, fit: { maxWidth: 8 }, params: { colorway: "sand-cottage", dormer: false }, yard: false },
+    // down. Its board is `TOWN.plot`. It sits further back than its neighbours, past the ball, with no fence: set
+  // back to 51 m on 2026-11-30 (owner), as at 44.5 m it met home-north-west's back corner. Its bearing stays,
+  // since its garden path runs straight in from the loop and at -5.5 degrees it clears the golf ball.
+    { id: "the-plot", kind: "plot", asset: "porch-front-cottage-620c29", bearing: -5.5, radius: 51, depth: 8, fit: { maxWidth: 8 }, params: { colorway: "sand-cottage", dormer: false }, yard: false },
     // Whoever lives among the giant mushrooms lives in one.
     { id: "home-mushroom", kind: "home", asset: "mushroom-cottage-1135d1", bearing: -137, radius: 35.5, depth: 4.4, fit: { height: 4.2 }, params: { colorway: "amanita", chimney: true, flowers: 2 } },
     // The schoolhouse, by the road out of town, its bus parked beside it and swings in the yard.
@@ -481,7 +483,7 @@ export const TOWN = {
   // The plot behind the golf ball (TOWN.village, "the-plot"): its "To let" board, in the front garden beside the
   // path. Everyone sees it; a player whose cottage it is does not (the town engine's `setOwnHome`), so it is never
   // merged with the rest of the village.
-  plot: { home: "the-plot", sign: { bearing: -3.4, radius: 39.4 } },
+  plot: { home: "the-plot", sign: { bearing: -3.6, radius: 45.9 } },
   van: { asset: "boxy-delivery-van-a3ceae", fit: { maxWidth: 9 }, params: { colorway: "arc-white" } },
   forSale: { asset: "yard-sign-f1882f", fit: { maxWidth: 9 }, params: { colorway: "realtor-cream", face: "for-sale" } },
 

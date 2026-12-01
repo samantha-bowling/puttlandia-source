@@ -949,7 +949,8 @@ function WorldScreen() {
 
   // Where the car is taking itself, in words.
   // One of the nation's waters' stops ("mere-jetty", "duckway-bridge-..."): the water's own name.
-  const drivingTo = driving?.kind === "town" ? t("worldHub", lang) : driving?.kind === "water" ? (waterOfStop(driving.id) ? t(waterOfStop(driving.id).name, lang) : "") : driving ? allPois.find((entry) => entry.poi.id === driving.id) : null;
+  // A yard (a block with no holes: the Welcome Gate, where the prologue's parcel and the rides go): its sign's name.
+  const drivingTo = driving?.kind === "town" ? t("worldHub", lang) : driving?.kind === "yard" ? signFor(driving.id, state, lang)?.name || "" : driving?.kind === "water" ? (waterOfStop(driving.id) ? t(waterOfStop(driving.id).name, lang) : "") : driving ? allPois.find((entry) => entry.poi.id === driving.id) : null;
   const drivingName = typeof drivingTo === "string" ? drivingTo : drivingTo ? poiLine(drivingTo.poi, drivingTo.province, lang) : "";
   const suggestedProvince = suggested ? state.provinces.find((entry) => entry.id === suggested.provinceId) : null;
   // Parked at a hole that already has a star, with another the map would suggest: the card leads with that one.

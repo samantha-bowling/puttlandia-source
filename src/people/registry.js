@@ -27,7 +27,7 @@ import { linesFor } from "@/chronicle/sayings";
 import * as WORDS from "@/chronicle/words";
 import { contextOn } from "@/dialogue/context";
 import { CAST } from "@/people/cast";
-import { webOf } from "@/people/web";
+import { feudsOn, webOf } from "@/people/web";
 import { localLinesOn } from "@/people/web-lines";
 
 function words(entry) {
@@ -148,7 +148,13 @@ export function townResidents(day, { max = RESIDENTS_OUT } = {}) {
   const town = residentsOn(day);
   const remembered = rememberedOn(day);
   const { weather } = contextOn(day);
-  const order = [...town].sort((a, b) => Number(b.newcomer) - Number(a.newcomer) || hashString(`${day}|${a.id}`) - hashString(`${day}|${b.id}`));
+  // A live feud's two are out while it runs, right after the newcomers: the Docket's "A quarrel on the green" walks
+  // the player to one of them, and the petitions are read at their bubble (docs/design/m3a-ground.md 5.3).
+  const quarrelling = new Set(feudsOn(day).flatMap((feud) => [feud.a, feud.b]));
+  const inQuarrel = (resident) => quarrelling.has(residentKey(resident.id));
+  const order = [...town].sort(
+    (a, b) => Number(b.newcomer) - Number(a.newcomer) || Number(inQuarrel(b)) - Number(inQuarrel(a)) || hashString(`${day}|${a.id}`) - hashString(`${day}|${b.id}`),
+  );
   return order.slice(0, max).map((resident) => {
     const rng = createSeededRng(`chronicle|walk|${resident.id}`);
     const { temperament } = contextOn(day, { person: residentKey(resident.id) });
@@ -165,6 +171,8 @@ export function townResidents(day, { max = RESIDENTS_OUT } = {}) {
       params: paramsFor(resident, resident.age),
       look: standInFor(resident, resident.age),
       register: "townsfolk",
+      // In a feud today: out whatever the weather (src/game/town.js), so the quarrel can be found.
+      quarrel: inQuarrel(resident),
       clean: true,
       cheeky: null,
       quips: said.quips,

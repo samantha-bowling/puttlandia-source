@@ -989,7 +989,10 @@ export function createTownEngine({ THREE, container, accessibility = {}, quality
   const navNodes = townNetwork().nodes;
   // The Chronicle's residents out today (src/people/registry.js, townResidents), most wanted first: fewer on
   // a phone, fewer still on a low-end one.
-  const residentsOut = (today.residents || []).slice(0, lowEnd ? RESIDENTS_OUT_LOW : coarsePointer ? RESIDENTS_OUT_PHONE : RESIDENTS_OUT);
+  // A live feud's two are always out on top (registry townResidents marks them `quarrel`): the Docket's "A quarrel on
+  // the green" walks to one of them, and this engine can only walk to someone it has out.
+  const outCap = lowEnd ? RESIDENTS_OUT_LOW : coarsePointer ? RESIDENTS_OUT_PHONE : RESIDENTS_OUT;
+  const residentsOut = (today.residents || []).filter((person, i) => i < outCap || person.quarrel);
   const crowd = [...townPeople(), ...residentsOut];
   for (const person of crowd) {
     const building = person.building ? buildingById(person.building) : null;
@@ -999,7 +1002,7 @@ export function createTownEngine({ THREE, container, accessibility = {}, quality
     if (walkerIndex >= 0 && lowEnd && walkerIndex % 2 === 1) continue;
     if (walkerIndex >= 0 && coarsePointer && walkerIndex % 4 === 3) continue;
     // In the rain (and the snow, and the fog) some of them stay in. Who stays in is the same for everyone.
-    if (walker && weatherLook && weatherLook.out < 1 && (hashString(`${person.key}|${today.weather.day}`) % 100) / 100 >= weatherLook.out) continue;
+    if (walker && !person.quarrel && weatherLook && weatherLook.out < 1 && (hashString(`${person.key}|${today.weather.day}`) % 100) / 100 >= weatherLook.out) continue;
     const figure = makeFigure({ id: person.id, params: person.params, look: person.look, queue: queueFigure });
     const entry = { key: person.key, figure, walker, mind: null, route: [], leg: 0, node: -1, linger: 0, wait: 0, home: 0, look: null, talk: 0 };
     if (building) {

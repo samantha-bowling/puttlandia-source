@@ -1,5 +1,7 @@
 import { lendable } from "@/rpg/dress";
 import { useMemo, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { soundFX } from "@/lib/sound";
 import { Sheet } from "@/components/game/ui";
 import ModelPicture from "@/components/game/shop/ModelPicture";
 import { DeskPanel, DeskPanelHead, useWideScreen } from "@/design/desk";
@@ -166,6 +168,9 @@ function VariantDetail({ plant, variant, lang }) {
   );
 }
 
+// Cards on one spread of the book on a computer: two rows of four.
+const DESK_PAGE = 8;
+
 // The Almanac, opened from the bed. On a phone a sheet: the switch, the page's cards two across, the card chosen shown
 // large above them. On a computer the page as a book on the left, four across, the chosen card large in the panel.
 export function AlmanacSheet({ open, onClose, lang }) {
@@ -181,6 +186,7 @@ export function AlmanacSheet({ open, onClose, lang }) {
   const onPlant = (id) => {
     setPlant(id);
     setChosenKey(null);
+    setSpread(0);
   };
   const card = (big) => (v) => <VariantCard key={v.key} plant={plant} variant={v} chosen={chosen?.key === v.key} onPick={() => setChosenKey(v.key)} lang={lang} big={big} />;
   const cards = (big) => page.variants.map(card(big));
@@ -188,6 +194,10 @@ export function AlmanacSheet({ open, onClose, lang }) {
   const pairs = [...page.named, ...page.hybrids];
   // Each page in two: the single tonics, and the hybrids (owner, 2026-11-25: one long page was too much scrolling).
   const [tab, setTab] = useState("tonics");
+  // On a computer the book shows a spread of DESK_PAGE cards at a time, turned with the arrows, so the desk keeps to the
+  // panel's height (Sam, 2026-11-30: all of a page's 32 cards at once ran the desk off the screen). Back to the first
+  // spread whenever the plant or the tab changes.
+  const [spread, setSpread] = useState(0);
   const grownOf = (list) => list.filter((v) => v.grown).length;
   const tabs = (
     <div role="tablist" aria-label={t("almanacTitle", lang)} className="grid grid-cols-2 gap-2" data-testid="almanac-tabs">
@@ -203,6 +213,7 @@ export function AlmanacSheet({ open, onClose, lang }) {
           onClick={() => {
             setTab(id);
             setChosenKey(null);
+            setSpread(0);
           }}
           className={cn("flex min-h-[44px] items-baseline justify-between gap-2 rounded-xl px-3.5 py-2 text-left shadow-lip", tab === id ? "bg-gold" : "bg-white")}
         >
@@ -213,6 +224,15 @@ export function AlmanacSheet({ open, onClose, lang }) {
     </div>
   );
   const shown = (big) => (tab === "hybrids" ? pairs.map(card(big)) : cards(big));
+  const deskCards = shown(false);
+  const spreads = Math.max(1, Math.ceil(deskCards.length / DESK_PAGE));
+  const at = Math.min(spread, spreads - 1);
+  const turn = (by) => {
+    const next = Math.min(spreads - 1, Math.max(0, at + by));
+    if (next === at) return;
+    soundFX.playPaper("flick");
+    setSpread(next);
+  };
   const secret = (
     <p className="flex items-center gap-3 rounded-card bg-white px-4 py-3 text-note font-bold text-dim" data-testid="almanac-secret">
       <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-tile bg-tint-lilac font-display text-head font-bold text-ink">
@@ -243,9 +263,21 @@ export function AlmanacSheet({ open, onClose, lang }) {
               </div>
               <PlantSwitch plant={plant} onPlant={onPlant} lang={lang} />
               {tabs}
-              <div className="grid grid-cols-4 gap-3" data-testid="almanac-page">
-                {shown(false)}
+              {/* Two rows held at their full height, so a short last spread never moves the arrows. */}
+              <div className="grid min-h-[340px] grid-cols-4 content-start gap-3" data-testid="almanac-page">
+                {deskCards.slice(at * DESK_PAGE, at * DESK_PAGE + DESK_PAGE)}
               </div>
+              {spreads > 1 && (
+                <div className="flex items-center justify-between border-t-2 border-dashed border-[#C9B48A] pt-3" data-testid="almanac-spreads">
+                  <button type="button" onClick={() => turn(-1)} disabled={at === 0} aria-label={t("almanacPrev", lang)} className="btn btn-icon disabled:opacity-40">
+                    <ChevronLeft aria-hidden="true" size={22} strokeWidth={3} />
+                  </button>
+                  <span className="font-hand text-name text-pen">{tf("almanacPageOf", lang, { n: at + 1, of: spreads })}</span>
+                  <button type="button" onClick={() => turn(1)} disabled={at === spreads - 1} aria-label={t("almanacNext", lang)} className="btn btn-icon disabled:opacity-40">
+                    <ChevronRight aria-hidden="true" size={22} strokeWidth={3} />
+                  </button>
+                </div>
+              )}
             </div>
           }
           panel={

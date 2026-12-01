@@ -951,9 +951,12 @@ function PaySlip({ lang }) {
         <div className="absolute inset-x-5 bottom-5 flex items-center justify-between rounded bg-white/85 px-3.5 py-2.5 shadow-[inset_0_0_0_2px_rgba(110,70,30,0.35)]">
           <span className="flex flex-col">
             <span className="text-[12px] font-bold tracking-[1.2px]" style={TYPE}>
-              {t(standing ? "delivStands" : "delivPaid", lang).toUpperCase()}
+              {t(round?.prologue ? "delivWages" : standing ? "delivStands" : "delivPaid", lang).toUpperCase()}
             </span>
-            <span className="font-display text-[30px] font-bold leading-none">{tf("delivCoins", lang, { n: standing ? dayPay : paid })}</span>
+            {/* The prologue's parcel pays nothing of its own: the prologue pays, when it is reported to the Courier. */}
+            <span className="font-display text-[30px] font-bold leading-none">
+              {round?.prologue ? t("delivPrologueWages", lang) : tf("delivCoins", lang, { n: standing ? dayPay : paid })}
+            </span>
           </span>
           {!round?.prologue && (
             <span className="flex flex-col items-end text-[12px] leading-snug" style={TYPE}>
@@ -976,12 +979,6 @@ function PaySlip({ lang }) {
           {tf("giftSouvenir", lang, { item: t(`gift_${slip.souvenir}`, lang) })}
         </p>
       ) : null}
-      {slip.races?.length ? (
-        <div className="w-full max-w-[400px]">
-          <RaceCards matches={slip.races} lang={lang} />
-        </div>
-      ) : null}
-      <p className="m-0 text-center text-note font-bold text-white">{t("delivDawn", lang)}</p>
     </>
   );
   const races = slip.races?.length ? (

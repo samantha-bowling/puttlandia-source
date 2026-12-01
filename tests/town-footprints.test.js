@@ -169,6 +169,28 @@ describe("Puttington with its real models", () => {
     expect(crowded).toEqual([]);
   });
 
+  // The village's houses keep a garden's width between them. Each is placed by bearing and distance, so a
+  // home set behind its neighbours can meet one corner to corner while staying under "through" (the player's
+  // cottage did, by 5 cm, until 2026-11-30; owner's ruling: set it back).
+  it("keeps the village's homes a garden apart", () => {
+    const VILLAGE_GAP = 5;
+    const houses = things.filter((thing) => ["home", "plot", "school", "park"].includes(thing.kind));
+    const close = [];
+    for (let i = 0; i < houses.length; i++) {
+      for (let j = i + 1; j < houses.length; j++) {
+        const a = houses[i];
+        const b = houses[j];
+        let gap = overlap(a.all, b.all) > 0 ? 0 : Infinity;
+        if (gap) {
+          for (const [x, z] of a.all) gap = Math.min(gap, pointDistance(b.all, x, z));
+          for (const [x, z] of b.all) gap = Math.min(gap, pointDistance(a.all, x, z));
+        }
+        if (gap < VILLAGE_GAP) close.push(`${a.id} and ${b.id}: ${gap.toFixed(2)} m`);
+      }
+    }
+    expect(close).toEqual([]);
+  });
+
   it("keeps the Big Loop and the road out of town clear", () => {
     const onIt = [];
     for (const thing of things) {

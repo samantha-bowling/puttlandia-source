@@ -182,8 +182,12 @@ function QuarrelOnTheGreen({ state, open, lang }) {
   const a = sayName(feud.a, lang);
   const b = sayName(feud.b, lang);
   const line = tf("docketQuarrelLine", lang, { a, b, subject: subjectWords(feud.subject, lang) });
-  // Walked to from wherever the Docket was opened (mobile sweep #19): the line and the chevron are always there.
-  const find = canTravel(open, { person: feud.a }) ? () => travel(open, { person: feud.a }) : null;
+  // Walked to from wherever the Docket was opened (mobile sweep #19), to whichever of the two is out in town today
+  // (the town engine can only walk to someone it has out; registry townResidents brings a feud's two out first). If
+  // neither is, the notice stays without its key rather than a key that does nothing.
+  // The first of them in the day's order, so a phone that takes fewer out still has them.
+  const who = (townDay(dayKey()).out || []).find((person) => person.key === feud.a || person.key === feud.b)?.key || null;
+  const find = who && canTravel(open, { person: who }) ? () => travel(open, { person: who }) : null;
   const body = (
     <>
       <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-tint-sand">
@@ -192,7 +196,7 @@ function QuarrelOnTheGreen({ state, open, lang }) {
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="eyebrow text-pop-deep">{t("docketQuarrel", lang)}</span>
         <span className="text-note font-bold leading-snug">{line}</span>
-        {find && <span className="text-fine font-extrabold text-pop-deep">{tf("docketQuarrelFind", lang, { name: a })}</span>}
+        {find && <span className="text-fine font-extrabold text-pop-deep">{tf("docketQuarrelFind", lang, { name: who === feud.b ? b : a })}</span>}
       </span>
       {find && <ChevronRight aria-hidden="true" size={18} strokeWidth={2.6} className="shrink-0" />}
     </>

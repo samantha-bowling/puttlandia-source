@@ -146,6 +146,7 @@ The full table (every pair, about 300 for 25 treatments) is worked out in code: 
 - It has one page per vegetable, with the plain plant, each treatment's variant and the named hybrids. Hybrids show as silhouettes with a riddle hint until grown.
 - Its entries are filled by **ripening**, not by picking, so a player never has to pick something they love to log it.
 - Milestones of entries earn keepsakes and Ministry marks (to be set with the rest of the rewards), and finishing a vegetable's page earns its seed packet in gold.
+- On a computer the book shows one spread at a time: two rows of four cards, turned with the arrows under a dashed rule ("Page 1 of 4", a paper flick as it turns). Changing the vegetable or the tab goes back to the first spread. Owner's decision (2026-11-30): all of a page's 32 tonic cards at once ran the book to about 1,700px beside a 200px panel, which pushed the panel and its Close key below the screen; paging won over a book that scrolls inside its frame. A phone keeps its sheet, two across.
 
 ## 4. The Produce Show
 

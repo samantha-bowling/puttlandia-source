@@ -5,7 +5,7 @@ import { writesAccount } from "@/lib/data-mode";
 import { MailOpen } from "lucide-react";
 import { EnvelopeStack } from "@/components/game/post/paper";
 import { CountBadge } from "@/design/primitives";
-import { Slot } from "@/lib/slots";
+import { Slot, useSlot } from "@/lib/slots";
 import { Business } from "./parts";
 import { ExplainedKey, useWideScreen } from "@/design/desk";
 import { cn } from "@/lib/utils";
@@ -100,17 +100,20 @@ export default function PostOffice({ open, write = false, onWritten, onClose, on
 }
 
 // The Post Office's own thing on a computer: the wall of pigeonholes, the player's ringed in gold with their post in it,
-// and under it where they stand.
+// and under it where they stand. When an optional layer lays post on the counter (slot "post.counter": Ministry Permits'
+// postcards and parts) the wall is two rows of six, lower, so the counter's post fits beside the desk's panel without the
+// whole desk running off the screen (Sam, 2026-11-30); the same twelve holes, the player's still sixth.
 function Pigeonholes({ waiting, standing, lang }) {
+  const laden = useSlot("post.counter").length > 0;
   return (
     <div className="flex w-[540px] max-w-full flex-col gap-4">
-      <div aria-hidden="true" className="grid grid-cols-4 gap-2.5 rounded-card bg-[#8A5A32] p-4 shadow-sheet">
+      <div aria-hidden="true" className={cn("grid gap-2.5 rounded-card bg-[#8A5A32] shadow-sheet", laden ? "grid-cols-6 p-3" : "grid-cols-4 p-4")}>
         {Array.from({ length: 12 }, (_, index) => {
           const mine = index === 5;
           return (
-            <div key={index} className={cn("relative flex h-16 items-end justify-center rounded-paper bg-[#5C3A20] pb-1 shadow-[inset_0_6px_10px_rgba(0,0,0,0.45)]", mine && "ring-[3px] ring-gold")}>
+            <div key={index} className={cn("relative flex items-end justify-center rounded-paper bg-[#5C3A20] pb-1 shadow-[inset_0_6px_10px_rgba(0,0,0,0.45)]", laden ? "h-12" : "h-16", mine && "ring-[3px] ring-gold")}>
               {mine && waiting > 0 && (
-                <span className="absolute inset-x-2 top-2 h-7 -rotate-3 rounded-paper bg-letter shadow-paper-lift" />
+                <span className={cn("absolute inset-x-2 top-2 -rotate-3", laden ? "h-5" : "h-7", "rounded-paper bg-letter shadow-paper-lift")} />
               )}
               {mine && <span className="relative rounded-paper bg-[#E9D9B4] px-2 text-fine font-extrabold text-ink">{t("postYours", lang)}</span>}
             </div>
