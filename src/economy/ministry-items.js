@@ -61,7 +61,7 @@ export const KEEPSAKE_ITEMS = Object.freeze(
     // Volume Two's (docs/design/m8-volume-two.md 6.2): each by its chapter's mark, each with its place at the cottage.
     // `shelf` is its place on the shelf by the door (src/game/home-layout.js HOME.shelf), in the order earned; `wall`
     // the framed photograph left of the door; `fence` the bunting on the fence's front run; `pond` the buoy on the
-    // pond's stones; `wear` the sash. The race ribbons rack is held from the first race day the player was there for
+    // pond's stones; `wear` the sash, which is also a garden piece on its stand (`piece`, owner 2026-12-01). The race ribbons rack is held from the first race day the player was there for
     // (`there`: a `there:volume-two:<year>` mark, src/rpg/compendium/live.js); it is drawn with race day (PR 6).
     { id: "keepsake-v2-case-file", mark: "volume-two:opened", shelf: "case-file" },
     { id: "keepsake-v2-lock-key", mark: "volume-two:canton", shelf: "lock-key" },
@@ -69,7 +69,7 @@ export const KEEPSAKE_ITEMS = Object.freeze(
     { id: "keepsake-v2-bunting", mark: "volume-two:fondant", fence: "bunting" },
     { id: "keepsake-v2-bell", mark: "volume-two:dairy", shelf: "bell" },
     { id: "keepsake-v2-buoy", mark: "volume-two:course", pond: "buoy" },
-    { id: "keepsake-v2-sash", mark: "volume-two:raced", wear: "sash" },
+    { id: "keepsake-v2-sash", mark: "volume-two:raced", wear: "sash", piece: "sashstand" },
     { id: "keepsake-v2-recipe", mark: "volume-two:resumed", shelf: "recipe" },
     { id: "keepsake-v2-race-ribbons", mark: null, there: "volume-two" },
   ].map((row) => Object.freeze({ ...row, kind: "keepsake", category: "keepsake", source: "ministry", stage: 3 }))

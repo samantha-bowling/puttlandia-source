@@ -549,9 +549,11 @@ describe("the save's format", () => {
   // pieces and plants (2026-11-22 and 23), and a planted spot's colour and Surprise mark with the garden's sown packets.
   // Format 12 (a challenge's hole version) changed none of it. Format 13 added the garden's tonics and Almanac (a spot's
   // `treat` and `logged`, the garden's `treated` and `almanac`, kept by src/game/home-layout.js's sanitizeGarden).
+  // The marshal's sash on its stand (`sashstand`, 2026-12-01) was added under format 17 by the owner's ruling (no new
+  // number): an older build drops a placed stand from the layout, and it waits in the tray, held by its story mark.
   it("has the Ministry record's fields and fact kinds its format number stands for", async () => {
     const PINNED_10 = {
-      pieces: "apple barbecue beachparasol bed bench birdbath birdhouse bistro cafeparasol can compost curiocabinet deckchair doghouse firepit flamingo flowers garlandlamp gnome greenhouse hammerpic hammock heater herbpot jackolantern lamp lantern lawnchair lounger moonmilk pergola picnic planter pool potting recipe reindeer rock rocker rosetteboard sailscrap scarecrow sprinklejar stone stringlights sundial swingset swingtree topiaryball topiarycone topiaryduck topiarygolf trampoline weathervane wheelbarrow",
+      pieces: "apple barbecue beachparasol bed bench birdbath birdhouse bistro cafeparasol can compost curiocabinet deckchair doghouse firepit flamingo flowers garlandlamp gnome greenhouse hammerpic hammock heater herbpot jackolantern lamp lantern lawnchair lounger moonmilk pergola picnic planter pool potting recipe reindeer rock rocker rosetteboard sailscrap sashstand scarecrow sprinklejar stone stringlights sundial swingset swingtree topiaryball topiarycone topiaryduck topiarygolf trampoline weathervane wheelbarrow",
       plants: "azalea beachball bougainvillea broccoli butterflybush candycane carrot cattail chilli clover corn crystal cupcakeplant daisy dandelion eggplant fern fescue gazingball geode gooseberry icecream lollipop marrow meadowflower millwheat moonbonnet pinkcoral pinkpineapple present pricklypear puffball pumpkin radish rubberduck sagebrush snowman strawberry sugarcurrant sunflower taro teetree toadstool tomato tulip turnip wheat wildflower",
       record: 1,
       ledger: 1,

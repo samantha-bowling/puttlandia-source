@@ -147,6 +147,10 @@ const PLACE = {
       [9, -13],
       [-5.5, -12],
     ].map(([x, z]) => ({ kind: "parasol", asset: "beach-parasol-fd4530", x, z, height: 2.6, solid: 0.35, params: { colorway: "seaside-pastel", open: 1, tide: 0 } })),
+    // The fete's marquee, on the Fete Lawn between the tombola and the cake stall (owner, 2026-12-01): the owner's fete
+    // kit (public/models/fete-kit.mjs, `marquee`). Open-sided, so the fete gathers under it: only its centre pole is
+    // solid, a metre back from the lawn's middle, so the gathering place stays somewhere to stand.
+    { kind: "crate", asset: "own-fete-kit", x: 2, z: -11.3, ry: 190, height: 3.2, solid: 0.3, params: { kind: "marquee", colorway: "village" } },
     // The fete's tents: the tombola, the cake stall and the coconut shy, every one striped.
     ...[
       [-7.5, -10, 150, "campus-crimson"],

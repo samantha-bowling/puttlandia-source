@@ -533,7 +533,7 @@ at the cottage (`src/game/home-layout.js`) that its line in the closing page nam
 | `keepsake-v2-bunting` | Fondant Hills | A string of bunting in the colours chosen | Along the garden fence's front run, either side of the gate |
 | `keepsake-v2-bell` | Lunar Dairy | A miniature of the cows' starting bell | The shelf by the door |
 | `keepsake-v2-buoy` | the course | A course buoy, slightly sandy | At the pond's edge (preproduction's "pond-edge spot": the pond's east bank, on the stones, never on the water) |
-| `keepsake-v2-sash` | race day | The marshal's sash | **Worn** by the citizen (`wear: "sash"`), as the satchel is; both can be worn together |
+| `keepsake-v2-sash` | race day | The marshal's sash | **Worn** by the citizen (`wear: "sash"`), as the satchel is; both can be worn together. Also a garden piece on its stand (`piece: "sashstand"`, the owner's `ministry-props` `sash`; owner, 2026-12-01) |
 | `keepsake-v2-recipe` | the Long Table | The East Miller's recipe card (`vo2T44`) | The shelf by the door, propped; tapping it reads the card |
 | `keepsake-v2-race-ribbons` | the live day, each year | A rack of dated ribbons, one per race day the player was there for or marshalled | Inside the front door's porch, on the wall; first ribbon at the first live day |
 

@@ -9,6 +9,7 @@
 //   lookSize(look)             the canvas size for a look
 
 import { designById, motifById } from "@/economy/finish";
+import { DESIGN_ART, MOTIF_ART, paintArt } from "@/lib/decal-designs";
 
 const INK = "#1F1B4D";
 
@@ -40,21 +41,6 @@ const DRAW = {
     ctx.fillStyle = INK;
     ctx.fillRect(0, h * 0.12, w, h * 0.26);
     ctx.fillRect(0, h * 0.62, w, h * 0.26);
-  },
-  seven(ctx, w, h) {
-    const r = Math.min(w, h) * 0.46;
-    ctx.fillStyle = "#FFFFFF";
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = r * 0.12;
-    ctx.beginPath();
-    ctx.arc(w / 2, h / 2, r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = INK;
-    ctx.font = `800 ${Math.round(r * 1.35)}px Newsreader, Georgia, serif`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("7", w / 2, h / 2 + r * 0.08);
   },
   "racing-stripe"(ctx, w, h) {
     // Two stripes running front to back (along the canvas), side by side across the bonnet.
@@ -112,62 +98,6 @@ const DRAW = {
       }
     }
   },
-  "windmill-sails"(ctx, w, h) {
-    const cx = w / 2;
-    const cy = h / 2;
-    const r = Math.min(w, h) * 0.48;
-    ctx.lineWidth = r * 0.06;
-    for (let k = 0; k < 4; k++) {
-      const a = Math.PI / 6 + (k * Math.PI) / 2;
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(a);
-      ctx.fillStyle = "#E8F1FF";
-      ctx.strokeStyle = "#1B2F5E";
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(r * 0.22, -r);
-      ctx.lineTo(-r * 0.2, -r * 1.02);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-    }
-    ctx.fillStyle = "#1B2F5E";
-    ctx.beginPath();
-    ctx.arc(cx, cy, r * 0.12, 0, Math.PI * 2);
-    ctx.fill();
-  },
-  flamingo(ctx, w, h) {
-    // Facing the front (left), on one leg.
-    const s = Math.min(w, h / 1.1);
-    const x = w / 2;
-    ctx.strokeStyle = "#C13B6F";
-    ctx.lineWidth = s * 0.035;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(x + s * 0.02, h * 0.55);
-    ctx.lineTo(x + s * 0.02, h * 0.98);
-    ctx.moveTo(x + s * 0.02, h * 0.74);
-    ctx.lineTo(x + s * 0.14, h * 0.66);
-    ctx.stroke();
-    ctx.fillStyle = "#F48FB1";
-    ctx.beginPath();
-    ctx.ellipse(x + s * 0.06, h * 0.48, s * 0.26, s * 0.14, -0.15, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "#F48FB1";
-    ctx.lineWidth = s * 0.08;
-    ctx.beginPath();
-    ctx.moveTo(x - s * 0.14, h * 0.44);
-    ctx.bezierCurveTo(x - s * 0.3, h * 0.3, x - s * 0.22, h * 0.08, x - s * 0.12, h * 0.1);
-    ctx.stroke();
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = s * 0.05;
-    ctx.beginPath();
-    ctx.moveTo(x - s * 0.13, h * 0.1);
-    ctx.lineTo(x - s * 0.22, h * 0.16);
-    ctx.stroke();
-  },
   // The car show's prizes (docs/design/m5-pastimes.md 7.10): a Puttington sight, one a month, never sold.
   bandstand(ctx, w, h) {
     // A round bandstand: a sun roof with a pink pennant, white posts, a step, outlined in ink.
@@ -203,44 +133,6 @@ const DRAW = {
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
-  },
-  "duck-pond"(ctx, w, h) {
-    // An oval of pond with a little duck on it, reeds at one end.
-    const s = Math.min(w, h);
-    const x = w / 2;
-    ctx.lineJoin = "round";
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = s * 0.045;
-    ctx.fillStyle = "#9CC9E8";
-    ctx.beginPath();
-    ctx.ellipse(x, h * 0.72, w * 0.44, h * 0.2, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.strokeStyle = "#3E7D4F";
-    ctx.lineCap = "round";
-    for (const dx of [0.3, 0.36, 0.42]) {
-      ctx.beginPath();
-      ctx.moveTo(x + w * dx, h * 0.72);
-      ctx.lineTo(x + w * dx - w * 0.02, h * 0.36);
-      ctx.stroke();
-    }
-    ctx.strokeStyle = INK;
-    ctx.fillStyle = "#FFD43B";
-    ctx.beginPath();
-    ctx.ellipse(x - w * 0.06, h * 0.6, s * 0.2, s * 0.11, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(x - w * 0.06 - s * 0.16, h * 0.44, s * 0.09, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = "#F2622E";
-    ctx.beginPath();
-    ctx.moveTo(x - w * 0.06 - s * 0.24, h * 0.42);
-    ctx.lineTo(x - w * 0.06 - s * 0.34, h * 0.46);
-    ctx.lineTo(x - w * 0.06 - s * 0.24, h * 0.48);
-    ctx.closePath();
-    ctx.fill();
   },
   // Volume Two's race day (docs/design/m8-volume-two.md 6.3): a checkered flag crossed with a duck's silhouette, in ink
   // and gold, on a gold roundel. Earned, never sold.
@@ -311,11 +203,13 @@ const DRAW = {
 };
 
 export function hasDecalArt(id) {
-  return Object.hasOwn(DRAW, id);
+  return Object.hasOwn(DESIGN_ART, id) || Object.hasOwn(DRAW, id);
 }
 
 export function drawDecal(ctx, id, w, h) {
   ctx.clearRect(0, 0, w, h);
+  // The drawn designs (src/lib/decal-designs.js, owner 2026-12-01) first; the rest are drawn here.
+  if (Object.hasOwn(DESIGN_ART, id)) return paintArt(ctx, DESIGN_ART[id], w, h);
   const draw = Object.hasOwn(DRAW, id) ? DRAW[id] : null;
   if (!draw) return false;
   ctx.save();
@@ -347,16 +241,6 @@ export function contrastOf(a, b) {
 
 export function outlineFor(main) {
   return luminance(main) > 0.35 ? INK : "#FFFFFF";
-}
-
-function starPath(ctx, x, y, r) {
-  ctx.beginPath();
-  for (let k = 0; k < 10; k++) {
-    const a = -Math.PI / 2 + (k * Math.PI) / 5;
-    const rr = k % 2 ? r * 0.45 : r;
-    ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
-  }
-  ctx.closePath();
 }
 
 const MOTIF = {
@@ -417,15 +301,6 @@ const MOTIF = {
       [bolt, a],
       [core, b],
     ];
-  },
-  stars(ctx, w, h, a, b) {
-    return [
-      [0.12, 0.55, 0.32, a],
-      [0.34, 0.35, 0.22, b],
-      [0.55, 0.6, 0.36, a],
-      [0.78, 0.38, 0.24, b],
-      [0.92, 0.66, 0.16, a],
-    ].map(([x, y, r, c]) => [() => starPath(ctx, w * x, h * y, h * r), c]);
   },
   scallops(ctx, w, h, a, b) {
     const band = () => {
@@ -506,63 +381,10 @@ const MOTIF = {
       [squares(1), b],
     ];
   },
-  "polka-dots"(ctx, w, h, a, b) {
-    const dots = [
-      [0.1, 0.35, 0.2],
-      [0.28, 0.7, 0.24],
-      [0.44, 0.3, 0.18],
-      [0.6, 0.65, 0.26],
-      [0.76, 0.32, 0.2],
-      [0.91, 0.68, 0.18],
-    ];
-    return dots.map(([x, y, r], i) => [
-      () => {
-        ctx.beginPath();
-        ctx.arc(w * x, h * y, h * r, 0, Math.PI * 2);
-      },
-      i % 2 ? b : a,
-    ]);
-  },
-  heart(ctx, w, h, a, b) {
-    const heart = (s) => () => {
-      const cx = w / 2;
-      const top = h * (0.5 - 0.32 * s);
-      ctx.beginPath();
-      ctx.moveTo(cx, h * (0.5 + 0.45 * s));
-      ctx.bezierCurveTo(cx - w * 0.55 * s, h * (0.5 + 0.05 * s), cx - w * 0.42 * s, top - h * 0.12 * s, cx, top + h * 0.12 * s);
-      ctx.bezierCurveTo(cx + w * 0.42 * s, top - h * 0.12 * s, cx + w * 0.55 * s, h * (0.5 + 0.05 * s), cx, h * (0.5 + 0.45 * s));
-      ctx.closePath();
-    };
-    return [
-      [heart(1), a],
-      [heart(0.45), b],
-    ];
-  },
-  crown(ctx, w, h, a, b) {
-    const crown = () => {
-      ctx.beginPath();
-      ctx.moveTo(w * 0.08, h * 0.92);
-      ctx.lineTo(w * 0.04, h * 0.2);
-      ctx.lineTo(w * 0.3, h * 0.5);
-      ctx.lineTo(w * 0.5, h * 0.06);
-      ctx.lineTo(w * 0.7, h * 0.5);
-      ctx.lineTo(w * 0.96, h * 0.2);
-      ctx.lineTo(w * 0.92, h * 0.92);
-      ctx.closePath();
-    };
-    const band = () => {
-      ctx.beginPath();
-      ctx.rect(w * 0.1, h * 0.72, w * 0.8, h * 0.16);
-    };
-    return [
-      [crown, a],
-      [band, b],
-    ];
-  },
 };
 
 export function hasMotifArt(id) {
-  return Object.hasOwn(MOTIF, id);
+  return Object.hasOwn(MOTIF_ART, id) || Object.hasOwn(MOTIF, id);
 }
 
 export function lookSize(look, long = 512) {
@@ -574,10 +396,18 @@ export function drawLook(ctx, look, w, h) {
   if (!look || look.kind !== "decal") return false;
   if (look.design) return drawDecal(ctx, look.design, w, h);
   const motif = motifById(look.motif);
-  if (!motif || !Object.hasOwn(MOTIF, motif.id)) return false;
+  if (!motif || !hasMotifArt(motif.id)) return false;
   ctx.clearRect(0, 0, w, h);
   const [a, b] = look.colors;
   const pad = Math.max(3, Math.min(w, h) * 0.06);
+  // A drawn motif (src/lib/decal-designs.js) carries its own outline, in the colour the others are stroked in.
+  if (Object.hasOwn(MOTIF_ART, motif.id)) {
+    ctx.save();
+    ctx.translate(pad, pad);
+    paintArt(ctx, MOTIF_ART[motif.id], w - pad * 2, h - pad * 2, { a, b, o: outlineFor(a) });
+    ctx.restore();
+    return true;
+  }
   ctx.save();
   ctx.translate(pad, pad);
   const steps = MOTIF[motif.id](ctx, w - pad * 2, h - pad * 2, a, b, look.number);

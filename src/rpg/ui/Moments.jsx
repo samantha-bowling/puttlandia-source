@@ -39,6 +39,8 @@ const KEYFRAMES = `
 @keyframes slip-in { from { transform: translateY(-30px) rotate(-4deg); opacity: 0 } to { transform: none; opacity: 1 } }
 @keyframes stamp-tool { 0% { transform: translate(-50%, -90px); opacity: 0 } 25% { transform: translate(-50%, -70px); opacity: 1 } 45% { transform: translate(-50%, 6px) scaleY(0.88) } 55% { transform: translate(-50%, 0) } 80% { transform: translate(-50%, -90px); opacity: 1 } 100% { transform: translate(-50%, -110px); opacity: 0 } }
 @keyframes ink-land { 0%, 44% { opacity: 0; transform: scale(1.06) } 48% { opacity: 1; transform: scale(1) } 100% { opacity: 1 } }
+@keyframes pad-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+@keyframes pad-open { from { transform: translateX(0) } to { transform: translateX(-87.5%) } }
 @keyframes stamp-shake { 0%, 44% { translate: 0 0 } 47% { translate: 2px 3px } 50% { translate: -2px -1px } 54%, 100% { translate: 0 0 } }
 `;
 let styled = false;
@@ -258,7 +260,7 @@ export function VisaPage({ stamps, landing = null, lang, slots = 9, children = n
         )}
         {Array.from({ length: empty }, (_, i) => (
           <li key={`empty-${i}`} aria-hidden="true" className="flex min-h-[100px] items-center justify-center">
-            <span className="h-[70px] w-[70px] rounded-full border-2 border-dashed border-dash" />
+            {landing && i === empty - 1 ? <InkPad /> : <span className="h-[70px] w-[70px] rounded-full border-2 border-dashed border-dash" />}
           </li>
         ))}
       </ul>
@@ -267,14 +269,56 @@ export function VisaPage({ stamps, landing = null, lang, slots = 9, children = n
   );
 }
 
-// The wooden stamp: lifts in, comes down with a thunk, lifts away. Not drawn at all without motion.
+// The wooden stamp: lifts in, comes down with a thunk, lifts away. Not drawn at all without motion. It is the owner's
+// rubber stamp (public/models/ministry-props.mjs, `rubber-stamp`), pictured side on by `npm run model:pictures -- stamp`
+// (owner, 2026-12-01); the drawn blocks stand in if the picture cannot be had. The picture is raised so its rubber comes
+// down where the blocks' did, on the mark.
+const STAMP_PICTURE = "/ministry/rubber-stamp.png";
 function StampTool() {
+  const [missing, setMissing] = useState(false);
   return (
-    <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 hidden w-[110px] -translate-x-1/2 motion-safe:block motion-safe:animate-[stamp-tool_1.6s_ease-in-out_both]">
-      <span className="mx-auto block h-[62px] w-[50px] rounded-t-[24px] rounded-b-[10px]" style={{ background: "linear-gradient(90deg, #7B4B2A, #A8724A 45%, #6B3E21)", boxShadow: "inset 0 -6px 0 rgba(0,0,0,0.2)" }} />
-      <span className="block h-5 w-[110px] rounded-md" style={{ background: "linear-gradient(#A8724A, #6B3E21)" }} />
-      <span className="mx-auto block h-2.5 w-[100px] rounded-b" style={{ background: "#3B2A2A" }} />
+    <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 hidden w-[120px] -translate-x-1/2 motion-safe:block motion-safe:animate-[stamp-tool_1.6s_ease-in-out_both]">
+      {missing ? (
+        <>
+          <span className="mx-auto block h-[62px] w-[50px] rounded-t-[24px] rounded-b-[10px]" style={{ background: "linear-gradient(90deg, #7B4B2A, #A8724A 45%, #6B3E21)", boxShadow: "inset 0 -6px 0 rgba(0,0,0,0.2)" }} />
+          <span className="mx-auto block h-5 w-[110px] rounded-md" style={{ background: "linear-gradient(#A8724A, #6B3E21)" }} />
+          <span className="mx-auto block h-2.5 w-[100px] rounded-b" style={{ background: "#3B2A2A" }} />
+        </>
+      ) : (
+        <img src={STAMP_PICTURE} alt="" width={120} height={144} loading="eager" decoding="async" onError={() => setMissing(true)} className="block h-auto w-full" style={{ marginTop: -47, filter: "drop-shadow(0 8px 6px rgba(31,27,77,0.22))" }} />
+      )}
     </span>
+  );
+}
+
+// The stamp's ink pad, on the page's last empty place while a stamp lands (owner, 2026-12-01): the owner's ink pad
+// (public/models/ministry-props.mjs, `ink-pad`), its lid opening as the stamp comes in (owner, 2026-12-01). The picture
+// is a strip of eight frames, closed to open, from the model's own hinge (`npm run model:pictures -- props`), stepped
+// through and left open. Only on a place no stamp has, so it never covers one; with no empty place left it is not
+// shown. Without motion, or if the picture cannot be had, the place's dashed ring as before.
+const PAD_PICTURE = "/ministry/ink-pad.png";
+const PAD_FRAMES = 8;
+function InkPad() {
+  const [missing, setMissing] = useState(false);
+  const ring = <span className="h-[70px] w-[70px] rounded-full border-2 border-dashed border-dash" />;
+  if (missing) return ring;
+  return (
+    <>
+      <span className="contents motion-safe:hidden">{ring}</span>
+      <span data-testid="visa-ink-pad" className="hidden h-[74px] w-[84px] overflow-hidden motion-safe:block motion-safe:animate-[pad-in_0.3s_ease-out_both]" style={{ filter: "drop-shadow(0 6px 5px rgba(31,27,77,0.2))" }}>
+        <img
+          src={PAD_PICTURE}
+          alt=""
+          width={84 * PAD_FRAMES}
+          height={74}
+          loading="eager"
+          decoding="async"
+          onError={() => setMissing(true)}
+          className="block h-[74px] max-w-none motion-safe:animate-[pad-open_0.4s_steps(8,jump-none)_0.15s_both]"
+          style={{ width: 84 * PAD_FRAMES }}
+        />
+      </span>
+    </>
   );
 }
 

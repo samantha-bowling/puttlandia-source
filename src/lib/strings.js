@@ -10463,6 +10463,10 @@ const en = {
   // >>> m7 keepsakes strings
   homePiece_curiocabinet: "The cabinet of curiosities",
   homePieceMid_curiocabinet: "cabinet of curiosities",
+  // Volume Two's sash, on its stand in the garden as well as worn (owner, 2026-12-01).
+  homePiece_sashstand: "The marshal's sash",
+  homePieceMid_sashstand: "marshal's sash",
+  look_sashstand: "The regulation sash, on its own stand. It would not fold, so it stands.",
   cabFrom: "In your garden · from the Census",
   cabIntro: "Each monthly part's province gives one thing when it is counted. The archivist tags it and finds it a shelf.",
   cabTag: "No. {n}",

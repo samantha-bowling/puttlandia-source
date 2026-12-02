@@ -1,4 +1,4 @@
-import { useMemo, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { t, tf } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
@@ -10,7 +10,7 @@ import { STANDING_STEPS, standingOf } from "@/rpg/standing";
 import { useMinistryState } from "@/rpg/store";
 import Crest from "@/rpg/ui/Crest";
 import { useLayerWorld } from "@/rpg/ui/world-read";
-import { waitingFounding } from "@/rpg/census";
+import { plateOf, waitingFounding } from "@/rpg/census";
 import { personName } from "@/rpg/quests/index";
 import { VAR } from "@/design/tokens";
 
@@ -86,7 +86,7 @@ export function AlmanacPage({ province, lang }) {
           {province.name}
         </h2>
       </header>
-      <Woodcut id={province.id} />
+      <Plate key={province.id} id={province.id} />
       {pack ? (
         <dl className="m-0 grid grid-cols-[96px_1fr] gap-x-2.5 gap-y-1.5 text-read leading-snug" style={NEWS}>
           {[
@@ -138,6 +138,22 @@ export function AlmanacPage({ province, lang }) {
         </div>
       </div>
     </article>
+  );
+}
+
+// The plate (owner, 2026-12-01): the province's own district as an engraving, its landmark's Census sketch in front
+// (plateOf in src/rpg/census.js). The engraving is printed on the page (multiplied into the newsprint). If the plate
+// cannot be had, the woodcut below stands in; if only the sketch cannot, the plate shows alone.
+function Plate({ id }) {
+  const plate = plateOf(id);
+  const [missing, setMissing] = useState(false);
+  const [noSketch, setNoSketch] = useState(false);
+  if (!plate || missing) return <Woodcut id={id} />;
+  return (
+    <div className="relative w-full overflow-hidden" style={{ aspectRatio: "3 / 1" }} data-testid="almanac-plate">
+      <img src={plate.plate} alt="" aria-hidden="true" width={900} height={300} decoding="async" onError={() => setMissing(true)} className="absolute inset-0 h-full w-full object-cover" style={{ mixBlendMode: "multiply" }} />
+      {!noSketch && <img src={plate.sketch} alt="" aria-hidden="true" width={480} height={360} decoding="async" onError={() => setNoSketch(true)} className="absolute bottom-[2%] left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2" />}
+    </div>
   );
 }
 

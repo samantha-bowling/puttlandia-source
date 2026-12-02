@@ -18,6 +18,7 @@
     "fish:pictures": "node scripts/fish-pictures.mjs",
     "portraits": "node scripts/portraits.mjs",
     "model:pictures": "node scripts/model-pictures.mjs",
+    "almanac:plates": "node scripts/almanac-plates.mjs",
     "models:sync": "node scripts/sync-models.js",
     "waters:courses": "vitest run --config vitest.build.config.js scripts/water-courses.build.js"
   },

@@ -1416,16 +1416,23 @@ function Missed({ result, onCast, lang }) {
 }
 
 const JUNK_KEYS = { ball: ["fishJunkBall", "fishJunkBallName"], duckling: ["fishJunkDuck", "fishJunkDuckName"], boot: ["fishJunkBoot", "fishJunkBootName"] };
+// The boot's picture: the owner's old boot (public/models/ministry-props.mjs, `old-boot`; owner, 2026-12-01), by `npm run
+// model:pictures -- props`. The others have none yet; the card is words only for them, and for the boot if it cannot be had.
+const JUNK_PICTURE = { boot: "/fishing/boot.png" };
 
 // Something else came up: logged on the last page, never paid.
 function Junk({ result, onCast, lang }) {
-  const [line, name] = JUNK_KEYS[result.junk] || JUNK_KEYS.boot;
+  const kind = JUNK_KEYS[result.junk] ? result.junk : "boot";
+  const [line, name] = JUNK_KEYS[kind];
+  const [missing, setMissing] = useState(false);
+  const picture = !missing && JUNK_PICTURE[kind];
   return (
     <section data-testid="fish-junk" className="rounded-key p-4 shadow-sheet" style={{ background: PAPER }}>
       <p className="m-0 text-note font-extrabold uppercase tracking-wide text-[#6B6890]">{t("fishJunkTitle", lang)}</p>
       <h2 className="m-0 mt-0.5 text-key font-bold" style={NEWS}>
         {t(name, lang)}
       </h2>
+      {picture && <img data-testid="fish-junk-picture" src={picture} alt="" width={108} height={96} decoding="async" onError={() => setMissing(true)} className="mx-auto mt-1 block h-[96px] w-[108px] object-contain" />}
       <p className="m-0 mt-2 text-[21px] leading-[1.15]" style={{ ...HAND, color: PENCIL }}>
         {t(line, lang)}
       </p>

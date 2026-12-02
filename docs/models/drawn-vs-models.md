@@ -70,3 +70,37 @@ These are drawings on paper in the game's fiction, not objects standing in the w
 ## 2026-11-22: the motor pool's cars
 
 The Garage's cars (the motor pool, and the Garage's card in town on a phone) were flat drawings from each car's stand-in. They are now pictures rendered from the real models in their factory colours, `public/cars/<id>.webp`, made by `npm run model:pictures -- cars` (Polyfork's modules are only read for the render, never kept). A car with a paint on it is drawn live (`LiveCar`), since no picture has its coat; the flat drawing stays as the stand-in if a picture cannot be had. A new car needs its picture: `tests/car-pictures.test.js` checks.
+
+## 2026-12-01: drawn 2D art made real (the drawn-art review)
+
+The owner's review of everything the code still drew in 2D (planning doc drawn-art-review-2026-12-01.md) kept the
+Ministry's ink stamps, the passport and championship stamps, the crests and the championship balls as they are, and
+asked for three changes:
+
+| What | Was | Now |
+| --- | --- | --- |
+| The Garage's decals: the flamingo, the duck pond, windmill sails and the seven, and the heart, crown, stars and polka-dot motifs | Canvas drawings in `src/lib/decal-art.js` | Vector art, approved from the "Garage decals: draft redesigns" board (`src/lib/decal-designs.js`, `paintArt`), painted onto the same canvas, so the transfer sheet and the car still match. The daisies, bandstand, marshal, flames, stripes, checkers and the other motifs are drawn as before |
+| The rubber stamp that comes down in the visa page's stamping moment (`StampTool`, `src/rpg/ui/Moments.jsx`) | Three CSS blocks | The owner's own rubber stamp (`ministry-props`, `rubber-stamp`), pictured side on: `public/ministry/rubber-stamp.png`, made by `npm run model:pictures -- stamp`. The blocks stand in if the picture cannot load |
+| The Provincial Almanack's plate (`src/rpg/ui/Almanac.jsx`) | An SVG woodcut: four founding landmarks that no longer matched the world's, and bare hills for every other province | The province's own district, filmed in fair summer weather and drawn over as an engraving, with its landmark's Census sketch in front: `public/almanac/<place>.webp` (`plateOf` in `src/rpg/census.js`), made by `npm run almanac:plates` (`scripts/almanac-plates.mjs`, which films with the trailer's rig). The woodcut stands in if a picture cannot load |
+
+**A new province** needs its plate as it needs its sketch: `npm run model:pictures -- sketches`, then
+`npm run almanac:plates -- <place>`. `tests/almanac-plates.test.js` and `tests/census-sketches.test.js` fail until both
+are there. A province that arrives later is filmed from its own month (its line's `releases`), and each season's fair in its
+season (`startOf` in the script); everything else on a fair day in July 2027, so trees are green and nothing is seasonal.
+
+## 2026-12-01: the owner's unused models given places
+
+The model check (Sam's local Models folder against the repo) found four of the owner's model kinds with no place in the
+game. The owner chose these places from a mock-up board:
+
+| What | Where | How |
+| --- | --- | --- |
+| `ministry-props` `sash` (on its stand) | Volume Two's sash keepsake, now a garden piece as well as worn | `HOME_PIECES.sashstand`; tray picture `public/keepsakes/sashstand.png` |
+| `ministry-props` `ink-pad` | The visa page's last empty place while a stamp lands, its lid opening as the stamp comes in (never on a stamp; not shown without motion or with the page full) | `InkPad` in `src/rpg/ui/Moments.jsx`; `public/ministry/ink-pad.png`, a strip of eight frames from the model's `pad-lid` hinge |
+| `ministry-props` `old-boot` | The fishing card when a boot is reeled in | `JUNK_PICTURE` in `src/rpg/ui/Fishing.jsx`; `public/fishing/boot.png` |
+| `fete-kit` `judging-table` | The car show's table on Puttington Green, and the Produce Show's two tables in the schoolhouse yard, in place of the picnic tables | `src/rpg/ui/Show.jsx`, `src/rpg/ui/Produce.jsx` |
+
+The pictures are made by `npm run model:pictures -- props`. The sash stand was added under SAVE_FORMAT 17 by the owner's ruling (no new number): an older build drops a placed stand, which waits in the tray. The fete kit's `marquee` was left off the car show: from the
+game's camera above it hid the judges. It stands instead on the Summer Fete's Fete Lawn (`src/game/districts/summer-fete.js`),
+between the striped tents, open-sided, with only its centre pole solid; mocked at Fondant Hills too, but that was too
+crowded. The fair's Almanack plate was filmed again with it. The golf pin was not chosen; holes keep the corner flag.

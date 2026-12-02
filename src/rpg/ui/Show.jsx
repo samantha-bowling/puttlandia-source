@@ -240,14 +240,16 @@ export function TownShow({ errands, lang }) {
     if (!playing) return [];
     const out = [
       {
+        // The judges' table: the owner's fete kit (public/models/fete-kit.mjs, `judging-table`; owner, 2026-12-01), its
+        // cloth in the village colours. Its marquee is left off: from above it hid the judges.
         id: "table",
         place: PUTTINGTON,
         spot: "green",
-        asset: "heavy-timber-picnic-table-1ac060",
-        height: 0.9,
+        asset: "own-fete-kit",
+        height: 0.95,
         tap: true,
         clears: GREEN_CLEARS,
-        params: { color: "#8A5A2B", cap: COLOR.paper },
+        params: { color: "#8A5A2B", cap: COLOR.paper, model: { kind: "judging-table", colorway: "village" } },
       },
     ];
     judges.forEach((j, i) => {

@@ -263,3 +263,48 @@ describe("drawing a trim on a car", () => {
     expect(after).toEqual(before);
   });
 });
+
+// The drawn decals (owner, 2026-12-01; src/lib/decal-designs.js): each drawing has its design's shape, so it fills the
+// space the car and the transfer sheet give it, and the painter fills a motif in the month's colours and its outline.
+describe("the drawn decal art", () => {
+  it("has each drawing in its design's or motif's own shape", async () => {
+    const { DESIGN_ART, MOTIF_ART } = await import("@/lib/decal-designs");
+    for (const [id, art] of Object.entries(DESIGN_ART)) {
+      const design = designById(id);
+      expect(design?.kind, id).toBe("decal");
+      expect(art.box[1] / art.box[0], id).toBeCloseTo(design.aspect, 2);
+    }
+    for (const [id, art] of Object.entries(MOTIF_ART)) {
+      const motif = MOTIFS.find((m) => m.id === id);
+      expect(motif, id).toBeTruthy();
+      // A motif is drawn inside its outline's margin, a few pixels either way: its shape within a few hundredths.
+      expect(Math.abs(art.box[1] / art.box[0] - motif.aspect), id).toBeLessThan(0.02);
+    }
+  });
+
+  it("paints in the motif's two colours and outline, and says so", async () => {
+    const { MOTIF_ART, paintArt } = await import("@/lib/decal-designs");
+    const used = new Set();
+    const ctx = new Proxy(
+      {},
+      {
+        get: (target, key) => (key in target ? target[key] : () => {}),
+        set: (target, key, value) => {
+          if (key === "fillStyle" || key === "strokeStyle") used.add(value);
+          target[key] = value;
+          return true;
+        },
+      },
+    );
+    globalThis.Path2D = class {};
+    try {
+      expect(paintArt(ctx, MOTIF_ART.crown, 200, 150, { a: "#112233", b: "#445566", o: "#FFFFFF" })).toBe(true);
+    } finally {
+      delete globalThis.Path2D;
+    }
+    expect(used.has("#112233")).toBe(true);
+    expect(used.has("#445566")).toBe(true);
+    expect(used.has("#FFFFFF")).toBe(true);
+    expect([...used].some((c) => ["a", "b", "o"].includes(c))).toBe(false);
+  });
+});

@@ -226,6 +226,9 @@ export const HOME_PIECES = {
   // counted, the newest dozen on its shelves (docs/model-brief-cabinet-frame-curios.md). Its understudy (src/game/home.js)
   // stands while the model comes, or if it cannot. The owner's own model (public/models/curio-cabinet.mjs), dressed with the curio kit (own-curios) and the tags.
   curiocabinet: { tab: "garden", kind: "keepsake", thumb: "/keepsakes/curiocabinet.png", asset: "own-curio-cabinet", size: [2, 1], fit: { height: 1.6 }, params: { colorway: "walnut" }, dress: "curiocabinet", needs: ["own-curios"] },
+  // Volume Two's (owner, 2026-12-01): the marshal's regulation sash on its turned stand, the owner's ministry props
+  // (public/models/ministry-props.mjs, `sash`), as well as worn. Its picture by `npm run model:pictures -- props`.
+  sashstand: { tab: "garden", kind: "keepsake", thumb: "/keepsakes/sashstand.png", asset: "own-ministry-props", size: [1, 1], fit: { height: 1.1 }, params: { kind: "sash", colorway: "ministry" } },
 };
 // A piece's picture for the flat screens (the Arrange tray, a tour's card): a keepsake's own, rendered from its model as
 // the garden has it and dressed (public/keepsakes; Volume One's by `npm run model:pictures`), or Polyfork's render of
@@ -243,8 +246,8 @@ export function pieceThumb(piece) {
 // garden reads them as it always did. What the player grows never takes the season (docs/home.md 1, the pillars).
 // The garden takes the season only on the models its own table named (`GARDEN_LOOKS`), so the wider table changes
 // nothing at the cottage: a plum or a tool shed the player puts in the garden stays as it was.
-import { GARDEN_LOOKS, SEASON_LOOKS as NATION_LOOKS, seasonalParams as nationParams } from "./seasons";
-export { SEASONS as GARDEN_SEASONS } from "./seasons";
+import { GARDEN_LOOKS, SEASON_LOOKS as NATION_LOOKS, seasonalParams as nationParams } from "./seasons.js";
+export { SEASONS as GARDEN_SEASONS } from "./seasons.js";
 export const SEASON_LOOKS = Object.fromEntries(GARDEN_LOOKS.map((id) => [id, NATION_LOOKS[id]]));
 export const seasonalParams = (assetId, params, season, options) => (Object.hasOwn(SEASON_LOOKS, assetId) ? nationParams(assetId, params, season, options) : params);
 

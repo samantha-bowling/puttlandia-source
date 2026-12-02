@@ -69,8 +69,10 @@ const reduced = () => typeof window !== "undefined" && window.matchMedia?.("(pre
 const MAX_ENTERING = 2;
 const MARK_WORDS = ["showCommended", "showVeryGood", "showExcellent"];
 const ROSETTE_PLACE = ["commended", "second", "first"];
-// Where things stand in the schoolhouse yard, in metres from the spot (along, back): two trestle tables side by side,
-// yours on the left and the town's (or a rival's) on the right, a plate a class along each, and the judges behind.
+// Where things stand in the schoolhouse yard, in metres from the spot (along, back): two judging tables side by side
+// (the owner's fete kit, `judging-table`, as at the car show; owner, 2026-12-01), yours on the left and the town's (or a
+// rival's) on the right, a plate a class along each, and the judges behind. The table is fitted to TABLE_TOP's height
+// (its cloth is its top: nothing of it stands higher), so the plates sit on the cloth.
 const TABLES = Object.freeze([
   [-1.3, 1.6],
   [1.3, 1.6],
@@ -166,10 +168,10 @@ export function TownProduce({ errands, lang }) {
       id: `table:${i}`,
       place: PUTTINGTON,
       spot: "school",
-      asset: "heavy-timber-picnic-table-1ac060",
-      height: 0.9,
+      asset: "own-fete-kit",
+      height: TABLE_TOP,
       tap: true,
-      params: { offset: at, color: "#8A5A2B", cap: COLOR.paper },
+      params: { offset: at, color: "#8A5A2B", cap: COLOR.paper, model: { kind: "judging-table", colorway: "village" } },
     }));
     const plate = (id, table, n, spot) => {
       const crop = cropOf(spot, today, "");

@@ -4,7 +4,9 @@
 //
 // How a terrain gets here: the owner approves it in the surveyor's office (/surveyor), which shows the
 // exact line to add. Paste it at the END of the list (or ask the Base44 agent to), rebuild the hole book
-// (`npm run holes:book`, so the province's holes ship pre-made, however far ahead it arrives), and publish.
+// (`npm run holes:book`, so the province's holes ship pre-made, however far ahead it arrives), make its landmark's
+// Census sketch and its Almanack plate (`npm run model:pictures -- sketches`, `npm run almanac:plates -- x-<terrain id>`),
+// and publish.
 //
 // APPEND ONLY. A player's stars are filed under each province, and a province's place on the map comes from
 // its position in this list. Never reorder, remove or insert in the middle.

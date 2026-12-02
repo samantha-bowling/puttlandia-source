@@ -14,8 +14,11 @@
 //                                  clock tower) as a pen sketch on clear ground, for its folio in the Census Book
 //                                  (src/rpg/ui/Census.jsx; owner, 2026-11-24, layout A): ink outlines and edges over a
 //                                  paper wash, hatched in shadow
+//   public/ministry/rubber-stamp.png  the owner's rubber stamp, side on, for the stamping moment (set "stamp")
+//   public/ministry/ink-pad.png, public/fishing/boot.png, public/keepsakes/sashstand.png
+//                                  the owner's ink pad, old boot and sash on its stand (set "props", 2026-12-01)
 //
-// Only some: name the sets, `npm run model:pictures -- cars` (gnomes, rosettes, keepsakes, cars, sketches).
+// Only some: name the sets, `npm run model:pictures -- cars` (gnomes, rosettes, keepsakes, cars, sketches, stamp, props).
 //
 // The owner's models come from public/models. Polyfork's are fetched with curl, only read for the render and never
 // copied into the repo (the licence forbids redistributing the files). The game's own three.js, a headless Chrome
@@ -71,6 +74,14 @@ const jobs = [
     const look = SKETCH_LOOKS[place] || {};
     return { set: "sketches", out: `public/sketches/${place}.webp`, module: mark.asset, opts: { ...(mark.params || {}), ...(look.params || {}) }, view: { ...SKETCH, ...(look.yaw === undefined ? {} : { yaw: look.yaw }), ...(look.lift === undefined ? {} : { lift: look.lift }) } };
   }),
+  // Side on and a touch above, so its handle, ferrule, block and rubber all show as it comes down on the page.
+  { set: "stamp", out: "public/ministry/rubber-stamp.png", module: "own-ministry-props", opts: { kind: "rubber-stamp" }, view: { w: 220, h: 264, yaw: 0, lift: 0.08, type: "image/png" } },
+  // The owner's other ministry props, given places 2026-12-01: the ink pad in the visa page's corner while a stamp
+  // lands, the old boot on the fishing card when one is reeled in, and the marshal's sash on its stand for the tray.
+  // The ink pad as a strip of its lid opening (the model's `pad-lid` hinge, closed to open), stepped through on the page.
+  { set: "props", out: "public/ministry/ink-pad.png", module: "own-ministry-props", opts: { kind: "ink-pad" }, view: { w: 160, h: 140, yaw: 0.45, lift: 0.5, type: "image/png", strip: { part: "pad-lid", axis: "x", from: 0, to: -100, frames: 8 } } },
+  { set: "props", out: "public/fishing/boot.png", module: "own-ministry-props", opts: { kind: "old-boot" }, view: { w: 180, h: 160, yaw: 0.65, lift: 0.22, type: "image/png" } },
+  { set: "props", out: "public/keepsakes/sashstand.png", module: "own-ministry-props", opts: HOME_PIECES.sashstand.params, view: { w: 160, h: 160, yaw: 0.55, lift: 0.35, type: "image/png" } },
 ].filter((job) => wanted(job.set));
 
 // The modules: ours from public/models, Polyfork's fetched.
@@ -114,6 +125,15 @@ window.render = async (module, opts, view) => {
   scene.add(model);
   model.updateMatrixWorld(true);
   if (view.sketch) inkIn(model);
+  // A strip (\`strip\`: a named part turned on its axis from \`from\` to \`to\` degrees over \`frames\`): the frames side by
+  // side in one picture, all framed alike (round every pose), for the screen to step through.
+  const strip = view.strip;
+  const part = strip && model.getObjectByName(strip.part);
+  const poseAt = (i) => {
+    if (!part) return;
+    part.rotation[strip.axis] = ((strip.from + ((strip.to - strip.from) * i) / (strip.frames - 1)) * Math.PI) / 180;
+    model.updateMatrixWorld(true);
+  };
   const aspect = view.w / view.h;
   let camera;
   if (view.frame) {
@@ -123,6 +143,10 @@ window.render = async (module, opts, view) => {
     camera.lookAt(0, 0, 0);
   } else {
     const box = new THREE.Box3().setFromObject(model);
+    if (part) for (let i = 0; i < strip.frames; i++) {
+      poseAt(i);
+      box.union(new THREE.Box3().setFromObject(model));
+    }
     const mid = box.getCenter(new THREE.Vector3());
     const dir = new THREE.Vector3(Math.sin(view.yaw), view.lift, Math.cos(view.yaw)).normalize();
     camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 100);
@@ -140,6 +164,18 @@ window.render = async (module, opts, view) => {
     const half = Math.max(x / aspect, y) * 1.06;
     camera.left = -half * aspect; camera.right = half * aspect; camera.top = half; camera.bottom = -half;
     camera.updateProjectionMatrix();
+  }
+  if (part) {
+    const sheet = document.createElement("canvas");
+    sheet.width = view.w * strip.frames;
+    sheet.height = view.h;
+    const pen = sheet.getContext("2d");
+    for (let i = 0; i < strip.frames; i++) {
+      poseAt(i);
+      renderer.render(scene, camera);
+      pen.drawImage(renderer.domElement, i * view.w, 0);
+    }
+    return sheet.toDataURL(view.type, 0.9);
   }
   renderer.render(scene, camera);
   return renderer.domElement.toDataURL(view.type, 0.9);

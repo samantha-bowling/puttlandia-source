@@ -128,3 +128,14 @@ export function sketchOf(place) {
   if (!SKETCHED.has(place)) return null;
   return { src: `/sketches/${place}.webp`, caption: `censusSketch_${place.replace(/-/g, "_")}` };
 }
+
+// A province's plate in the Provincial Almanack (owner, 2026-12-01): its own district drawn as an engraving
+// (public/almanac/<place>.webp, made by `npm run almanac:plates`) with its landmark's sketch in front. A season's fair
+// is the season's id (`summer-fair-2027`) and shares one plate across its years. Null where there is none (Puttington
+// has no Almanack page): the page keeps its woodcut.
+export function plateOf(provinceId) {
+  const id = String(provinceId || "");
+  const place = /^[a-z]+-fair-\d{4}$/.test(id) ? id.replace(/-\d{4}$/, "") : id;
+  if (place === PUTTINGTON || !Object.hasOwn(LANDMARKS, place)) return null;
+  return { plate: `/almanac/${place}.webp`, sketch: sketchOf(place).src };
+}
